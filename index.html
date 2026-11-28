@@ -79,8 +79,8 @@ td.name{white-space:normal;min-width:260px;max-width:360px}
 .tour-box{position:fixed;z-index:72;background:var(--card);color:var(--text);border-radius:12px;padding:14px;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none}
 .tour-hl{position:relative;z-index:71 !important;box-shadow:0 0 0 4px #60a5fa;border-radius:12px}
 .loading{padding:40px;text-align:center;color:var(--muted)}
-.dk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dk .kpi{padding:7px 10px}.dk .v{font-size:18px}
-.stockline{font-size:12.5px;color:var(--sub);margin-top:6px}
+.dk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.dk .kpi{padding:6px 8px}.dk .l{font-size:11px;white-space:normal;line-height:1.2}.dk .v{font-size:16px;white-space:normal;line-height:1.2;margin:2px 0}.dk .s{font-size:10.5px;white-space:normal;line-height:1.25}
+.stockline{font-size:12.5px;color:var(--sub);margin-top:6px}.mut{color:var(--muted);font-weight:400;font-size:11px}
 .lbanner{border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:6px;white-space:normal}
 .pt th{position:static;background:var(--p-slate);color:var(--ink-slate);cursor:default}.pt td{padding:5px 8px}
 .pt tr.pmain td{font-weight:700;background:var(--p-blue);color:var(--ink-blue)}
@@ -251,8 +251,16 @@ function openDrawer(code){const r=R.find(x=>x.c===code);if(!r)return;cur=r;const
   const stock=(r.ex||0)+(r.pe||0)+(r.fa||0),cub=r._cub,hasta=cub==null?null:addMonths(S.corte,cub),ini=dparse(S.ini),pue=r._pue>0;
   const corto=cub!=null&&cub<M.hasta;
   $('dTitle').innerHTML=`${r.c} · ${r.n}<div style="font-size:12px;font-weight:400;opacity:.85;margin-top:3px">${r.pr||''} · SAP ${r.s||'—'} · ${r.ti||''} · renglón PU ${r.rg??'—'} · ${r.pv||''}</div>`;
-  const pr=[['Precio para la mesa'+(pos(a.p)?' (ajuste manual)':' ('+pbo+')'),r._p,true],['Referencia del cuadro del DG',r.rf],['Contrato vigente',r.pc],['Último precio de entrada SAFIRO'+(r.fs?' ('+r.fs+')':''),r.ps],['Referencia may-26 (cuadro maestro)',r.rm],['ME2N 2026: mínimo',r.mn],['ME2N 2026: ponderado',r.mw],['ME2N 2026: máximo',r.mx],['ME2N: último'+(r.mf?' ('+r.mf+')':''),r.ml],['Entrada noviembre (MB51)',r.mb],['Procedimiento excepcional',r.pp],['Compra urgente ponderada',r.pg]];
-  const prRows=pr.map(([k,v,main])=>{const rt=main?'':ratioTag(v,r._p);const cls=main?'pmain':(rt.includes('dv3')?'prow3':rt.includes('dv2')?'prow2':'');return `<tr class="${cls}"><td>${k}</td><td class="r">${fp(v)}</td><td class="r">${main?'':rt}</td></tr>`}).join('');
+  const me=r.me||[],sq=a=>a.reduce((t,x)=>t+x[3],0),sm=a=>a.reduce((t,x)=>t+x[3]*x[4],0),near=(a,b)=>pos(a)&&pos(b)&&Math.abs(a-b)<=Math.max(1e-9,b*1e-6);
+  const g=f=>{const a=me.filter(f);return a.length?[sq(a),sm(a),a.length]:null};
+  const pr=[['Precio para la mesa'+(pos(a.p)?' (ajuste manual)':' ('+pbo+')'),r._p,null,true],['Referencia del cuadro del DG',r.rf],['Contrato vigente',r.pc],['Último precio de entrada SAFIRO'+(r.fs?' ('+r.fs+')':''),r.ps],['Referencia may-26 (cuadro maestro)',r.rm],
+   ['ME2N 2026: mínimo',r.mn,g(x=>near(x[4],r.mn))],['ME2N 2026: ponderado (todos los pedidos)',r.mw,me.length?[sq(me),sm(me),me.length]:null],['ME2N 2026: máximo',r.mx,g(x=>near(x[4],r.mx))],['ME2N: último'+(r.mf?' ('+r.mf+')':''),r.ml,g(x=>x[0]===r.mf)],
+   ['Entrada noviembre (MB51)',r.mb],['Procedimiento excepcional',r.pp],['Compra urgente ponderada',r.pg]];
+  const prRows=pr.map(([k,v,qq,main])=>{const rt=main?'':ratioTag(v,r._p);const cls=main?'pmain':(rt.includes('dv3')?'prow3':rt.includes('dv2')?'prow2':'');
+   const cq=qq?`${fmt(qq[0])}<span class="mut"> · ${qq[2]} ped.</span>`:(main?`<span class="mut">licitar </span>${fmt(r._q)}`:'—');
+   return `<tr class="${cls}"><td>${k}</td><td class="r">${fp(v)}</td><td class="r">${cq}</td><td class="r">${qq?fM(qq[1]):'—'}</td><td class="r">${pos(v)?fM(v*r._q):'—'}</td><td class="r">${main?'':rt}</td></tr>`}).join('');
+  const qme=sq(me),mme=sm(me),mesesMe=r._c>0?qme/r._c:null;
+  const meLine=me.length?`<div class="stockline">Comprado en 2026 según la ME2N: <b>${fmt(qme)}</b> unidades en ${me.length} pedidos por <b>${fM(mme)}</b>${mesesMe!=null?` · equivale a <b>${nf1.format(mesesMe)} meses</b> del consumo usado (${fmt(r._c)} al mes)`:''}. A licitar: <b>${fmt(r._q)}</b> en ${S.meses} meses${qme>0?` (${nf1.format(r._q/qme)} veces lo comprado en 2026)`:''}.</div>`:'';
   $('dBody').innerHTML=`
    <div class="grid2"><div><h3>Consumo mensual por fuente (unidades por mes)</h3><div class="dchart"><canvas id="dcC"></canvas></div></div><div><h3>Precios pagados en 2026 (ME2N) contra el precio para la mesa</h3><div class="dchart"><canvas id="dcP"></canvas></div></div></div>
    <h3 style="margin-top:12px">Cantidad, monto y cobertura</h3>
@@ -267,13 +275,13 @@ function openDrawer(code){const r=R.find(x=>x.c===code);if(!r)return;cur=r;const
    <div class="stockline">Lo que hay hoy: existencia nacional <b>${fmt(r.ex)}</b> + pedido y no entregado <b>${fmt(r.pe)}</b> + falta por pedir del contrato <b>${fmt(r.fa)}</b> = <b>${fmt(stock)}</b> unidades.</div>
    <h3 style="margin-top:12px">Precio</h3>
    <div class="lbanner ${LTAG[r._lec]}"><b>${r._lec}.</b> ${lecturaTexto(r)}</div>
-   <table class="kv pt"><thead><tr><th>Fuente</th><th class="r">B/. por unidad</th><th class="r">Contra el precio para la mesa</th></tr></thead><tbody>${prRows}</tbody></table>
+   <table class="kv pt"><thead><tr><th>Fuente</th><th class="r">B/. por unidad</th><th class="r">Cantidad comprada 2026</th><th class="r">Monto pagado</th><th class="r">Monto del PU a este precio</th><th class="r">Contra el precio para la mesa</th></tr></thead><tbody>${prRows}</tbody></table>${meLine}
    <h3 style="margin-top:12px">Ajuste para la mesa</h3>
    <div class="adj"><label>Consumo mensual acordado (unidades)<input type="number" id="aQ" value="${pos(a.q)?a.q:''}" placeholder="${fmt(consumo({...r,c:'__'},S.esc))} (escenario)"></label><label>Precio para la mesa (B/. por unidad)<input type="number" step="any" id="aP" value="${pos(a.p)?a.p:''}" placeholder="${fp(pb)} (${pbo})"></label>
    <textarea id="aN" placeholder="Fundamento del ajuste (quién lo acordó, por qué)">${a.n||''}</textarea>
    <button class="btn" id="aSave">Guardar ajuste</button><button class="btn" id="aDel">Quitar ajuste</button></div>
    ${notes(r)}
-   ${r.me.length?`<h3 style="margin-top:12px">Pedidos de 2026 en la ME2N (${r.me.length})</h3><div class="tblwrap" style="max-height:240px"><table><thead><tr><th>Fecha</th><th>Pedido</th><th>Proveedor</th><th class="r">Cantidad</th><th class="r">Precio</th><th class="r">Contra la mesa</th></tr></thead><tbody>${r.me.map(x=>{const rt=ratioTag(x[4],r._p);return `<tr class="${rt.includes('dv3')?'prow3':rt.includes('dv2')?'prow2':''}"><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="r">${fmt(x[3])}</td><td class="r">${fp(x[4])}</td><td class="r">${rt}</td></tr>`}).join('')}</tbody></table></div>`:''}`;
+   ${r.me.length?`<h3 style="margin-top:12px">Pedidos de 2026 en la ME2N (${r.me.length})</h3><div class="tblwrap" style="max-height:240px"><table><thead><tr><th>Fecha</th><th>Pedido</th><th>Proveedor</th><th class="r">Cantidad</th><th class="r">Precio</th><th class="r">Monto</th><th class="r">Contra la mesa</th></tr></thead><tbody>${r.me.map(x=>{const rt=ratioTag(x[4],r._p);return `<tr class="${rt.includes('dv3')?'prow3':rt.includes('dv2')?'prow2':''}"><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="r">${fmt(x[3])}</td><td class="r">${fp(x[4])}</td><td class="r">${fM(x[3]*x[4])}</td><td class="r">${rt}</td></tr>`}).join('')}</tbody></table></div>`:''}`;
   $('drw').classList.add('open');
   chartBase();
   const lab=['Base acordada','SALMI sin tope','Despacho (base)','Cuadro del DG','Acto vigente','Despacho nov'],val=[r.cb,r.cr,r.cd,r.cg,r.ca,r.cn];
