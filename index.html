@@ -94,6 +94,36 @@ tr.prow2 td{background:var(--p-amber)!important}tr.prow3 td{background:var(--p-r
 .vh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,var(--bg),var(--bg2));color:#fff;font-size:14px}.vh b{flex:1}
 .vh .x{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;height:30px;width:30px;cursor:pointer}
 .vbox video{display:block;width:100%;max-height:78vh;background:#000}
+.mlist,.msort,.mhint{display:none}.mhint{font-size:12px;color:var(--muted);margin:4px 0}
+.mcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.mcard .mn{font-weight:700;font-size:14px;line-height:1.3}.mcard .mc{font-size:12px;color:var(--muted);margin:2px 0 6px}
+.mcard .mg{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px;color:var(--sub);margin-top:6px}.mcard .mg b{display:block;font-size:14px;color:var(--text)}
+.mmore{width:100%;margin:4px 0 12px}
+.ptw{overflow-x:auto;-webkit-overflow-scrolling:touch}.pt td:first-child{min-width:190px}
+@media(max-width:1100px){.dk{grid-template-columns:repeat(3,1fr)}.drawer{width:100%}}
+@media(max-width:760px){
+ body{font-size:15px}
+ .topbar{padding:6px 8px;gap:5px}.topbar img{width:32px;height:32px}
+ .title{font-size:12.5px;line-height:1.2;min-width:0;flex:1 1 0}.title small{display:none}
+ .hbtn{font-size:0;width:36px!important;height:36px;padding:0;justify-content:center;gap:0;flex:none}.hbtn svg{width:19px;height:19px}
+ .menu-panel{right:-50px;min-width:240px}
+ main{padding:8px}
+ .params{grid-template-columns:1fr 1fr;gap:8px}.params label>span{white-space:normal;line-height:1.2}
+ .params input,.params select,.filters input,.filters select{height:40px;font-size:15px;width:100%}
+ .kpis{grid-template-columns:1fr 1fr;gap:6px}.kpi{padding:7px 9px}.kpi .l,.kpi .s{white-space:normal}.kpi .v{font-size:16px}
+ .charts .panel{height:280px}.charts h3,.panel h3{font-size:12.5px}
+ .filters{gap:6px}.filters>*{flex:1 1 100%}.filters .chk input{width:20px;height:20px;flex:none}.filters #fQ{min-width:0!important}.filters .chk{flex:1 1 45%;font-size:13px;min-height:32px}.filters .btn{height:40px}
+ .tblwrap#tw{display:none}.mlist{display:block}.msort{display:block}.mhint{display:block}
+ .drawer{width:100%}.dh{padding:10px}.dh h2{font-size:14px}.dh .x{height:38px;width:38px;flex:none}
+ .db{padding:10px}.grid2{grid-template-columns:1fr}.dchart{height:240px}
+ .dk{grid-template-columns:1fr 1fr}.dk .v{font-size:15px}
+ .adj{grid-template-columns:1fr}.adj textarea{grid-column:1}.adj input{height:40px;font-size:15px}
+ .pt{min-width:720px}.lbanner{font-size:13px}
+ .lmodal,.vmodal{padding:0}.lbox{max-height:100vh;height:100vh;border-radius:0}.vbox{border-radius:0}
+ .lbox table{min-width:900px}
+ .tour-box{left:10px!important;right:10px!important;max-width:none;width:auto}
+ .mini{height:30px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -143,11 +173,12 @@ tr.prow2 td{background:var(--p-amber)!important}tr.prow3 td{background:var(--p-r
       <label class="chk"><input type="checkbox" id="fPue">Necesita compra puente</label>
       <label class="chk"><input type="checkbox" id="fVit">Solo vitales</label>
       <label class="chk"><input type="checkbox" id="fAdj">Solo con ajuste</label>
+      <select id="mSort" class="msort"><option value="mPU|-1">Ordenar: mayor monto</option><option value="_m1|-1">Mayor monto en el año de inicio</option><option value="_pue|-1">Mayor compra puente</option><option value="_cub|1">Menor cobertura</option><option value="_disp|-1">Mayor diferencia de consumo</option><option value="n|1">Medicamento (A-Z)</option></select>
       <button class="btn" id="btnClear">Limpiar filtros</button>
       <span class="foot" id="cnt"></span>
     </div>
-    <div class="tblwrap"><table id="tbl"><thead><tr id="thr"></tr></thead><tbody id="tb"></tbody></table></div>
-    <div class="foot" id="footnote"></div>
+    <div class="tblwrap" id="tw"><table id="tbl"><thead><tr id="thr"></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="mlist" id="mlist"></div><div class="foot" id="footnote"></div>
   </section>
 </main>
 <aside class="drawer" id="drw"><div class="dh"><h2 id="dTitle"></h2><button class="x" id="dClose" aria-label="Cerrar">×</button></div><div class="db" id="dBody"></div></aside>
@@ -233,7 +264,11 @@ function renderTable(){renderHead();const F=filtered();
   const tot=F.reduce((a,r)=>a+r.mPU,0);
   $('tb').innerHTML=F.map(r=>`<tr data-c="${r.c}"><td>${r.c}</td><td class="name">${r.n}${r._adj?' <span class="tag t-adj">ajustado</span>':''}</td><td>${r.vi||''}</td><td class="r">${fmt(r._c)}</td><td class="r">${fmt(r._q)}</td><td class="r">${fmt(r._comp)}</td><td class="r">${fp(r._p)}</td><td class="r">${fp(r.mn)}</td><td class="r">${fp(r.mx)}</td><td><span class="tag ${LTAG[r._lec]}">${r._lec}</span></td><td class="r">${fmt(r.mPU)}</td><td class="r">${fmt(r._m1)}</td><td class="r">${r._cub==null?'—':nf1.format(r._cub)}</td><td class="r">${r._pue>0?fmt(r._pue):'—'}</td><td class="r">${r._disp?nf1.format(r._disp):'—'}</td></tr>`).join('');
   $('cnt').textContent=`${nf0.format(F.length)} renglones · ${fM(tot)}`;
+  MF=F;mShown=40;renderM();
   document.querySelectorAll('#tb tr').forEach(tr=>tr.onclick=()=>openDrawer(tr.dataset.c))}
+let MF=[],mShown=40;
+function renderM(){const L=MF.slice(0,mShown);$('mlist').innerHTML=L.map(r=>`<div class="mcard" data-c="${r.c}"><div class="mn">${r.n}${r._adj?' <span class="tag t-adj">ajustado</span>':''}</div><div class="mc">${r.c}${r.vi==='Sí'?' · vital':''} · <span class="tag ${LTAG[r._lec]}">${r._lec}</span></div><div class="mg"><div>Monto del PU<b>${fM(r.mPU)}</b></div><div>En ${months().y1}<b>${fM(r._m1)}</b></div><div>Cantidad a licitar<b>${fmt(r._q)}</b></div><div>Precio para la mesa<b>${fp(r._p)}</b></div><div>Cubre hasta<b>${r._cub==null?'—':fD(addMonths(S.corte,r._cub))}</b></div><div>Compra puente<b>${r._pue>0?abbr(r._pue)+' u.':'No necesita'}</b></div></div></div>`).join('')+(MF.length>mShown?`<button class="btn mmore" id="mMore">Ver ${nf0.format(Math.min(40,MF.length-mShown))} más (de ${nf0.format(MF.length-mShown)} restantes)</button>`:'');
+  document.querySelectorAll('.mcard').forEach(c=>c.onclick=()=>openDrawer(c.dataset.c));const mb=$('mMore');if(mb)mb.onclick=()=>{mShown+=40;renderM()}}
 function kvRows(a){return '<table class="kv">'+a.map(([k,v])=>`<tr><td>${k}</td><td class="r">${v}</td></tr>`).join('')+'</table>'}
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function addMonths(iso,m){const d=dparse(iso);return new Date(d.getTime()+m*30.4375*864e5)}
@@ -275,7 +310,7 @@ function openDrawer(code){const r=R.find(x=>x.c===code);if(!r)return;cur=r;const
    <div class="stockline">Lo que hay hoy: existencia nacional <b>${fmt(r.ex)}</b> + pedido y no entregado <b>${fmt(r.pe)}</b> + falta por pedir del contrato <b>${fmt(r.fa)}</b> = <b>${fmt(stock)}</b> unidades.</div>
    <h3 style="margin-top:12px">Precio</h3>
    <div class="lbanner ${LTAG[r._lec]}"><b>${r._lec}.</b> ${lecturaTexto(r)}</div>
-   <table class="kv pt"><thead><tr><th>Fuente</th><th class="r">B/. por unidad</th><th class="r">Cantidad comprada 2026</th><th class="r">Monto pagado</th><th class="r">Monto del PU a este precio</th><th class="r">Contra el precio para la mesa</th></tr></thead><tbody>${prRows}</tbody></table>${meLine}
+   <div class="mhint">Deslice la tabla hacia la izquierda para ver cantidades y montos →</div><div class="ptw"><table class="kv pt"><thead><tr><th>Fuente</th><th class="r">B/. por unidad</th><th class="r">Cantidad comprada 2026</th><th class="r">Monto pagado</th><th class="r">Monto del PU a este precio</th><th class="r">Contra el precio para la mesa</th></tr></thead><tbody>${prRows}</tbody></table></div>${meLine}
    <h3 style="margin-top:12px">Ajuste para la mesa</h3>
    <div class="adj"><label>Consumo mensual acordado (unidades)<input type="number" id="aQ" value="${pos(a.q)?a.q:''}" placeholder="${fmt(consumo({...r,c:'__'},S.esc))} (escenario)"></label><label>Precio para la mesa (B/. por unidad)<input type="number" step="any" id="aP" value="${pos(a.p)?a.p:''}" placeholder="${fp(pb)} (${pbo})"></label>
    <textarea id="aN" placeholder="Fundamento del ajuste (quién lo acordó, por qué)">${a.n||''}</textarea>
@@ -339,13 +374,14 @@ async function init(){
   $('footnote').innerHTML=`Precio para la mesa: referencia del cuadro del DG; si no hay, contrato vigente; si no, último precio de la ME2N; si no, entrada de noviembre en la MB51. ME2N: de ${nf0.format(m.me2n.lineas)} líneas se quitaron ${m.me2n.borradas} borradas, ${m.me2n.excluidas['precio 0']||0} con precio 0, ${m.me2n.excluidas['cantidad menor que 1']||0} con cantidad menor que 1 y ${Object.entries(m.me2n.excluidas).filter(([k])=>k.startsWith('precio más')).map(([,v])=>v)[0]||0} con el valor total cargado como precio. Los ajustes se guardan solo en este navegador; para compartirlos use Descargas › Exportar ajustes.`;
   writeParams();['pEsc','pIni','pCorte','pMeses','pPct','pBajo','pAlto'].forEach(id=>$(id).addEventListener('change',readParams));
   ['fQ'].forEach(id=>$(id).addEventListener('input',renderTable));['fLic','fLec','fDisp','fPue','fVit','fAdj'].forEach(id=>$(id).addEventListener('change',renderTable));
-  $('btnClear').onclick=()=>{$('fQ').value='';$('fLic').value='SI';$('fLec').value='';['fDisp','fPue','fVit','fAdj'].forEach(id=>$(id).checked=false);sortK='mPU';sortD=-1;renderTable()};
+  $('btnClear').onclick=()=>{$('fQ').value='';$('fLic').value='SI';$('fLec').value='';['fDisp','fPue','fVit','fAdj'].forEach(id=>$(id).checked=false);sortK='mPU';sortD=-1;$('mSort').value='mPU|-1';renderTable()};
   $('btnDefaults').onclick=()=>{S={...DEF};writeParams();lsSet('pu2027_estado',S);refresh();toast('Parámetros de la mesa restablecidos')};
   $('btnTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;lsSet('pu2027_tema',t);refresh()};
   $('btnMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('open')};document.addEventListener('click',()=>$('menu').classList.remove('open'));
   $('mExcel').onclick=excel;$('mExpAdj').onclick=expAdj;$('mImpAdj').onclick=()=>$('fileAdj').click();$('mReset').onclick=()=>{ADJ={};lsSet('pu2027_ajustes',ADJ);refresh();toast('Ajustes borrados en este navegador')};
   $('dClose').onclick=()=>$('drw').classList.remove('open');document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('drw').classList.remove('open');$('lModal').classList.remove('open');$('vModal').classList.remove('open');try{$('vPlayer').pause()}catch(err){}}});
   $('btnTour').onclick=()=>tour(0);
+  $('mSort').onchange=()=>{const [k,d]=$('mSort').value.split('|');sortK=k;sortD=+d;renderTable()};
   $('bTop20').onclick=()=>openTop(20);$('bTop50').onclick=()=>openTop(50);$('lClose').onclick=()=>$('lModal').classList.remove('open');$('lModal').onclick=e=>{if(e.target.id==='lModal')$('lModal').classList.remove('open')};
   $('btnVideo').onclick=()=>{$('vModal').classList.add('open');try{$('vPlayer').play()}catch(e){}};
   const vclose=()=>{$('vModal').classList.remove('open');try{$('vPlayer').pause()}catch(e){}};$('vClose').onclick=vclose;$('vModal').onclick=e=>{if(e.target.id==='vModal')vclose()};
