@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precio Único 2027 · Seguimiento de la ejecución</title>
+<link rel="icon" href="https://torredecontrolcss.github.io/REPOSICION_UE_CSS/favicon.ico">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<style>
+
+:root{--bg:#0b1f3a;--bg2:#133a74;--card:#ffffff;--muted:#6b7280;--text:#0f172a;--sub:#334155;--border:#e5e7eb;--canvas:#f6f7fb;--row:#ffffff;--rowalt:#f9fafb;--hover:#eef4ff;
+--p-blue:#dbeafe;--p-green:#dcfce7;--p-amber:#fef3c7;--p-red:#fee2e2;--p-violet:#ede9fe;--p-slate:#e2e8f0;--ink-blue:#1e40af;--ink-green:#166534;--ink-amber:#92400e;--ink-red:#991b1b;--ink-violet:#5b21b6;--ink-slate:#334155}
+[data-theme="dark"]{--bg:#0a1120;--bg2:#0f2142;--card:#0f172a;--muted:#94a3b8;--text:#e5e7eb;--sub:#cbd5e1;--border:#334155;--canvas:#0b1220;--row:#0f172a;--rowalt:#111c33;--hover:#1a2a4a;
+--p-blue:#1e3a5f;--p-green:#14432a;--p-amber:#4a3610;--p-red:#4c1d1d;--p-violet:#33215e;--p-slate:#1f2937;--ink-blue:#bfdbfe;--ink-green:#bbf7d0;--ink-amber:#fde68a;--ink-red:#fecaca;--ink-violet:#ddd6fe;--ink-slate:#e2e8f0}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;margin:0;background:var(--canvas);color:var(--text);font-size:14px}
+.topbar{background:linear-gradient(90deg,var(--bg),var(--bg2));color:#fff;padding:10px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.topbar img{width:48px;height:48px;border-radius:10px}
+.title{font-size:16px;font-weight:700;flex:1 1 auto;min-width:200px}
+.title small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.proc{font-size:11px;line-height:1.5;text-align:right;opacity:.9;white-space:nowrap}
+@media(max-width:1100px){.proc{display:none}}
+.hbtn{height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:transparent;color:#fff;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.hbtn:hover{background:rgba(255,255,255,.1)}
+.hbtn svg{width:18px;height:18px}
+.icon-sun{display:none}[data-theme="dark"] .icon-sun{display:block}[data-theme="dark"] .icon-moon{display:none}
+.menu{position:relative}.menu-panel{display:none;position:absolute;right:0;top:44px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;min-width:260px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:6px;z-index:30}
+.menu.open .menu-panel{display:block}
+.menu-panel button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:8px;color:var(--text);cursor:pointer;font-size:13px}
+.menu-panel button:hover{background:var(--hover)}
+main{padding:12px 14px;max-width:1800px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.params{display:grid;grid-template-columns:1.7fr repeat(7,minmax(110px,1fr));gap:10px;align-items:end}
+@media(max-width:1300px){.params{grid-template-columns:repeat(4,1fr)}}
+.params label{font-size:11.5px;color:var(--sub);display:flex;flex-direction:column;gap:3px;font-weight:600;min-width:0}
+.params label>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.params input,.params select,.filters input,.filters select{height:32px;border:1px solid var(--border);border-radius:8px;padding:0 8px;background:var(--card);color:var(--text);font-size:13px}
+.params .calc{font-size:11px;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:1300px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.kpi{border-radius:8px;padding:5px 10px;min-width:0}
+.kpi .l,.kpi .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:17px;font-weight:700;line-height:1.2}.kpi .l{font-size:11px;opacity:.9}.kpi .s{font-size:10.5px;opacity:.8}
+.k-blue{background:var(--p-blue);color:var(--ink-blue)}.k-green{background:var(--p-green);color:var(--ink-green)}.k-amber{background:var(--p-amber);color:var(--ink-amber)}.k-red{background:var(--p-red);color:var(--ink-red)}.k-violet{background:var(--p-violet);color:var(--ink-violet)}.k-slate{background:var(--p-slate);color:var(--ink-slate)}
+.charts{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:1200px){.charts{grid-template-columns:1fr}}
+.charts .panel{height:300px;display:flex;flex-direction:column}.charts h3,.panel h3{margin:0 0 6px;font-size:13px;color:var(--sub)}
+.charts canvas{flex:1;min-height:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.filters .chk{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--sub)}
+.btn{height:34px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer;font-weight:600;font-size:13px}
+.btn:hover{background:var(--hover)}
+.tblwrap{overflow:auto;max-height:calc(100vh - 160px);border:1px solid var(--border);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{position:sticky;top:0;background:#1f3864;color:#fff;text-align:left;padding:8px;font-weight:600;cursor:pointer;white-space:nowrap;z-index:2}
+th.r,td.r{text-align:right}th .ar{opacity:.6;font-size:10px;margin-left:3px}
+td{padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr:nth-child(even){background:var(--rowalt)}tbody tr:hover{background:var(--hover);cursor:pointer}
+td.name{white-space:normal;min-width:260px;max-width:360px}
+.tag{display:inline-block;white-space:nowrap;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:600}
+.t-ok{background:var(--p-green);color:var(--ink-green)}.t-low{background:var(--p-red);color:var(--ink-red)}.t-high{background:var(--p-amber);color:var(--ink-amber)}.t-uom{background:var(--p-violet);color:var(--ink-violet)}.t-none{background:var(--p-slate);color:var(--ink-slate)}.t-adj{background:var(--p-blue);color:var(--ink-blue)}
+.foot{font-size:12px;color:var(--muted);margin:8px 2px}
+.drawer{position:fixed;top:0;right:0;width:min(1120px,100%);height:100vh;background:var(--card);border-left:1px solid var(--border);box-shadow:-10px 0 30px rgba(0,0,0,.25);z-index:40;transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{background:linear-gradient(90deg,var(--bg),var(--bg2));color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.dh h2{font-size:15px;margin:0;flex:1}.dh .x{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;height:32px;width:32px;cursor:pointer}
+.db{padding:12px 14px;overflow:auto;flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv{width:100%;font-size:12.5px}.kv td{border-bottom:1px solid var(--border);padding:5px 6px;white-space:normal}.kv td:first-child{color:var(--sub)}
+.dchart{height:260px;position:relative}
+.adj{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.adj label{font-size:12px;color:var(--sub);display:flex;flex-direction:column;gap:3px;font-weight:600}
+.adj input,.adj textarea{font-family:inherit;border:1px solid var(--border);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--text);font-size:13px}
+.adj textarea{grid-column:1/3;min-height:54px}
+.note{font-size:12px;color:var(--sub);background:var(--p-slate);border-radius:8px;padding:8px;margin-top:8px;white-space:normal}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f3864;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.tour-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:none}
+.tour-box{position:fixed;z-index:72;background:var(--card);color:var(--text);border-radius:12px;padding:14px;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none}
+.tour-hl{position:relative;z-index:71 !important;box-shadow:0 0 0 4px #60a5fa;border-radius:12px}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+.dk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.dk .kpi{padding:6px 8px}.dk .l{font-size:11px;white-space:normal;line-height:1.2}.dk .v{font-size:16px;white-space:normal;line-height:1.2;margin:2px 0}.dk .s{font-size:10.5px;white-space:normal;line-height:1.25}
+.stockline{font-size:12.5px;color:var(--sub);margin-top:6px}.mut{color:var(--muted);font-weight:400;font-size:11px}
+.lbanner{border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:6px;white-space:normal}
+.pt th{position:static;background:var(--p-slate);color:var(--ink-slate);cursor:default}.pt td{padding:5px 8px}
+.pt tr.pmain td{font-weight:700;background:var(--p-blue);color:var(--ink-blue)}
+tr.prow2 td{background:var(--p-amber)!important}tr.prow3 td{background:var(--p-red)!important}
+.dv{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}.dv0{background:var(--p-green);color:var(--ink-green)}.dv1{background:var(--p-slate);color:var(--ink-slate)}.dv2{background:#fde68a;color:#78350f}.dv3{background:#fca5a5;color:#7f1d1d}
+.lmodal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:75;display:none;align-items:center;justify-content:center;padding:20px}.lmodal.open{display:flex}
+.lbox{background:var(--card);border-radius:12px;width:min(1300px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}.lbox .tblwrap{border:0;border-radius:0;max-height:none;flex:1}
+.mini{height:24px;padding:0 8px;font-size:11px;margin-left:4px}
+.vmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.vmodal.open{display:flex}.vbox{background:var(--card);border-radius:12px;overflow:hidden;width:min(1200px,100%);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.vh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,var(--bg),var(--bg2));color:#fff;font-size:14px}.vh b{flex:1}
+.vh .x{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;height:30px;width:30px;cursor:pointer}
+.vbox video{display:block;width:100%;max-height:78vh;background:#000}
+.mlist,.msort,.mhint{display:none}.mhint{font-size:12px;color:var(--muted);margin:4px 0}
+.mcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.mcard .mn{font-weight:700;font-size:14px;line-height:1.3}.mcard .mc{font-size:12px;color:var(--muted);margin:2px 0 6px}
+.mcard .mg{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px;color:var(--sub);margin-top:6px}.mcard .mg b{display:block;font-size:14px;color:var(--text)}
+.mmore{width:100%;margin:4px 0 12px}
+.ptw{overflow-x:auto;-webkit-overflow-scrolling:touch}.pt td:first-child{min-width:190px}
+@media(max-width:1100px){.dk{grid-template-columns:repeat(3,1fr)}.drawer{width:100%}}
+@media(max-width:760px){
+ body{font-size:15px}
+ .topbar{padding:6px 8px;gap:5px}.topbar img{width:32px;height:32px}
+ .title{font-size:12.5px;line-height:1.2;min-width:0;flex:1 1 0}.title small{display:none}
+ .hbtn{font-size:0;width:36px!important;height:36px;padding:0;justify-content:center;gap:0;flex:none}.hbtn svg{width:19px;height:19px}
+ .menu-panel{right:-50px;min-width:240px}
+ main{padding:8px}
+ .params{grid-template-columns:1fr 1fr;gap:8px}.params label>span{white-space:normal;line-height:1.2}
+ .params input,.params select,.filters input,.filters select{height:40px;font-size:15px;width:100%}
+ .kpis{grid-template-columns:1fr 1fr;gap:6px}.kpi{padding:7px 9px}.kpi .l,.kpi .s{white-space:normal}.kpi .v{font-size:16px}
+ .charts .panel{height:280px}.charts h3,.panel h3{font-size:12.5px}
+ .filters{gap:6px}.filters>*{flex:1 1 100%}.filters .chk input{width:20px;height:20px;flex:none}.filters #fQ{min-width:0!important}.filters .chk{flex:1 1 45%;font-size:13px;min-height:32px}.filters .btn{height:40px}
+ .tblwrap#tw{display:none}.mlist{display:block}.msort{display:block}.mhint{display:block}
+ .drawer{width:100%}.dh{padding:10px}.dh h2{font-size:14px}.dh .x{height:38px;width:38px;flex:none}
+ .db{padding:10px}.grid2{grid-template-columns:1fr}.dchart{height:240px}
+ .dk{grid-template-columns:1fr 1fr}.dk .v{font-size:15px}
+ .adj{grid-template-columns:1fr}.adj textarea{grid-column:1}.adj input{height:40px;font-size:15px}
+ .pt{min-width:720px}.lbanner{font-size:13px}
+ .lmodal,.vmodal{padding:0}.lbox{max-height:100vh;height:100vh;border-radius:0}.vbox{border-radius:0}
+ .lbox table{min-width:900px}
+ .tour-box{left:10px!important;right:10px!important;max-width:none;width:auto}
+ .mini{height:30px;font-size:12px}
+}
+a.hbtn{text-decoration:none}
+.demo{background:var(--p-amber);color:var(--ink-amber);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.tabs button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer;font-size:13px}
+.tabs button.on.t-blue{background:var(--p-blue);color:var(--ink-blue);border-color:transparent}.tabs button.on.t-violet{background:var(--p-violet);color:var(--ink-violet);border-color:transparent}
+.tabs button.on.t-amber{background:var(--p-amber);color:var(--ink-amber);border-color:transparent}.tabs button.on.t-green{background:var(--p-green);color:var(--ink-green);border-color:transparent}
+.kpis .kpi{cursor:pointer}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0;font-size:11.5px;color:var(--sub)}
+.chev{position:relative;background:var(--p-slate);color:var(--ink-slate);padding:5px 14px 5px 18px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);font-weight:600}
+.chev:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);padding-left:12px}
+.dots{display:inline-flex;gap:3px}.dot{width:14px;height:14px;border-radius:4px;display:inline-block;background:var(--p-slate)}
+.dot.ok{background:#22c55e}.dot.cur{background:#3b82f6}.dot.late{background:#ef4444}.dot.pend{background:var(--p-slate);outline:1px solid var(--border)}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0 10px}
+.tl .st{border-radius:10px;padding:8px;font-size:12px;background:var(--p-slate);color:var(--ink-slate)}
+.tl .st.ok{background:var(--p-green);color:var(--ink-green)}.tl .st.late{background:var(--p-red);color:var(--ink-red)}.tl .st.cur{background:var(--p-blue);color:var(--ink-blue)}
+.tl .st b{display:block;font-size:12.5px}.tl .st .d{font-size:15px;font-weight:700;margin:3px 0}
+.tl select,.tl input{width:100%;margin-top:4px;height:28px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text);font-size:12px}
+.agbox{background:var(--p-green);color:var(--ink-green);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13px}
+.agbox .btn{margin:6px 6px 0 0}
+.lunhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lunhead input{height:32px;border:1px solid var(--border);border-radius:8px;padding:0 8px;background:var(--card);color:var(--text)}
+.btn.act{background:#1e40af;color:#fff;border-color:#1e40af}
+.jefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;margin:10px 0}
+.jef{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.jef h4{margin:0 0 6px;font-size:14px}.jef .vv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.vv span{border-radius:8px;padding:4px 8px;font-size:12px;font-weight:600}
+.jef textarea{width:100%;min-height:34px;border:1px solid var(--border);border-radius:8px;padding:5px 7px;font-family:inherit;font-size:12.5px;background:var(--card);color:var(--text);margin-top:4px}
+.jef label{font-size:11.5px;color:var(--muted);font-weight:600;display:block;margin-top:4px}
+.jef .lst{font-size:12px;color:var(--sub);margin:4px 0}.jef .lst a{color:var(--ink-blue);cursor:pointer;text-decoration:underline}
+.cform{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.cform input,.cform select{height:32px;border:1px solid var(--border);border-radius:8px;padding:0 8px;background:var(--card);color:var(--text)}.cform input#cA{flex:1 1 280px}
+tr.late td{background:var(--p-red)!important}
+.agcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:10px 0}
+.agc{border-radius:12px;padding:12px;background:var(--p-green);color:var(--ink-green)}.agc h4{margin:0 0 6px;font-size:14px}.agc p{margin:4px 0;font-size:12.5px}.agc .k{font-weight:700}
+.fases{display:flex;gap:4px;flex-wrap:wrap}.fases .chev{flex:1 1 220px;padding:10px 18px 10px 22px;font-weight:400;font-size:12.5px}.fases .chev b{display:block;font-size:13px}
+.agint p{font-size:13.5px;line-height:1.5;margin:4px 0}
+.inp{width:100%;height:26px;border:1px solid var(--border);border-radius:6px;padding:0 6px;background:var(--card);color:var(--text);font-size:12px}
+@media(max-width:760px){.tl{grid-template-columns:1fr 1fr}.jefs{grid-template-columns:1fr}.fases .chev{flex:1 1 100%}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <img src="https://raw.githubusercontent.com/TorredeControlCSS/REPOSICION_UE_CSS/main/icons/icon-192.png" alt="CSS">
+  <div class="title">Precio Único 2027 · Seguimiento de la ejecución<small>Dirección Nacional de Logística · calendario por renglón, partidas y revisión de los lunes</small></div>
+  <div class="proc" id="proc"></div>
+  <a class="hbtn" href="./" title="Volver al modelo de cantidades y precios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>Modelo de precios</a>
+  <button class="hbtn" id="btnTour" title="Ver tutorial guiado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><circle cx="12" cy="17" r=".6"/></svg>Ver tutorial guiado</button>
+  <div class="menu" id="menu"><button class="hbtn" id="btnMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Descargas</button>
+    <div class="menu-panel">
+      <button id="mCal">Descargar Excel del calendario por renglón</button>
+      <button id="mPar">Descargar Excel de partidas por renglón y mes</button>
+      <button id="mActa">Descargar acta de la revisión de los lunes</button>
+      <button id="mExp">Exportar el seguimiento (archivo para compartir)</button>
+      <button id="mImp">Importar seguimiento</button>
+    </div></div>
+  <button class="hbtn" id="btnTheme" title="Cambiar tema" style="width:38px;padding:0;justify-content:center"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <input type="file" id="fileImp" accept=".json" style="display:none">
+</header>
+<main>
+  <div class="demo" id="demo"><b>Herramienta en demostración.</b> Los avances que registre se guardan en este navegador y se comparten con «Exportar el seguimiento». En la siguiente fase se conecta al servidor, junto con la Ventanilla Única de Reportes, para que todas las jefaturas vean lo mismo.</div>
+  <nav class="tabs" id="tabs">
+    <button data-t="cal" class="on t-blue">Calendario por renglón</button>
+    <button data-t="par" class="t-violet">Partidas por renglón</button>
+    <button data-t="lun" class="t-amber">Revisión de los lunes</button>
+    <button data-t="age" class="t-green">Agentes de apoyo</button>
+  </nav>
+  <section id="v-cal" class="view">
+    <div class="kpis" id="kCal"></div>
+    <div class="steps" id="stepsLegend"></div>
+    <div class="filters">
+      <input id="fQ" placeholder="Buscar código, medicamento, proveedor o planificador" style="min-width:300px">
+      <select id="fU"><option value="pue">Con compra puente</option><option value="venc">Fecha ideal de solicitud ya pasó</option><option value="30">Fecha límite en los próximos 30 días</option><option value="atr">Con algún paso vencido</option><option value="all">Todos los renglones a licitar</option></select>
+      <select id="fPl"><option value="">Todos los planificadores</option></select>
+      <label class="chk"><input type="checkbox" id="fVi">Solo vitales</label>
+      <button class="btn" id="btnClr">Limpiar filtros</button>
+      <span class="foot" id="cntCal"></span>
+    </div>
+    <div class="tblwrap" id="twCal"><table><thead><tr id="thCal"></tr></thead><tbody id="tbCal"></tbody></table></div>
+    <div class="mlist" id="mlCal"></div>
+  </section>
+  <section id="v-par" class="view" style="display:none">
+    <div class="kpis" id="kPar"></div>
+    <div class="panel"><h3>Partida a comprometer por mes: compra puente por mes de certificación y Precio Único por mes de ejecución (millones de B/.)</h3><div style="height:260px"><canvas id="chPar"></canvas></div></div>
+    <div class="filters">
+      <input id="pQ" placeholder="Buscar código o medicamento" style="min-width:260px">
+      <select id="pE"><option value="">Todos los estados</option><option>Sin solicitar</option><option>Solicitada</option><option>Certificada</option></select>
+      <label class="chk"><input type="checkbox" id="pPue" checked>Solo con compra puente</label>
+      <button class="btn" id="pClr">Limpiar filtros</button>
+      <span class="foot" id="cntPar"></span>
+    </div>
+    <div class="tblwrap"><table><thead><tr id="thPar"></tr></thead><tbody id="tbPar"></tbody></table></div>
+  </section>
+  <section id="v-lun" class="view" style="display:none">
+    <div class="panel lunhead"><label>Reunión del lunes <input type="date" id="lFecha"></label><span class="foot">30 minutos · cada jefatura responde por sus plazos vencidos: qué reto tiene, qué hizo, qué hará y qué se lo impide.</span><button class="btn act" id="lSave">Guardar la reunión</button><button class="btn" id="lActa">Descargar acta</button></div>
+    <div class="jefs" id="jefs"></div>
+    <div class="panel"><h3>Compromisos <span class="foot" id="cntCom"></span></h3>
+      <div class="cform"><select id="cJ"></select><input id="cA" placeholder="Compromiso: qué se hará"><input id="cR" placeholder="Responsable (nombre)"><input type="date" id="cF"><button class="btn act" id="cAdd">Agregar compromiso</button></div>
+      <div class="tblwrap" style="max-height:none"><table><thead><tr><th>Jefatura</th><th>Compromiso</th><th>Responsable</th><th>Fecha</th><th>Estado</th><th>Registrado</th><th></th></tr></thead><tbody id="tbCom"></tbody></table></div>
+    </div>
+    <div class="panel"><h3>Reuniones guardadas</h3><div id="hist" class="foot"></div></div>
+  </section>
+  <section id="v-age" class="view" style="display:none">
+    <div class="panel agint"><h3>Qué son los agentes de apoyo</h3><p>Son programas que hacen el trabajo de oficina repetitivo que hoy consume el día de Planificación, de Recepción y de Kardex: copiar datos de un sistema a otro, armar borradores, revisar que las cifras cuadren y recordar fechas. <b>No deciden ni firman:</b> preparan y avisan. Cada borrador lo revisa y lo firma el servidor público responsable, como hoy.</p></div>
+    <div class="agcards" id="agCards"></div>
+    <div class="panel"><h3>Cómo se implementan</h3><div class="fases" id="fases"></div></div>
+    <div class="panel"><h3>Bandeja de los agentes hoy</h3><div class="kpis" id="kAge"></div><h3 style="margin-top:12px">Precios unitarios con posible error de captura en los tránsitos</h3><div class="tblwrap" style="max-height:320px"><table><thead><tr><th>Código</th><th>Medicamento</th><th>Documento</th><th class="r">Precio capturado</th><th class="r">Precio para la mesa</th><th class="r">Veces</th></tr></thead><tbody id="tbErr"></tbody></table></div></div>
+  </section>
+  <div class="foot" id="foot"></div>
+</main>
+<div class="drawer" id="drw"><div class="dh"><h2 id="dT"></h2><button class="x" id="dX" aria-label="Cerrar">×</button></div><div class="db" id="dB"></div></div>
+<div class="tour-mask" id="tourMask"></div><div class="tour-box" id="tourBox"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DATA_URL='data/seguimiento.json',LOGO='https://raw.githubusercontent.com/TorredeControlCSS/REPOSICION_UE_CSS/main/icons/icon-192.png';
+const nf0=new Intl.NumberFormat('es-PA',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('es-PA',{maximumFractionDigits:1,minimumFractionDigits:1});
+const fmt=v=>v==null||v===''?'—':nf0.format(v),fM=v=>'B/. '+(Math.abs(v)>=1e6?nf1.format(v/1e6)+' M':nf0.format(v));
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fD=s=>{if(!s)return '—';const [y,m,d]=s.slice(0,10).split('-');return `${+d}-${MES[+m-1]}-${y.slice(2)}`};
+const addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const HOY=new Date().toISOString().slice(0,10);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const STEPS=[{k:'par',n:'Partida certificada',r:'Control de Presupuesto',plan:r=>r.P},{k:'sol',n:'Solicitud de entrega emitida',r:'Planificación',plan:r=>r.S},
+ {k:'ent',n:'Entrega del proveedor',r:'Proveedor · seguimiento de Planificación',plan:r=>r.Ee},{k:'cit',n:'Cita y recepción',r:'Almacén · Recepción',plan:r=>r.Ee&&addD(r.Ee,8)},
+ {k:'reg',n:'Registro SALMI y SAP-SAFIRO',r:'Capturadores · Kardex',plan:r=>r.Ee&&addD(r.Ee,11)},{k:'des',n:'Despacho a las unidades',r:'Jefatura de Almacén',plan:r=>r.Ee&&addD(r.Ee,14)}];
+const EST=['Pendiente','En curso','Cumplido'];
+let D,R=[],ST,sortK='S',sortD=1,psortK='mp',psortD=-1,ch=null,cur=null;
+function stepState(r,s){const h=((ST.hitos[r.c]||{})[s.k])||{};const e=h.e||'Pendiente';const pl=s.plan(r);if(e==='Cumplido')return 'ok';if(pl&&pl<HOY)return 'late';if(e==='En curso')return 'cur';return 'pend'}
+function nextStep(r){for(const s of STEPS){if(stepState(r,s)!=='ok')return s}return null}
+function save(){lsSet('pu2027_seg',ST)}
+function partida(r){return ST.partidas[r.c]||{pt:'',e:'Sin solicitar',m:''}}
+/* ---------- Calendario */
+const CCOLS=[['c','Código'],['n','Medicamento'],['vi','Vital'],['A','Se agota'],['P','Partida antes de'],['S','Solicitud antes de'],['_st','Pasos'],['_nx','Próximo paso'],['trv','Tránsitos vencidos'],['mp','Puente (B/.)'],['pl','Planificador']];
+function filtCal(){const q=$('fQ').value.trim().toLowerCase(),u=$('fU').value,pl=$('fPl').value,vi=$('fVi').checked,in30=addD(HOY,30);
+ return R.filter(r=>{if(u!=='all'&&!r.S)return false;if(u==='venc'&&!(r.Si<HOY))return false;if(u==='30'&&!(r.S>=HOY&&r.S<=in30))return false;
+  if(u==='atr'&&!STEPS.some(s=>r.S&&stepState(r,s)==='late'))return false;if(pl&&r.pl!==pl)return false;if(vi&&r.vi!=='Sí')return false;
+  if(q&&!(r.c+' '+r.n+' '+r.pv+' '+(r.pl||'')).toLowerCase().includes(q))return false;return true})}
+function kpiCal(){const L=R.filter(r=>r.S),v=L.filter(r=>r.Si<HOY).length,rec=L.filter(r=>r.rec).length,in30=L.filter(r=>r.S>=HOY&&r.S<=addD(HOY,30)).length;
+ const cert=L.filter(r=>partida(r).e==='Certificada').length,late=L.filter(r=>STEPS.some(s=>stepState(r,s)==='late')).length;
+ const tot=L.length*STEPS.length,ok=L.reduce((a,r)=>a+STEPS.filter(s=>stepState(r,s)==='ok').length,0);
+ $('kCal').innerHTML=[['pue','k-blue','Renglones con compra puente',fmt(L.length),fM(L.reduce((a,r)=>a+r.mp,0))+' hasta el 1-jul-2027'],
+  ['venc','k-red','Fecha ideal de solicitud ya pasó',fmt(v),`${rec} con plan de recuperación: partida 15-dic, solicitud 18-dic`],['30','k-amber','Fecha límite en 30 días',fmt(in30),'hasta el '+fD(addD(HOY,30))],
+  ['atr','k-red','Con algún paso vencido',fmt(late),'aparecen en la revisión del lunes'],['pue','k-violet','Partidas certificadas',`${cert} de ${L.length}`,'pestaña Partidas por renglón'],
+  ['pue','k-green','Pasos cumplidos',`${tot?Math.round(ok/tot*100):0} %`,`${ok} de ${tot} pasos`]].map(([f,c,l,v,s])=>`<div class="kpi ${c}" data-f="${f}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+ document.querySelectorAll('#kCal .kpi').forEach(k=>k.onclick=()=>{$('fU').value=k.dataset.f;renderCal()})}
+function renderCal(){kpiCal();const L=filtCal();
+ const val=(r,k)=>k==='_st'?STEPS.filter(s=>stepState(r,s)==='ok').length:k==='_nx'?(nextStep(r)||{n:'zz'}).n:r[k];
+ L.sort((a,b)=>{let x=val(a,sortK),y=val(b,sortK);if(x==null||x==='')return 1;if(y==null||y==='')return -1;return (typeof x==='string'?x.localeCompare(y,'es'):x-y)*sortD});
+ $('thCal').innerHTML=CCOLS.map(([k,l])=>`<th data-k="${k}" class="${['trv','mp'].includes(k)?'r':''}">${l}<span class="ar">${sortK===k?(sortD>0?'▲':'▼'):'↕'}</span></th>`).join('');
+ document.querySelectorAll('#thCal th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=['mp','trv'].includes(k)?-1:1}renderCal()});
+ const dots=r=>`<span class="dots">${STEPS.map(s=>`<i class="dot ${stepState(r,s)}" title="${s.n}"></i>`).join('')}</span>`;
+ $('tbCal').innerHTML=L.map(r=>{const nx=nextStep(r);return `<tr data-c="${r.c}"><td>${r.c}</td><td class="name">${r.n}</td><td>${r.vi}</td><td>${r.A?fD(r.A):'Sin existencia'}</td><td>${r.P?`<span class="tag ${r.P<HOY&&partida(r).e!=='Certificada'?'t-low':r.rec?'t-high':'t-none'}" title="${r.rec?'Plan de recuperación; fecha ideal '+fD(r.Pi):''}">${fD(r.P)}</span>`:'—'}</td><td>${r.S?`<span class="tag ${r.S<HOY&&stepState(r,STEPS[1])!=='ok'?'t-low':r.rec?'t-high':'t-none'}" title="${r.rec?'Plan de recuperación; fecha ideal '+fD(r.Si):''}">${fD(r.S)}</span>`:'—'}</td><td>${r.S?dots(r):'Sin puente'}</td><td>${r.S&&nx?nx.n:'—'}</td><td class="r">${r.trv?r.trv:'—'}</td><td class="r">${r.mp?nf0.format(r.mp):'—'}</td><td>${r.pl||'—'}</td></tr>`}).join('');
+ $('cntCal').textContent=`${nf0.format(L.length)} renglones · ${fM(L.reduce((a,r)=>a+r.mp,0))} de puente`;
+ $('mlCal').innerHTML=L.slice(0,60).map(r=>`<div class="mcard" data-c="${r.c}"><div class="mn">${r.n}</div><div class="mc">${r.c} · se agota ${r.A?fD(r.A):'sin existencia'}</div>${r.S?dots(r):''}<div class="mg"><div>Solicitud antes de<b>${fD(r.S)}</b></div><div>Puente<b>${r.mp?fM(r.mp):'—'}</b></div></div></div>`).join('');
+ document.querySelectorAll('#tbCal tr,#mlCal .mcard').forEach(e=>e.onclick=()=>openR(e.dataset.c))}
+function openR(c){const r=R.find(x=>x.c===c);if(!r)return;cur=r;const hs=ST.hitos[c]||{};const pa=partida(r);
+ $('dT').innerHTML=`${r.c} · ${r.n}<div style="font-size:12px;font-weight:400;opacity:.85;margin-top:3px">${r.ti} · ${r.pv||'sin proveedor adjudicado'} · planificador ${r.pl||'sin asignar en tránsitos'}</div>`;
+ const recNote=r.rec?`<div class="demo" style="margin:4px 0 8px"><b>Plan de recuperación.</b> La fecha ideal era partida el ${fD(r.Pi)} y solicitud el ${fD(r.Si)}${r.Si<HOY?', y ya pasó':''}. Se reprograma a partida el ${fD(r.P)} y solicitud el ${fD(r.S)}.</div>`:'';
+ const tl=r.S?recNote+`<div class="tl">${STEPS.map(s=>{const h=hs[s.k]||{},stt=stepState(r,s);return `<div class="st ${stt}"><b>${s.n}</b><div class="d">${fD(s.plan(r))}</div><div>${s.r}</div><select data-s="${s.k}" class="hE">${EST.map(e=>`<option ${((h.e||'Pendiente')===e)?'selected':''}>${e}</option>`).join('')}</select><input type="date" data-s="${s.k}" class="hF" value="${h.f||''}" title="Fecha real"></div>`}).join('')}</div>`:'<p>Este renglón no necesita compra puente: lo que hay alcanza hasta el inicio del Precio Único.</p>';
+ const trs=(r.trl||[]).map(t=>`<tr class="${t[3]&&t[3]<HOY?'late':''}"><td>${t[0]||''}</td><td>${t[1]||''}</td><td class="r">${fmt(t[2])}</td><td>${fD(t[3])}</td><td>${t[4]||''}</td><td>${t[5]||''}</td></tr>`).join('');
+ const sug=r.S?`<div class="agbox"><b>Agente de apoyo · borrador sugerido.</b> Solicitud de entrega por <b>${fmt(r.pue)} unidades</b> (${fM(r.mp)}) a ${r.pv||'el proveedor adjudicado'}, para cubrir del ${r.A?fD(r.A):'hoy'} al 1-jul-27. ${r.trv?`Hay ${r.trv} entrega(s) vencida(s): el agente prepara el aviso al proveedor.`:''} Lo revisa y lo firma el planificador.<br><button class="btn" id="aBor">Descargar borrador de solicitud (Excel)</button>${r.trv?'<button class="btn" id="aAv">Copiar aviso al proveedor</button>':''}</div>`:'';
+ $('dB').innerHTML=`<h3>Calendario del renglón</h3>${tl}${sug}
+  <div class="grid2"><div><h3>Lo que dicen los datos</h3><table class="kv">
+   <tr><td>Consumo mensual (base acordada)</td><td class="r">${fmt(r.cm)}</td></tr><tr><td>Lo que hay cubre</td><td class="r">${r.cub==null?'—':nf1.format(r.cub)+' meses · hasta '+fD(r.A)}</td></tr>
+   <tr><td>Compra puente hasta el 1-jul-27</td><td class="r">${fmt(r.pue)} u. · ${fM(r.mp)}</td></tr><tr><td>Unidades ejecutoras con consumo y saldo en cero</td><td class="r">${r.uez==null?'—':r.uez+' %'}</td></tr>
+   <tr><td>Inventario reservado en el almacén</td><td class="r">${r.rsq?fmt(r.rsq)+' u. · '+r.rsd+' días máx.':'—'}</td></tr><tr><td>Monto del Precio Único (15 meses)</td><td class="r">${fM(r.mpu)}</td></tr></table></div>
+   <div><h3>Partida</h3><table class="kv"><tr><td>Partida presupuestaria</td><td><input class="inp" id="pPt" value="${pa.pt||''}" placeholder="por asignar"></td></tr>
+   <tr><td>Estado</td><td><select class="inp" id="pEs">${['Sin solicitar','Solicitada','Certificada'].map(e=>`<option ${pa.e===e?'selected':''}>${e}</option>`).join('')}</select></td></tr>
+   <tr><td>Monto certificado (B/.)</td><td><input class="inp" id="pMo" type="number" value="${pa.m||''}" placeholder="${r.mp||''}"></td></tr><tr><td>Certificar antes de</td><td>${fD(r.P)}</td></tr></table></div></div>
+  ${trs?`<h3 style="margin-top:12px">Tránsitos abiertos del renglón</h3><div class="tblwrap" style="max-height:220px"><table><thead><tr><th>Documento</th><th>Proveedor</th><th class="r">Saldo</th><th>Entrega</th><th>CEDIS</th><th>Estado</th></tr></thead><tbody>${trs}</tbody></table></div>`:''}`;
+ $('drw').classList.add('open');
+ document.querySelectorAll('.hE,.hF').forEach(el=>el.onchange=()=>{const k=el.dataset.s;ST.hitos[c]=ST.hitos[c]||{};ST.hitos[c][k]=ST.hitos[c][k]||{};if(el.classList.contains('hE'))ST.hitos[c][k].e=el.value;else ST.hitos[c][k].f=el.value;ST.hitos[c][k].ts=new Date().toISOString();save();openR(c);refresh();toast('Paso actualizado')});
+ ['pPt','pEs','pMo'].forEach(id=>$(id).onchange=()=>{ST.partidas[c]={pt:$('pPt').value.trim(),e:$('pEs').value,m:$('pMo').value};if($('pEs').value==='Certificada'){ST.hitos[c]=ST.hitos[c]||{};ST.hitos[c].par={...(ST.hitos[c].par||{}),e:'Cumplido',f:HOY}}save();refresh();toast('Partida actualizada')});
+ if($('aBor'))$('aBor').onclick=()=>borrador(r);if($('aAv'))$('aAv').onclick=()=>{const t=`Estimado proveedor ${(r.trl||[])[0]?.[1]||''}: la entrega de ${r.n} (código ${r.c}) del documento ${(r.trl||[])[0]?.[0]||''} venció el ${fD((r.trl||[])[0]?.[3])} sin registro de recepción. Le agradecemos confirmar la fecha de entrega. Valide estos datos con el planificador correspondiente. Dirección Nacional de Logística.`;navigator.clipboard?.writeText(t).then(()=>toast('Aviso copiado al portapapeles'),()=>toast(t))}}
+/* ---------- Partidas */
+const PM=['2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06'],PUM=['2027-07','2027-08','2027-09','2027-10','2027-11','2027-12'];
+const mlab=m=>MES[+m.slice(5)-1]+' '+m.slice(2,4);
+function renderPar(){const L0=R;const pueM=PM.map(m=>L0.filter(r=>r.P&&r.P.slice(0,7)===m).reduce((a,r)=>a+r.mp,0)),puM=PUM.map(()=>L0.reduce((a,r)=>a+r.mpu/15,0));
+ const L=L0.filter(r=>r.S),cert=L.filter(r=>partida(r).e==='Certificada'),sol=L.filter(r=>partida(r).e==='Solicitada');
+ const dic=L.filter(r=>r.P&&r.P<='2026-12-31'),y27=L0.reduce((a,r)=>a+r.mpu*6/15,0),y28=L0.reduce((a,r)=>a+r.mpu*9/15,0);
+ $('kPar').innerHTML=[['k-red','Partida del puente a certificar en diciembre',fM(dic.reduce((a,r)=>a+r.mp,0)),`${dic.length} renglones`],['k-violet','Puente enero a junio',fM(L.filter(r=>r.P>'2026-12-31').reduce((a,r)=>a+r.mp,0)),`${L.length-dic.length} renglones`],
+  ['k-blue','Precio Único 2027 (julio a diciembre)',fM(y27),'6 de los 15 meses'],['k-slate','Precio Único 2028 (enero a septiembre)',fM(y28),'9 de los 15 meses'],['k-green','Partidas certificadas',`${cert.length} de ${L.length}`,fM(cert.reduce((a,r)=>a+(+partida(r).m||r.mp),0))+' · '+sol.length+' solicitadas']].map(([c,l,v,s])=>`<div class="kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+ if(typeof Chart!=='undefined'){ch&&ch.destroy();ch=new Chart($('chPar'),{type:'bar',data:{labels:[...PM,...PUM].map(mlab),datasets:[{label:'Compra puente: mes en que se certifica la partida',data:[...pueM,...PUM.map(()=>0)].map(v=>v/1e6),backgroundColor:'#8b5cf6'},{label:'Precio Único: ejecución mensual',data:[...PM.map(()=>0),...puM].map(v=>v/1e6),backgroundColor:'#3b82f6'}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': B/. '+nf1.format(c.raw)+' M'}}},scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'Millones de B/.'}}}}})}
+ const q=$('pQ').value.trim().toLowerCase(),e=$('pE').value,only=$('pPue').checked;
+ const F=L0.filter(r=>(!only||r.S)&&(!e||partida(r).e===e)&&(!q||(r.c+' '+r.n).toLowerCase().includes(q)));
+ const val=(r,k)=>k==='_e'?partida(r).e:k==='_27'?r.mpu*6/15:k==='_28'?r.mpu*9/15:r[k];
+ F.sort((a,b)=>{let x=val(a,psortK),y=val(b,psortK);if(x==null||x==='')return 1;if(y==null||y==='')return -1;return (typeof x==='string'?x.localeCompare(y,'es'):x-y)*psortD});
+ const H=[['c','Código'],['n','Medicamento'],['_pt','Partida'],['_e','Estado'],['P','Certificar antes de'],['mp','Compra puente (B/.)'],['_27','Precio Único 2027 (B/.)'],['_28','Precio Único 2028 (B/.)'],['_mc','Monto certificado (B/.)']];
+ $('thPar').innerHTML=H.map(([k,l])=>`<th data-k="${k}" class="${['mp','_27','_28','_mc'].includes(k)?'r':''}">${l}<span class="ar">${psortK===k?(psortD>0?'▲':'▼'):'↕'}</span></th>`).join('');
+ document.querySelectorAll('#thPar th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='_pt'||k==='_mc')return;if(psortK===k)psortD=-psortD;else{psortK=k;psortD=['c','n','_e','P'].includes(k)?1:-1}renderPar()});
+ $('tbPar').innerHTML=F.map(r=>{const pa=partida(r);return `<tr data-c="${r.c}" class="${r.P&&r.P<HOY&&pa.e!=='Certificada'?'late':''}"><td>${r.c}</td><td class="name">${r.n}</td><td><input class="inp ptI" data-c="${r.c}" data-f="pt" value="${pa.pt||''}" placeholder="por asignar"></td><td><select class="inp ptE" data-c="${r.c}" data-f="e">${['Sin solicitar','Solicitada','Certificada'].map(x=>`<option ${pa.e===x?'selected':''}>${x}</option>`).join('')}</select></td><td>${r.P?`<span class="tag ${r.rec?'t-high':'t-none'}">${fD(r.P)}</span>`:'—'}</td><td class="r">${r.mp?nf0.format(r.mp):'—'}</td><td class="r">${nf0.format(r.mpu*6/15)}</td><td class="r">${nf0.format(r.mpu*9/15)}</td><td><input class="inp ptI" type="number" data-c="${r.c}" data-f="m" value="${pa.m||''}" placeholder="${r.mp||''}" style="text-align:right"></td></tr>`}).join('');
+ $('cntPar').textContent=`${nf0.format(F.length)} renglones`;
+ document.querySelectorAll('.ptI,.ptE').forEach(el=>{el.onclick=ev=>ev.stopPropagation();el.onchange=()=>{const c=el.dataset.c,p=partida({c});ST.partidas[c]={...p,[el.dataset.f]:el.value};if(ST.partidas[c].e==='Certificada'){ST.hitos[c]=ST.hitos[c]||{};ST.hitos[c].par={...(ST.hitos[c].par||{}),e:'Cumplido',f:HOY}}save();refresh();toast('Partida actualizada')}});
+ document.querySelectorAll('#tbPar tr').forEach(tr=>tr.onclick=()=>openR(tr.dataset.c))}
+/* ---------- Revisión de los lunes */
+const JEF=[{k:'pre',n:'Control de Presupuesto',c:'k-violet'},{k:'pla',n:'Planificación',c:'k-blue'},{k:'alm',n:'Jefatura de Almacén',c:'k-amber'},{k:'kar',n:'Kardex',c:'k-slate'},{k:'ced',n:'CEDIS Divisa y Chiriquí',c:'k-green'}];
+function nextMon(){const d=new Date();const k=(8-d.getDay())%7;d.setDate(d.getDate()+(k===0&&d.getDay()!==1?7:k));return d.toISOString().slice(0,10)}
+function agenda(){const L=R.filter(r=>r.S),m=D.meta;const late=k=>L.filter(r=>stepState(r,STEPS.find(s=>s.k===k))==='late');
+ const soon=k=>L.filter(r=>{const s=STEPS.find(x=>x.k===k),pl=s.plan(r);return stepState(r,s)!=='ok'&&pl>=HOY&&pl<=addD(HOY,7)});const sp=soon('par'),ss=soon('sol');
+ const lp=late('par'),ls=late('sol'),lr=late('reg'),ld=late('des'),trv=R.reduce((a,r)=>a+(r.trv||0),0),trc=R.reduce((a,r)=>a+(r.trl||[]).filter(t=>t[3]&&t[3]<HOY&&['DIVISA','CHIRIQUI'].includes(t[4])).length,0);
+ const lst=a=>a.slice(0,5).map(r=>`<a data-c="${r.c}">${r.n.split(',')[0]}</a>`).join(' · ')+(a.length>5?` y ${a.length-5} más`:'');
+ return {pre:{v:[[`${lp.length} partidas vencidas sin certificar`,'t-low'],[`${sp.length} vencen en 7 días`,'t-high'],...(lp.length?[[fM(lp.reduce((a,r)=>a+r.mp,0))+' vencido','t-low']]:[]),[`${sp.length?fM(sp.reduce((a,r)=>a+r.mp,0)):'B/. 0'} vence en 7 días`,'t-high'],[`561 sin partida: B/. ${m.k561.v} M`,'t-high'],[`GR55 al ${fD(m.gr55)}`,'t-high']],l:lst(lp.length?lp:sp)},
+  pla:{v:[[`${ls.length} solicitudes vencidas sin emitir`,'t-low'],[`${ss.length} vencen en 7 días`,'t-high'],[`${trv} tránsitos vencidos`,'t-low'],[`${m.errores.length} precios con posible error de captura`,'t-high']],l:lst(ls.length?ls:ss)},
+  alm:{v:[[`${m.reservas.mas3} líneas de reserva con más de 3 días`,'t-low'],[`${ld.length} despachos vencidos`,'t-high']],l:lst(ld)},
+  kar:{v:[[`${m.k561.motivos} motivos 561 sin regularizar`,'t-low'],[`${lr.length} registros vencidos`,'t-high']],l:lst(lr)},
+  ced:{v:[[`${trc} entregas vencidas a Divisa y Chiriquí`,'t-low'],['Formas 8 sin confirmar en ventanilla','t-high']],l:''}}}
+function renderLun(){const f=$('lFecha').value;const reu=(ST.reuniones||{})[f]||{};const A=agenda();
+ $('jefs').innerHTML=JEF.map(j=>{const a=A[j.k],x=reu[j.k]||{};return `<div class="jef"><h4>${j.n}</h4><div class="vv">${a.v.map(([t,c])=>`<span class="tag ${c}">${t}</span>`).join('')}</div>${a.l?`<div class="lst">${a.l}</div>`:''}
+  ${[['reto','Qué reto tengo'],['hice','Qué hice'],['hare','Qué haré'],['obs','Qué me lo impide']].map(([k,l])=>`<label>${l}</label><textarea data-j="${j.k}" data-k="${k}">${x[k]||''}</textarea>`).join('')}</div>`}).join('');
+ document.querySelectorAll('.jef .lst a').forEach(a=>a.onclick=()=>openR(a.dataset.c));
+ $('cJ').innerHTML=JEF.map(j=>`<option>${j.n}</option>`).join('');
+ const C=ST.compromisos||[];$('tbCom').innerHTML=C.map((c,i)=>`<tr class="${c.estado!=='Cerrado'&&c.fecha&&c.fecha<HOY?'late':''}"><td>${c.jef}</td><td class="name">${c.acc}</td><td>${c.resp}</td><td>${fD(c.fecha)}</td><td><select class="inp cE" data-i="${i}">${['Abierto','En curso','Cerrado'].map(e=>`<option ${c.estado===e?'selected':''}>${e}</option>`).join('')}</select></td><td>${fD(c.reg)}</td><td><button class="btn mini cD" data-i="${i}">Quitar</button></td></tr>`).join('')||'<tr><td colspan="7" class="foot">Sin compromisos registrados.</td></tr>';
+ $('cntCom').textContent=`${C.filter(c=>c.estado!=='Cerrado').length} abiertos · ${C.filter(c=>c.estado!=='Cerrado'&&c.fecha&&c.fecha<HOY).length} vencidos`;
+ document.querySelectorAll('.cE').forEach(el=>el.onchange=()=>{ST.compromisos[+el.dataset.i].estado=el.value;save();renderLun()});
+ document.querySelectorAll('.cD').forEach(el=>el.onclick=()=>{ST.compromisos.splice(+el.dataset.i,1);save();renderLun()});
+ const H=Object.keys(ST.reuniones||{}).sort().reverse();$('hist').innerHTML=H.length?H.map(d=>`<a class="tag t-none" style="cursor:pointer;margin:2px" data-d="${d}">${fD(d)}</a>`).join(''):'Aún no hay reuniones guardadas.';
+ document.querySelectorAll('#hist a').forEach(a=>a.onclick=()=>{$('lFecha').value=a.dataset.d;renderLun()})}
+function saveLun(){const f=$('lFecha').value;ST.reuniones=ST.reuniones||{};const o={};document.querySelectorAll('.jef textarea').forEach(t=>{o[t.dataset.j]=o[t.dataset.j]||{};o[t.dataset.j][t.dataset.k]=t.value});ST.reuniones[f]=o;save();renderLun();toast('Reunión guardada')}
+/* ---------- Agentes */
+const AG=[['Agente de solicitudes','Cuando un renglón llega a su fecha límite, arma el borrador de la solicitud de entrega con la cantidad, el proveedor adjudicado y la partida.','Alivia: copiar datos del cuadro, del contrato y del inventario a un formato.','Decide y firma: el planificador.'],
+ ['Agente de tránsitos','Vigila cada entrega pendiente. Al vencer, prepara el aviso al proveedor; a los 5 días hábiles avisa a la jefatura con el impacto en cobertura.','Alivia: revisar a mano qué entregó cada proveedor.','Decide: el planificador y su jefatura.'],
+ ['Agente de recepción','Cuando la entrada aparece en SAP-SAFIRO, da por recibido el tránsito y lo cierra. Si no cuadra, lo marca para revisión.','Alivia: cruzar SISCOMP, SAP-SAFIRO y el panel de tránsitos.','Revisa: Recepción y Kardex.'],
+ ['Agente de calidad de datos','Revisa cada captura el mismo día: precios fuera de escala, códigos sin equivalencia, fechas imposibles.','Alivia: encontrar errores semanas después, al cuadrar.','Corrige: quien capturó.'],
+ ['Agente de partidas','Suma la necesidad por renglón y por mes y avisa a Control de Presupuesto qué partida hay que certificar y antes de qué fecha.','Alivia: armar el cuadro presupuestario a mano.','Certifica: Control de Presupuesto.'],
+ ['Agente de la revisión de los lunes','Arma la agenda de cada jefatura con sus plazos vencidos y recuerda los compromisos que vencen esa semana.','Alivia: preparar informes para la reunión.','Responde: cada jefatura.']];
+const FA=[['Fase 1 · diciembre','Esta herramienta en el navegador: calendario, partidas y revisión de los lunes, con los datos que ya publica el ecosistema.'],['Fase 2 · enero y febrero','Conexión al servidor de la Ventanilla Única de Reportes: todas las jefaturas ven y actualizan lo mismo, con registro de quién hizo qué.'],['Fase 3 · desde marzo','Los agentes preparan borradores y avisos automáticos por correo; el servidor público revisa y firma.']];
+function renderAge(){$('agCards').innerHTML=AG.map(a=>`<div class="agc"><h4>${a[0]}</h4><p>${a[1]}</p><p class="k">${a[2]}</p><p>${a[3]}</p></div>`).join('');
+ $('fases').innerHTML=FA.map(f=>`<div class="chev"><b>${f[0]}</b>${f[1]}</div>`).join('');
+ const L=R.filter(r=>r.S),bor=L.filter(r=>r.S<=addD(HOY,30)&&stepState(r,STEPS[1])!=='ok').length,trv=R.reduce((a,r)=>a+(r.trv||0),0),err=D.meta.errores;
+ $('kAge').innerHTML=[['k-green','Borradores de solicitud por preparar',fmt(bor),'fecha límite vencida o en 30 días'],['k-amber','Avisos a proveedores',fmt(trv),'entregas vencidas sin recepción'],['k-red','Precios con posible error de captura',fmt(err.length),'más de 50 veces el precio para la mesa'],['k-violet','Partidas por certificar en diciembre',fmt(L.filter(r=>r.P<='2026-12-31'&&partida(r).e!=='Certificada').length),'aviso a Control de Presupuesto']].map(([c,l,v,s])=>`<div class="kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+ $('tbErr').innerHTML=err.map(e=>`<tr><td>${e[0]}</td><td class="name">${e[1]}</td><td>${e[2]||''}</td><td class="r">${nf0.format(e[3])}</td><td class="r">${e[4]}</td><td class="r">${nf0.format(e[3]/e[4])}</td></tr>`).join('')}
+function borrador(r){const t=(r.trl||[])[0]||[];xl('Borrador','Borrador de solicitud de entrega preparado por el agente de apoyo · lo revisa y lo firma el planificador',['Campo','Valor'],[
+ ['Código de abasto',r.c],['Material SAP',r.s],['Medicamento',r.n],['Proveedor adjudicado',r.pv||'por confirmar'],['Tipo de compra',r.ti],['Cantidad sugerida (unidades)',r.pue],['Precio para la mesa (B/. por unidad)',r.p],['Monto estimado (B/.)',r.mp],
+ ['Cubre','del '+(r.A||'corte')+' al 2027-07-01'],['Consumo mensual (base acordada)',r.cm],['Fecha límite de solicitud',r.S],['Partida presupuestaria',partida(r).pt||'por asignar'],['Estado de la partida',partida(r).e],
+ ['Tránsitos abiertos',r.tr||0],['Tránsitos vencidos',r.trv||0],['Último documento en tránsito',t[0]||''],['Nota','Borrador sugerido con los datos del ecosistema. Valide estos datos antes de emitir la solicitud.']],'Borrador_solicitud_'+r.c+'.xlsx',[34,80])}
+/* ---------- Excel */
+async function xl(name,title,H,rows,file,widths){if(typeof ExcelJS==='undefined'){toast('No cargó la librería de Excel');return}
+ const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet(name);try{const b=await (await fetch(LOGO)).arrayBuffer();const id=wb.addImage({buffer:b,extension:'png'});ws.addImage(id,{tl:{col:0,row:0},ext:{width:56,height:56}})}catch(e){}
+ ws.getCell('B1').value='CAJA DE SEGURO SOCIAL';ws.getCell('B1').font={bold:true,size:14,color:{argb:'FF1F3864'}};ws.getCell('B2').value='Dirección Nacional de Logística · '+title;ws.getCell('B3').value=`Corte de datos ${D.meta.corte} · descargado ${new Date().toLocaleString('es-PA')}`;ws.getCell('B3').font={size:9,italic:true};
+ const hr=ws.getRow(5);H.forEach((h,i)=>{const c=hr.getCell(i+1);c.value=h;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F3864'}};c.alignment={wrapText:true,vertical:'middle'}});hr.height=36;
+ rows.forEach((r,i)=>ws.getRow(6+i).values=r);(widths||[]).forEach((w,i)=>ws.getColumn(i+1).width=w);ws.autoFilter={from:{row:5,column:1},to:{row:5,column:H.length}};ws.views=[{state:'frozen',ySplit:5}];
+ const buf=await wb.xlsx.writeBuffer();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf]));a.download=file;a.click();toast('Excel descargado')}
+function xlCal(){const L=filtCal();xl('Calendario','Precio Único 2027 · calendario por renglón',['Código','Medicamento','Vital','Se agota','Partida antes de','Solicitud antes de',...STEPS.map(s=>s.n),'Tránsitos vencidos','Puente (u.)','Puente (B/.)','Planificador'],
+ L.map(r=>[r.c,r.n,r.vi,r.A||'Sin existencia',r.P||'',r.S||'',...STEPS.map(s=>{const h=((ST.hitos[r.c]||{})[s.k])||{};const st=stepState(r,s);return (h.e||'Pendiente')+(st==='late'?' (vencido)':'')+(h.f?' · '+h.f:'')}),r.trv||0,r.pue,r.mp,r.pl||'']),'PU2027_calendario_por_renglon.xlsx',[12,48,7,12,12,12,18,18,18,18,18,18,10,12,12,22])}
+function xlPar(){const L=R;xl('Partidas','Precio Único 2027 · partidas por renglón y año fiscal',['Código','Medicamento','Partida','Estado','Monto certificado','Certificar antes de','Plan de recuperación','Compra puente (B/.)','Precio Único 2027 (B/.)','Precio Único 2028 (B/.)'],
+ L.map(r=>{const p=partida(r);return [r.c,r.n,p.pt||'',p.e,+p.m||'',r.P||'',r.rec?'Sí':'',r.mp||0,Math.round(r.mpu*6/15),Math.round(r.mpu*9/15)]}),'PU2027_partidas_por_renglon.xlsx',[12,48,16,13,14,14,12,14,16,16])}
+function xlActa(){const f=$('lFecha').value,reu=(ST.reuniones||{})[f]||{},A=agenda();const rows=[];
+ JEF.forEach(j=>{const x=reu[j.k]||{};rows.push([j.n,A[j.k].v.map(v=>v[0]).join(' · '),x.reto||'',x.hice||'',x.hare||'',x.obs||''])});
+ rows.push([]);rows.push(['COMPROMISOS']);(ST.compromisos||[]).forEach(c=>rows.push([c.jef,c.acc,c.resp,c.fecha,c.estado,c.reg]));
+ xl('Acta','Revisión de los lunes · '+fD(f),['Jefatura','Plazos vencidos','Qué reto tengo','Qué hice','Qué haré','Qué me lo impide'],rows,'Acta_revision_lunes_'+f+'.xlsx',[26,50,36,36,36,36])}
+/* ---------- tour */
+const TOUR=[['tabs','Cuatro pestañas: el calendario de cada renglón, sus partidas, la revisión de los lunes y los agentes de apoyo.'],['kCal','Tarjetas resumen: un clic filtra la tabla (por ejemplo, las fechas límite vencidas).'],['stepsLegend','Cada renglón con compra puente recorre seis pasos con su responsable. Verde: cumplido; azul: en curso; rojo: vencido.'],['twCal','La tabla muestra las fechas límite y los pasos de cada renglón. Un clic abre su calendario para registrar el avance, la partida y el borrador del agente.'],['menu','Descargas: Excel del calendario, de las partidas y el acta de la revisión. «Exportar» comparte el avance con otra persona.']];
+function tour(i){const m=$('tourMask'),b=$('tourBox');document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));if(i>=TOUR.length){m.style.display='none';b.style.display='none';return}
+ if(i===0)showTab('cal');const el=$(TOUR[i][0]);el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('tour-hl');m.style.display='block';b.style.display='block';
+ b.innerHTML=`<div style="font-size:12px;color:var(--muted)">Paso ${i+1} de ${TOUR.length}</div><p style="margin:6px 0 10px">${TOUR[i][1]}</p><button class="btn" id="tNext">${i+1<TOUR.length?'Siguiente':'Terminar'}</button> <button class="btn" id="tEnd">Salir</button>`;
+ setTimeout(()=>{const rc=el.getBoundingClientRect();b.style.top=Math.min(window.innerHeight-200,Math.max(70,rc.bottom+10))+'px';b.style.left=Math.max(10,Math.min(window.innerWidth-400,rc.left))+'px'},350);$('tNext').onclick=()=>tour(i+1);$('tEnd').onclick=()=>tour(99)}
+/* ---------- init */
+let TAB='cal';
+function showTab(t){TAB=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['cal','par','lun','age'].forEach(x=>$('v-'+x).style.display=x===t?'':'none');refresh()}
+function refresh(){if(TAB==='cal')renderCal();else if(TAB==='par')renderPar();else if(TAB==='lun')renderLun();else renderAge()}
+async function init(){document.documentElement.dataset.theme=lsGet('pu2027_tema','light');ST=lsGet('pu2027_seg',null)||{hitos:{},partidas:{},reuniones:{},compromisos:[]};
+ try{D=await (await fetch(DATA_URL,{cache:'no-cache'})).json()}catch(e){$('demo').textContent='No se pudo cargar el archivo de datos. Revise la conexión y recargue la página.';return}
+ R=D.r;$('proc').innerHTML=`Fuentes: tablero de Precio Único, tránsitos, reservas y saldos<br>Corte <b>${D.meta.corte}</b> · inicio del Precio Único <b>${D.meta.inicio}</b>`;
+ $('stepsLegend').innerHTML=STEPS.map(s=>`<span class="chev">${s.n}<br><span style="font-weight:400">${s.r}</span></span>`).join('');
+ const pls=[...new Set(R.map(r=>r.pl).filter(Boolean))].sort();$('fPl').innerHTML='<option value="">Todos los planificadores</option>'+pls.map(p=>`<option>${p}</option>`).join('');
+ $('lFecha').value=nextMon();$('cF').value=addD(HOY,7);
+ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)};
+ ['fQ','fU','fPl','fVi'].forEach(id=>$(id).oninput=renderCal);$('btnClr').onclick=()=>{$('fQ').value='';$('fU').value='pue';$('fPl').value='';$('fVi').checked=false;sortK='S';sortD=1;renderCal()};
+ ['pQ','pE','pPue'].forEach(id=>$(id).oninput=renderPar);$('pClr').onclick=()=>{$('pQ').value='';$('pE').value='';$('pPue').checked=true;renderPar()};
+ $('lFecha').onchange=renderLun;$('lSave').onclick=saveLun;$('lActa').onclick=xlActa;$('mActa').onclick=xlActa;$('mCal').onclick=xlCal;$('mPar').onclick=xlPar;
+ $('cAdd').onclick=()=>{const a=$('cA').value.trim();if(!a){toast('Escriba el compromiso');return}ST.compromisos=ST.compromisos||[];ST.compromisos.push({jef:$('cJ').value,acc:a,resp:$('cR').value.trim(),fecha:$('cF').value,estado:'Abierto',reg:HOY});$('cA').value='';$('cR').value='';save();renderLun();toast('Compromiso agregado')};
+ $('mExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ST,null,1)],{type:'application/json'}));a.download='PU2027_seguimiento_'+HOY+'.json';a.click()};
+ $('mImp').onclick=()=>$('fileImp').click();$('fileImp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());ST={hitos:{...ST.hitos,...(j.hitos||{})},partidas:{...ST.partidas,...(j.partidas||{})},reuniones:{...(ST.reuniones||{}),...(j.reuniones||{})},compromisos:[...(ST.compromisos||[]),...(j.compromisos||[])]};save();refresh();toast('Seguimiento importado')}catch(err){toast('Archivo no válido')}};
+ $('btnMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('open')};document.addEventListener('click',()=>$('menu').classList.remove('open'));
+ $('btnTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;lsSet('pu2027_tema',t);refresh()};
+ $('btnTour').onclick=()=>tour(0);$('dX').onclick=()=>$('drw').classList.remove('open');document.addEventListener('keydown',e=>{if(e.key==='Escape')$('drw').classList.remove('open')});
+ $('foot').textContent='Plazos usados: solicitud 45 días antes de agotarse · partida 15 días antes de la solicitud · entrega 30 días · cita 8 días · registro 3 días · despacho 3 días.';
+ const h=location.hash.slice(1);showTab(['cal','par','lun','age'].includes(h)?h:'cal')}
+init();
+
+</script>
+</body>
+</html>
