@@ -12,3 +12,6 @@ Calendario por renglón (seis pasos con responsable y fecha), partidas por rengl
 
 ## Cotización en línea D.E. 16 (`cotizacion_en_linea.html`)
 Proceso propio, distinto del Precio Único: cotización en línea por desabastecimiento crítico (Decreto Ejecutivo 16 de 2026), versión 5.1. Pestañas: entregas por punto (pasos de cada entrega del Anexo B), revisión de la versión 5.1, partida por mes y puntos de entrega (Anexo A). Datos en `data/cotizacion_en_linea.json`.
+
+## Portada (`index.html`)
+Abre con dos botones grandes: **Precio Único 2027** (modelo de cantidades y precios en `modelo.html`, seguimiento en `seguimiento.html`) y **Cotización en línea D.E. 16** (`cotizacion_en_linea.html`). Son procesos distintos.

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precio Único 2027 · Modelo de cantidades y precios</title>
+<link rel="icon" href="https://torredecontrolcss.github.io/REPOSICION_UE_CSS/favicon.ico">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<style>
+:root{--bg:#0b1f3a;--bg2:#133a74;--card:#ffffff;--muted:#6b7280;--text:#0f172a;--sub:#334155;--border:#e5e7eb;--canvas:#f6f7fb;--row:#ffffff;--rowalt:#f9fafb;--hover:#eef4ff;
+--p-blue:#dbeafe;--p-green:#dcfce7;--p-amber:#fef3c7;--p-red:#fee2e2;--p-violet:#ede9fe;--p-slate:#e2e8f0;--ink-blue:#1e40af;--ink-green:#166534;--ink-amber:#92400e;--ink-red:#991b1b;--ink-violet:#5b21b6;--ink-slate:#334155}
+[data-theme="dark"]{--bg:#0a1120;--bg2:#0f2142;--card:#0f172a;--muted:#94a3b8;--text:#e5e7eb;--sub:#cbd5e1;--border:#334155;--canvas:#0b1220;--row:#0f172a;--rowalt:#111c33;--hover:#1a2a4a;
+--p-blue:#1e3a5f;--p-green:#14432a;--p-amber:#4a3610;--p-red:#4c1d1d;--p-violet:#33215e;--p-slate:#1f2937;--ink-blue:#bfdbfe;--ink-green:#bbf7d0;--ink-amber:#fde68a;--ink-red:#fecaca;--ink-violet:#ddd6fe;--ink-slate:#e2e8f0}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;margin:0;background:var(--canvas);color:var(--text);font-size:14px}
+.topbar{background:linear-gradient(90deg,var(--bg),var(--bg2));color:#fff;padding:10px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.topbar img{width:48px;height:48px;border-radius:10px}
+.title{font-size:16px;font-weight:700;flex:1 1 auto;min-width:200px}
+.title small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.proc{font-size:11px;line-height:1.5;text-align:right;opacity:.9;white-space:nowrap}
+@media(max-width:1100px){.proc{display:none}}
+.hbtn{height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:transparent;color:#fff;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.hbtn:hover{background:rgba(255,255,255,.1)}
+.hbtn svg{width:18px;height:18px}
+.icon-sun{display:none}[data-theme="dark"] .icon-sun{display:block}[data-theme="dark"] .icon-moon{display:none}
+.menu{position:relative}.menu-panel{display:none;position:absolute;right:0;top:44px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;min-width:260px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:6px;z-index:30}
+.menu.open .menu-panel{display:block}
+.menu-panel button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:8px;color:var(--text);cursor:pointer;font-size:13px}
+.menu-panel button:hover{background:var(--hover)}
+main{padding:12px 14px;max-width:1800px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.params{display:grid;grid-template-columns:1.7fr repeat(7,minmax(110px,1fr));gap:10px;align-items:end}
+@media(max-width:1300px){.params{grid-template-columns:repeat(4,1fr)}}
+.params label{font-size:11.5px;color:var(--sub);display:flex;flex-direction:column;gap:3px;font-weight:600;min-width:0}
+.params label>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.params input,.params select,.filters input,.filters select{height:32px;border:1px solid var(--border);border-radius:8px;padding:0 8px;background:var(--card);color:var(--text);font-size:13px}
+.params .calc{font-size:11px;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:1300px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.kpi{border-radius:8px;padding:5px 10px;min-width:0}
+.kpi .l,.kpi .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:17px;font-weight:700;line-height:1.2}.kpi .l{font-size:11px;opacity:.9}.kpi .s{font-size:10.5px;opacity:.8}
+.k-blue{background:var(--p-blue);color:var(--ink-blue)}.k-green{background:var(--p-green);color:var(--ink-green)}.k-amber{background:var(--p-amber);color:var(--ink-amber)}.k-red{background:var(--p-red);color:var(--ink-red)}.k-violet{background:var(--p-violet);color:var(--ink-violet)}.k-slate{background:var(--p-slate);color:var(--ink-slate)}
+.charts{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:1200px){.charts{grid-template-columns:1fr}}
+.charts .panel{height:300px;display:flex;flex-direction:column}.charts h3,.panel h3{margin:0 0 6px;font-size:13px;color:var(--sub)}
+.charts canvas{flex:1;min-height:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.filters .chk{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--sub)}
+.btn{height:34px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer;font-weight:600;font-size:13px}
+.btn:hover{background:var(--hover)}
+.tblwrap{overflow:auto;max-height:calc(100vh - 160px);border:1px solid var(--border);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{position:sticky;top:0;background:#1f3864;color:#fff;text-align:left;padding:8px;font-weight:600;cursor:pointer;white-space:nowrap;z-index:2}
+th.r,td.r{text-align:right}th .ar{opacity:.6;font-size:10px;margin-left:3px}
+td{padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr:nth-child(even){background:var(--rowalt)}tbody tr:hover{background:var(--hover);cursor:pointer}
+td.name{white-space:normal;min-width:260px;max-width:360px}
+.tag{display:inline-block;white-space:nowrap;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:600}
+.t-ok{background:var(--p-green);color:var(--ink-green)}.t-low{background:var(--p-red);color:var(--ink-red)}.t-high{background:var(--p-amber);color:var(--ink-amber)}.t-uom{background:var(--p-violet);color:var(--ink-violet)}.t-none{background:var(--p-slate);color:var(--ink-slate)}.t-adj{background:var(--p-blue);color:var(--ink-blue)}
+.foot{font-size:12px;color:var(--muted);margin:8px 2px}
+.drawer{position:fixed;top:0;right:0;width:min(1120px,100%);height:100vh;background:var(--card);border-left:1px solid var(--border);box-shadow:-10px 0 30px rgba(0,0,0,.25);z-index:40;transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{background:linear-gradient(90deg,var(--bg),var(--bg2));color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.dh h2{font-size:15px;margin:0;flex:1}.dh .x{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;height:32px;width:32px;cursor:pointer}
+.db{padding:12px 14px;overflow:auto;flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv{width:100%;font-size:12.5px}.kv td{border-bottom:1px solid var(--border);padding:5px 6px;white-space:normal}.kv td:first-child{color:var(--sub)}
+.dchart{height:260px;position:relative}
+.adj{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.adj label{font-size:12px;color:var(--sub);display:flex;flex-direction:column;gap:3px;font-weight:600}
+.adj input,.adj textarea{font-family:inherit;border:1px solid var(--border);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--text);font-size:13px}
+.adj textarea{grid-column:1/3;min-height:54px}
+.note{font-size:12px;color:var(--sub);background:var(--p-slate);border-radius:8px;padding:8px;margin-top:8px;white-space:normal}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f3864;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.tour-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:none}
+.tour-box{position:fixed;z-index:72;background:var(--card);color:var(--text);border-radius:12px;padding:14px;max-width:380px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none}
+.tour-hl{position:relative;z-index:71 !important;box-shadow:0 0 0 4px #60a5fa;border-radius:12px}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+.dk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.dk .kpi{padding:6px 8px}.dk .l{font-size:11px;white-space:normal;line-height:1.2}.dk .v{font-size:16px;white-space:normal;line-height:1.2;margin:2px 0}.dk .s{font-size:10.5px;white-space:normal;line-height:1.25}
+.stockline{font-size:12.5px;color:var(--sub);margin-top:6px}.mut{color:var(--muted);font-weight:400;font-size:11px}
+.lbanner{border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:6px;white-space:normal}
+.pt th{position:static;background:var(--p-slate);color:var(--ink-slate);cursor:default}.pt td{padding:5px 8px}
+.pt tr.pmain td{font-weight:700;background:var(--p-blue);color:var(--ink-blue)}
+tr.prow2 td{background:var(--p-amber)!important}tr.prow3 td{background:var(--p-red)!important}
+.dv{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}.dv0{background:var(--p-green);color:var(--ink-green)}.dv1{background:var(--p-slate);color:var(--ink-slate)}.dv2{background:#fde68a;color:#78350f}.dv3{background:#fca5a5;color:#7f1d1d}
+.lmodal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:75;display:none;align-items:center;justify-content:center;padding:20px}.lmodal.open{display:flex}
+.lbox{background:var(--card);border-radius:12px;width:min(1300px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}.lbox .tblwrap{border:0;border-radius:0;max-height:none;flex:1}
+.mini{height:24px;padding:0 8px;font-size:11px;margin-left:4px}
+.vmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.vmodal.open{display:flex}.vbox{background:var(--card);border-radius:12px;overflow:hidden;width:min(1200px,100%);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.vh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,var(--bg),var(--bg2));color:#fff;font-size:14px}.vh b{flex:1}
+.vh .x{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;height:30px;width:30px;cursor:pointer}
+.vbox video{display:block;width:100%;max-height:78vh;background:#000}
+.mlist,.msort,.mhint{display:none}.mhint{font-size:12px;color:var(--muted);margin:4px 0}
+.mcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.mcard .mn{font-weight:700;font-size:14px;line-height:1.3}.mcard .mc{font-size:12px;color:var(--muted);margin:2px 0 6px}
+.mcard .mg{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px;color:var(--sub);margin-top:6px}.mcard .mg b{display:block;font-size:14px;color:var(--text)}
+.mmore{width:100%;margin:4px 0 12px}
+.ptw{overflow-x:auto;-webkit-overflow-scrolling:touch}.pt td:first-child{min-width:190px}
+@media(max-width:1100px){.dk{grid-template-columns:repeat(3,1fr)}.drawer{width:100%}}
+@media(max-width:760px){
+ body{font-size:15px}
+ .topbar{padding:6px 8px;gap:5px}.topbar img{width:32px;height:32px}
+ .title{font-size:12.5px;line-height:1.2;min-width:0;flex:1 1 0}.title small{display:none}
+ .hbtn{font-size:0;width:36px!important;height:36px;padding:0;justify-content:center;gap:0;flex:none}.hbtn svg{width:19px;height:19px}
+ .menu-panel{right:-50px;min-width:240px}
+ main{padding:8px}
+ .params{grid-template-columns:1fr 1fr;gap:8px}.params label>span{white-space:normal;line-height:1.2}
+ .params input,.params select,.filters input,.filters select{height:40px;font-size:15px;width:100%}
+ .kpis{grid-template-columns:1fr 1fr;gap:6px}.kpi{padding:7px 9px}.kpi .l,.kpi .s{white-space:normal}.kpi .v{font-size:16px}
+ .charts .panel{height:280px}.charts h3,.panel h3{font-size:12.5px}
+ .filters{gap:6px}.filters>*{flex:1 1 100%}.filters .chk input{width:20px;height:20px;flex:none}.filters #fQ{min-width:0!important}.filters .chk{flex:1 1 45%;font-size:13px;min-height:32px}.filters .btn{height:40px}
+ .tblwrap#tw{display:none}.mlist{display:block}.msort{display:block}.mhint{display:block}
+ .drawer{width:100%}.dh{padding:10px}.dh h2{font-size:14px}.dh .x{height:38px;width:38px;flex:none}
+ .db{padding:10px}.grid2{grid-template-columns:1fr}.dchart{height:240px}
+ .dk{grid-template-columns:1fr 1fr}.dk .v{font-size:15px}
+ .adj{grid-template-columns:1fr}.adj textarea{grid-column:1}.adj input{height:40px;font-size:15px}
+ .pt{min-width:720px}.lbanner{font-size:13px}
+ .lmodal,.vmodal{padding:0}.lbox{max-height:100vh;height:100vh;border-radius:0}.vbox{border-radius:0}
+ .lbox table{min-width:900px}
+ .tour-box{left:10px!important;right:10px!important;max-width:none;width:auto}
+ .mini{height:30px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <img src="https://raw.githubusercontent.com/TorredeControlCSS/REPOSICION_UE_CSS/main/icons/icon-192.png" alt="CSS">
+  <div class="title">Precio Único 2027 · Modelo de cantidades y precios<small>Dirección Nacional de Logística · renglón por renglón para la mesa de licitación</small></div>
+  <div class="proc" id="proc"></div>
+  <a class="hbtn" href="./" title="Volver a la portada: Precio Único o cotización en línea" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+  <a class="hbtn" href="seguimiento.html" title="Calendario por renglón, partidas y revisión de los lunes" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Seguimiento</a>
+  <button class="hbtn" id="btnTour" title="Ver tutorial guiado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><circle cx="12" cy="17" r=".6"/></svg>Ver tutorial guiado</button>
+  <button class="hbtn" id="btnVideo" title="Ver video explicativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Video explicativo</button>
+  <div class="menu" id="menu"><button class="hbtn" id="btnMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Descargas</button>
+    <div class="menu-panel">
+      <button id="mExcel">Descargar Excel del modelo (como está en pantalla)</button>
+      <button id="mExpAdj">Exportar ajustes (archivo para compartir)</button>
+      <button id="mImpAdj">Importar ajustes</button>
+      <button id="mReset">Borrar todos los ajustes de este navegador</button>
+    </div></div>
+  <button class="hbtn" id="btnTheme" title="Cambiar tema" style="width:38px;padding:0;justify-content:center"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <input type="file" id="fileAdj" accept=".json" style="display:none">
+</header>
+<main>
+  <div id="loading" class="loading">Cargando datos…</div>
+  <section class="panel" id="secParams" style="display:none">
+    <div class="params">
+      <label><span>Consumo que se licita</span><select id="pEsc">
+        <option value="1">Base acordada con la DENSYPS</option><option value="2">Demanda del cuadro del DG</option><option value="3">Acto público vigente</option><option value="4">Despacho de noviembre (MB51)</option><option value="5">Mediana de las fuentes</option></select></label>
+      <label><span title="Fecha de inicio del Precio Único">Inicio del Precio Único</span><input type="date" id="pIni"></label>
+      <label><span>Fecha de corte</span><input type="date" id="pCorte"></label>
+      <label><span>Meses que cubre</span><input type="number" id="pMeses" min="1" max="36" step="1"></label>
+      <label><span>Compromiso mínimo (%)</span><input type="number" id="pPct" min="0" max="100" step="5"></label>
+      <label><span title="Piso. Lo que la Dirección piensa comprometer para el Precio Único en el año de inicio (el Director habló de 70 a 80 M de unos 200 M del presupuesto; el resto va a los contratos en curso y a la compra puente). No es una cifra aprobada por Finanzas.">Piso del PU, año de inicio (M)</span><input type="number" id="pBajo" step="1" min="0"></label>
+      <label><span title="Techo. Lo que la Dirección piensa comprometer para el Precio Único en el año de inicio (el Director habló de 70 a 80 M de unos 200 M del presupuesto; el resto va a los contratos en curso y a la compra puente). No es una cifra aprobada por Finanzas.">Techo del PU, año de inicio (M)</span><input type="number" id="pAlto" step="1" min="0"></label>
+      <div style="min-width:0"><div class="calc" id="pCalc" style="margin-bottom:3px"></div><button class="btn" id="btnDefaults" style="width:100%;height:32px">Valores de la mesa</button></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+  <section class="charts" id="secCharts" style="display:none">
+    <div class="panel"><h3>Monto por escenario de consumo contra el piso y techo del PU en el año de inicio (rombo: compromiso mínimo)</h3><canvas id="chEsc"></canvas></div>
+    <div class="panel"><h3>Concentración del monto (% acumulado) <button class="btn mini" id="bTop20">Ver los 20</button><button class="btn mini" id="bTop50">Ver los 50</button></h3><canvas id="chPar"></canvas></div>
+    <div class="panel"><h3>Precio para la mesa contra lo pagado en 2026 (renglones y monto)</h3><canvas id="chLec"></canvas></div>
+  </section>
+  <section id="secTable" style="display:none">
+    <div class="filters">
+      <input id="fQ" placeholder="Buscar código, medicamento o proveedor" style="min-width:280px">
+      <select id="fLic"><option value="SI">Van a licitación</option><option value="NO">No van a licitación</option><option value="">Todos</option></select>
+      <select id="fLec"><option value="">Toda lectura del precio</option><option>Dentro de lo pagado</option><option>Bajo el mínimo pagado</option><option>Sobre el máximo pagado</option><option>Unidad por confirmar</option><option>Sin compras 2026</option><option>Sin precio</option></select>
+      <label class="chk"><input type="checkbox" id="fDisp">Fuentes de consumo difieren más de 3 veces</label>
+      <label class="chk"><input type="checkbox" id="fPue">Necesita compra puente</label>
+      <label class="chk"><input type="checkbox" id="fVit">Solo vitales</label>
+      <label class="chk"><input type="checkbox" id="fAdj">Solo con ajuste</label>
+      <select id="mSort" class="msort"><option value="mPU|-1">Ordenar: mayor monto</option><option value="_m1|-1">Mayor monto en el año de inicio</option><option value="_pue|-1">Mayor compra puente</option><option value="_cub|1">Menor cobertura</option><option value="_disp|-1">Mayor diferencia de consumo</option><option value="n|1">Medicamento (A-Z)</option></select>
+      <button class="btn" id="btnClear">Limpiar filtros</button>
+      <span class="foot" id="cnt"></span>
+    </div>
+    <div class="tblwrap" id="tw"><table id="tbl"><thead><tr id="thr"></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="mlist" id="mlist"></div><div class="foot" id="footnote"></div>
+  </section>
+</main>
+<aside class="drawer" id="drw"><div class="dh"><h2 id="dTitle"></h2><button class="x" id="dClose" aria-label="Cerrar">×</button></div><div class="db" id="dBody"></div></aside>
+<div class="vmodal" id="vModal"><div class="vbox"><div class="vh"><b>Video explicativo · cómo funciona el modelo (con irbesartán y daratumumab)</b><button class="x" id="vClose" aria-label="Cerrar">×</button></div><video id="vPlayer" controls preload="none" playsinline src="video/tutorial_precio_unico_2027.mp4"></video></div></div>
+<div class="lmodal" id="lModal"><div class="lbox"><div class="vh"><b id="lTitle"></b><button class="x" id="lClose" aria-label="Cerrar">×</button></div><div class="tblwrap" id="lBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="tour-mask" id="tourMask"></div><div class="tour-box" id="tourBox"></div>
+<script>
+'use strict';
+const DATA_URL='data/precios_unicos_2027.json';
+const LOGO='https://raw.githubusercontent.com/TorredeControlCSS/REPOSICION_UE_CSS/main/icons/icon-192.png';
+const DEF={esc:1,ini:'2027-07-01',corte:'2026-11-28',meses:15,pct:60,bajo:70000000,alto:80000000};
+const ESC=['','Base acordada con la DENSYPS','Demanda del cuadro del DG','Acto público vigente','Despacho de noviembre (MB51)','Mediana de las fuentes'];
+let D=null,R=[],S={...DEF},ADJ={},sortK='mPU',sortD=-1,charts={},cur=null;
+const $=id=>document.getElementById(id);
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+const nf0=new Intl.NumberFormat('es-PA',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('es-PA',{maximumFractionDigits:1,minimumFractionDigits:1}),nf3=new Intl.NumberFormat('es-PA',{maximumFractionDigits:3});
+const fmt=v=>v==null||v===''||isNaN(v)?'—':nf0.format(v), fp=v=>v==null||isNaN(v)||v===0?'—':(v<1?nf3.format(v):new Intl.NumberFormat('es-PA',{maximumFractionDigits:2}).format(v));
+const fM=v=>'B/. '+(Math.abs(v)>=1e6?nf1.format(v/1e6)+' M':nf0.format(v));
+const pos=v=>typeof v==='number'&&v>0;
+function median(a){a=a.filter(pos).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function dparse(s){const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))}
+function months(){const ini=dparse(S.ini),corte=dparse(S.corte);const fin=Date.UTC(ini.getUTCFullYear(),11,31);
+  const m1=Math.max(0,Math.min(S.meses,Math.round(((fin-ini)/864e5+1)/30.4375*10)/10));
+  const hasta=Math.max(0,Math.round((ini-corte)/864e5/30.4375*10)/10);
+  const end=new Date(ini);end.setUTCMonth(end.getUTCMonth()+S.meses);end.setUTCDate(end.getUTCDate()-1);
+  return {m1,m2:S.meses-m1,hasta,y1:ini.getUTCFullYear(),fin:end.toISOString().slice(0,10)}}
+function consumo(r,esc){const a=ADJ[r.c];if(a&&pos(a.q))return a.q;return [null,r.cb,r.cg,r.ca,r.cn,median([r.cb,r.cg,r.ca,r.cn])][esc]||0}
+function precioBase(r){return pos(r.rf)?[r.rf,'Referencia del cuadro']:pos(r.pc)?[r.pc,'Contrato vigente']:pos(r.ml)?[r.ml,'Último ME2N']:pos(r.mb)?[r.mb,'Entrada MB51']:[0,'Sin precio']}
+function precio(r){const a=ADJ[r.c];return a&&pos(a.p)?a.p:precioBase(r)[0]}
+function uom(r){const v=[r.rf,r.pc,r.ps,r.mn,r.mx,r.mb].filter(pos);if(v.length<2)return null;const f=Math.max(...v)/Math.min(...v);return f>=7?f:null}
+function lectura(r,p){if(!pos(p))return 'Sin precio';if(r._uom&&!(ADJ[r.c]&&pos(ADJ[r.c].p)))return 'Unidad por confirmar';if(!pos(r.mn))return 'Sin compras 2026';if(p<r.mn*0.9)return 'Bajo el mínimo pagado';if(p>r.mx*1.25)return 'Sobre el máximo pagado';return 'Dentro de lo pagado'}
+const LTAG={'Dentro de lo pagado':'t-ok','Bajo el mínimo pagado':'t-low','Sobre el máximo pagado':'t-high','Unidad por confirmar':'t-uom','Sin compras 2026':'t-none','Sin precio':'t-low'};
+function disp(r){const v=[r.cb,r.cg,r.ca,r.cn].filter(pos);return v.length>=2?Math.max(...v)/Math.min(...v):null}
+function compute(){const M=months();
+  for(const r of R){const c=consumo(r,S.esc),p=precio(r);r._c=c;r._p=p;r._q=c*S.meses;r._comp=r._q*S.pct/100;r.mPU=r._q*p;r._m1=c*M.m1*p;r._m2=r.mPU-r._m1;
+    r._pue=Math.max(0,c*M.hasta-(r.ex||0)-(r.pe||0)-(r.fa||0));r._mpue=r._pue*p;r._cub=c>0?((r.ex||0)+(r.pe||0)+(r.fa||0))/c:null;r._lec=lectura(r,p);r._adj=!!ADJ[r.c]}
+  return M}
+function totalsFor(esc){const M=months();let t=0,y1=0;for(const r of R){if(r.li!=='SI')continue;const c=consumo(r,esc),p=precio(r);t+=c*S.meses*p;y1+=c*M.m1*p}return {t,y1,y2:t-y1}}
+function renderKPIs(M){const L=R.filter(r=>r.li==='SI');const sum=k=>L.reduce((a,r)=>a+(r[k]||0),0);
+  const t=sum('mPU'),c=t*S.pct/100,y1=sum('_m1'),y2=sum('_m2'),pue=L.filter(r=>r._pue>0),mp=pue.reduce((a,r)=>a+r._mpue,0);
+  const c1=y1*S.pct/100,P=S.bajo,Tc=S.alto,mm=v=>nf1.format(v/1e6)+' M';
+  const est=v=>v>Tc?`<b>sobre el techo por ${mm(v-Tc)}</b>`:v>=P?'<b>dentro del rango</b>':`bajo el piso, sobran ${mm(P-v)}`;
+  const cls=y1<=Tc?'k-green':c1<=Tc?'k-amber':'k-red';
+  $('kpis').innerHTML=`
+  <div class="kpi k-blue"><div class="l" title="Monto de todo el Precio Único">Todo el Precio Único (${S.meses} meses)</div><div class="v">${fM(t)}</div><div class="s" title="${ESC[S.esc]}">${nf0.format(L.length)} renglones · ${ESC[S.esc]}</div></div>
+  <div class="kpi k-violet"><div class="l">Compromiso mínimo (${S.pct} %)</div><div class="v">${fM(c)}</div><div class="s">Lo único que obliga a la Caja</div></div>
+  <div class="kpi ${cls}" title="Se compara contra el piso y techo presupuestario del PU en ${M.y1}. Monto completo: se consume el 100 % de lo licitado. Compromiso: solo el ${S.pct} % que obliga a la Caja. La compra puente no entra en este rango."><div class="l">Cae en ${M.y1} (${nf1.format(M.m1)} meses) · rango ${nf0.format(P/1e6)}–${nf0.format(Tc/1e6)} M</div><div class="v">${fM(y1)} <span style="font-size:12px;font-weight:600">monto completo</span></div><div class="s" style="white-space:normal;line-height:1.3">Completo: ${est(y1)}<br>Compromiso ${S.pct} %: ${fM(c1)}, ${est(c1)}</div></div>
+  <div class="kpi k-slate"><div class="l">Cae en ${M.y1+1} (${nf1.format(M.m2)} meses)</div><div class="v">${fM(y2)}</div><div class="s">Termina el ${M.fin.split('-').reverse().join('-')}</div></div>
+  <div class="kpi k-amber"><div class="l">Compra puente (${nf1.format(M.hasta)} meses al inicio)</div><div class="v">${fM(mp)}</div><div class="s">${nf0.format(pue.length)} renglones no llegan al inicio</div></div>
+  <div class="kpi k-green"><div class="l">Ajustes manuales</div><div class="v">${nf0.format(Object.keys(ADJ).length)}</div><div class="s">Renglones · en este navegador</div></div>`;
+  $('pCalc').textContent=`${nf1.format(M.m1)} m en ${M.y1} · ${nf1.format(M.m2)} después · fin ${M.fin.split('-').reverse().join('-')}`;$('pCalc').title=$('pCalc').textContent}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function chartBase(){Chart.defaults.color=css('--sub');Chart.defaults.borderColor=css('--border');Chart.defaults.font.size=11}
+function renderCharts(M){chartBase();
+  const T=[1,2,3,4,5].map(totalsFor);
+  const lab=['Base acordada','Cuadro del DG','Acto vigente','Despacho nov','Mediana'];
+  charts.esc&&charts.esc.destroy();
+  charts.esc=new Chart($('chEsc'),{type:'bar',data:{labels:lab,datasets:[{label:'Año '+M.y1,data:T.map(x=>x.y1/1e6),backgroundColor:lab.map((_,i)=>i+1==S.esc?'#1e40af':'#93c5fd'),stack:'s'},{label:'Año '+(M.y1+1)+' y después',data:T.map(x=>x.y2/1e6),backgroundColor:'#cbd5e1',stack:'s'},{type:'line',label:'Compromiso '+S.pct+' % en '+M.y1,data:T.map(x=>x.y1*S.pct/100/1e6),stack:'c',order:-1,showLine:false,pointStyle:'rectRot',pointRadius:8,pointHoverRadius:9,backgroundColor:'#7c3aed',borderColor:'#fff',borderWidth:2},{type:'line',label:'Piso '+nf0.format(S.bajo/1e6)+' M',data:T.map(()=>S.bajo/1e6),stack:'p',order:-2,borderColor:'#dc2626',borderDash:[6,4],borderWidth:2,pointRadius:0,backgroundColor:'#dc2626'},{type:'line',label:'Techo '+nf0.format(S.alto/1e6)+' M',data:T.map(()=>S.alto/1e6),stack:'t',order:-2,borderColor:'#f59e0b',borderDash:[6,4],borderWidth:2,pointRadius:0,backgroundColor:'#f59e0b'}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': B/. '+nf1.format(c.raw)+' M'}},annotation:{annotations:{}}},
+      scales:{x:{stacked:true,title:{display:true,text:'Consumo que se licita'}},y:{stacked:true,title:{display:true,text:'Millones de B/.'}}}}});
+  const L=R.filter(r=>r.li==='SI').map(r=>r.mPU).sort((a,b)=>b-a),tot=L.reduce((a,b)=>a+b,0);let acc=0;const cum=L.map(v=>(acc+=v)/tot*100);
+  const n=Math.min(150,cum.length);
+  charts.par&&charts.par.destroy();
+  charts.par=new Chart($('chPar'),{type:'line',data:{labels:cum.slice(0,n).map((_,i)=>i+1),datasets:[{label:'% acumulado del monto',data:cum.slice(0,n),borderColor:'#1e40af',backgroundColor:'rgba(30,64,175,.1)',fill:true,pointRadius:0,tension:.2}]},
+    options:{maintainAspectRatio:false,onClick:(e,el)=>{if(el.length)openTop(el[0].index+1)},plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>c[0].label+' renglones',label:c=>nf1.format(c.raw)+' % del monto'}},annotation:{annotations:{a:{type:'line',xMin:19,xMax:19,borderColor:'#f59e0b',borderDash:[4,4],label:{display:true,content:'20 renglones: '+nf0.format(cum[19]||0)+' %',position:'end',font:{size:10}}},b:{type:'line',xMin:49,xMax:49,borderColor:'#16a34a',borderDash:[4,4],label:{display:true,content:'50: '+nf0.format(cum[49]||0)+' %',position:'center',font:{size:10}}}}}},
+      scales:{x:{title:{display:true,text:'Renglones, de mayor a menor monto'},ticks:{maxTicksLimit:10}},y:{min:0,max:100,title:{display:true,text:'% del monto'}}}}});
+  const cats=['Dentro de lo pagado','Bajo el mínimo pagado','Sobre el máximo pagado','Unidad por confirmar','Sin compras 2026','Sin precio'];
+  const LL=R.filter(r=>r.li==='SI');const cn=cats.map(c=>LL.filter(r=>r._lec===c).length),cm=cats.map(c=>LL.filter(r=>r._lec===c).reduce((a,r)=>a+r.mPU,0)/1e6);
+  charts.lec&&charts.lec.destroy();
+  charts.lec=new Chart($('chLec'),{type:'bar',data:{labels:['Dentro','Bajo mínimo','Sobre máximo','Unidad por confirmar','Sin compras 2026','Sin precio'],datasets:[{label:'Renglones',data:cn,backgroundColor:['#86efac','#fca5a5','#fcd34d','#c4b5fd','#cbd5e1','#f87171'],yAxisID:'y'},{label:'Monto (M B/.)',data:cm,type:'line',borderColor:'#1e40af',pointRadius:4,yAxisID:'y2'}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.datasetIndex?'B/. '+nf1.format(c.raw)+' M':nf0.format(c.raw)+' renglones'}}},onClick:(e,el)=>{if(el.length){$('fLec').value=cats[el[0].index];renderTable()}},
+      scales:{y:{title:{display:true,text:'Renglones'}},y2:{position:'right',grid:{display:false},title:{display:true,text:'Millones de B/.'}}}}})}
+const COLS=[['c','Código',''],['n','Medicamento','name'],['vi','Vital',''],['_c','Consumo mensual usado','r'],['_q','Cantidad a licitar','r'],['_comp','Compromiso mínimo','r'],['_p','Precio para la mesa','r'],['mn','Mín. pagado 2026','r'],['mx','Máx. pagado 2026','r'],['_lec','Lectura del precio',''],['mPU','Monto del Precio Único','r'],['_m1','Cae en el año de inicio','r'],['_cub','Meses que cubre hoy','r'],['_pue','Puente (unidades)','r'],['_disp','Fuentes difieren (veces)','r']];
+function renderHead(){$('thr').innerHTML=COLS.map(([k,l,c])=>`<th class="${c==='r'?'r':''}" data-k="${k}">${l}<span class="ar">${sortK===k?(sortD>0?'▲':'▼'):'↕'}</span></th>`).join('');
+  document.querySelectorAll('#thr th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=['n','c','_lec','vi'].includes(k)?1:-1}renderTable()})}
+function filtered(){const q=$('fQ').value.trim().toLowerCase(),li=$('fLic').value,le=$('fLec').value;
+  return R.filter(r=>(!li||r.li===li)&&(!le||r._lec===le)&&(!$('fDisp').checked||(r._disp||0)>3)&&(!$('fPue').checked||r._pue>0)&&(!$('fVit').checked||String(r.vi).toLowerCase().startsWith('s'))&&(!$('fAdj').checked||r._adj)&&(!q||(r.c+' '+r.n+' '+(r.pv||'')+' '+r.s).toLowerCase().includes(q)))}
+function renderTable(){renderHead();const F=filtered();
+  F.sort((a,b)=>{let x=a[sortK],y=b[sortK];if(x==null||x==='')return 1;if(y==null||y==='')return -1;return (typeof x==='string'?x.localeCompare(y,'es'):x-y)*sortD});
+  const tot=F.reduce((a,r)=>a+r.mPU,0);
+  $('tb').innerHTML=F.map(r=>`<tr data-c="${r.c}"><td>${r.c}</td><td class="name">${r.n}${r._adj?' <span class="tag t-adj">ajustado</span>':''}</td><td>${r.vi||''}</td><td class="r">${fmt(r._c)}</td><td class="r">${fmt(r._q)}</td><td class="r">${fmt(r._comp)}</td><td class="r">${fp(r._p)}</td><td class="r">${fp(r.mn)}</td><td class="r">${fp(r.mx)}</td><td><span class="tag ${LTAG[r._lec]}">${r._lec}</span></td><td class="r">${fmt(r.mPU)}</td><td class="r">${fmt(r._m1)}</td><td class="r">${r._cub==null?'—':nf1.format(r._cub)}</td><td class="r">${r._pue>0?fmt(r._pue):'—'}</td><td class="r">${r._disp?nf1.format(r._disp):'—'}</td></tr>`).join('');
+  $('cnt').textContent=`${nf0.format(F.length)} renglones · ${fM(tot)}`;
+  MF=F;mShown=40;renderM();
+  document.querySelectorAll('#tb tr').forEach(tr=>tr.onclick=()=>openDrawer(tr.dataset.c))}
+let MF=[],mShown=40;
+function renderM(){const L=MF.slice(0,mShown);$('mlist').innerHTML=L.map(r=>`<div class="mcard" data-c="${r.c}"><div class="mn">${r.n}${r._adj?' <span class="tag t-adj">ajustado</span>':''}</div><div class="mc">${r.c}${r.vi==='Sí'?' · vital':''} · <span class="tag ${LTAG[r._lec]}">${r._lec}</span></div><div class="mg"><div>Monto del PU<b>${fM(r.mPU)}</b></div><div>En ${months().y1}<b>${fM(r._m1)}</b></div><div>Cantidad a licitar<b>${fmt(r._q)}</b></div><div>Precio para la mesa<b>${fp(r._p)}</b></div><div>Cubre hasta<b>${r._cub==null?'—':fD(addMonths(S.corte,r._cub))}</b></div><div>Compra puente<b>${r._pue>0?abbr(r._pue)+' u.':'No necesita'}</b></div></div></div>`).join('')+(MF.length>mShown?`<button class="btn mmore" id="mMore">Ver ${nf0.format(Math.min(40,MF.length-mShown))} más (de ${nf0.format(MF.length-mShown)} restantes)</button>`:'');
+  document.querySelectorAll('.mcard').forEach(c=>c.onclick=()=>openDrawer(c.dataset.c));const mb=$('mMore');if(mb)mb.onclick=()=>{mShown+=40;renderM()}}
+function kvRows(a){return '<table class="kv">'+a.map(([k,v])=>`<tr><td>${k}</td><td class="r">${v}</td></tr>`).join('')+'</table>'}
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function addMonths(iso,m){const d=dparse(iso);return new Date(d.getTime()+m*30.4375*864e5)}
+const fD=d=>d.getUTCDate()+'-'+MES[d.getUTCMonth()]+'-'+d.getUTCFullYear();
+const abbr=v=>v>=1e6?nf1.format(v/1e6)+' M':v>=1e4?nf0.format(v/1e3)+' mil':nf0.format(v);
+function ratioTag(v,p){if(!pos(v)||!pos(p))return '';const r=v/p;if(Math.abs(r-1)<0.05)return '<span class="dv dv0">igual</span>';const t=r>=1?(r>=1.995?nf1.format(r)+' veces':'+'+nf0.format((r-1)*100)+' %'):(r<=0.5?nf1.format(1/r)+' veces menor':'−'+nf0.format((1-r)*100)+' %');const c=(r>=3||r<=1/3)?'dv3':(r>=1.25||r<=0.8)?'dv2':'dv1';return `<span class="dv ${c}">${t}</span>`}
+function lecturaTexto(r){const p=r._p;switch(r._lec){
+ case 'Unidad por confirmar':{const v=[['la referencia',r.rf],['el contrato',r.pc],['el último SAFIRO',r.ps],['el mínimo ME2N',r.mn],['el máximo ME2N',r.mx],['la entrada de noviembre',r.mb]].filter(x=>pos(x[1]));const hi=v.reduce((a,b)=>b[1]>a[1]?b:a),lo=v.reduce((a,b)=>b[1]<a[1]?b:a);return `Las fuentes difieren ${nf0.format(hi[1]/lo[1])} veces: ${hi[0]} (${fp(hi[1])}) contra ${lo[0]} (${fp(lo[1])}). Confirmar con Compras si el precio es por unidad o por empaque antes de postear la referencia.`}
+ case 'Bajo el mínimo pagado':return `El precio para la mesa (${fp(p)}) está ${nf0.format((1-p/r.mn)*100)} % por debajo de lo menos que se pagó en 2026 (${fp(r.mn)}): riesgo de que la licitación quede desierta.`;
+ case 'Sobre el máximo pagado':return `El precio para la mesa (${fp(p)}) está ${nf0.format((p/r.mx-1)*100)} % por encima de lo más que se pagó en 2026 (${fp(r.mx)}): revisar la referencia a la baja.`;
+ case 'Sin compras 2026':return 'No hay pedidos de 2026 en la ME2N para comparar el precio.';
+ case 'Sin precio':return 'No hay referencia, contrato, pedido ni entrada: hay que fijar el precio antes de postear.';
+ default:return `El precio para la mesa (${fp(p)}) está entre lo menos (${fp(r.mn)}) y lo más (${fp(r.mx)}) que se pagó en 2026.`}}
+function openDrawer(code){const r=R.find(x=>x.c===code);if(!r)return;cur=r;const M=months();const a=ADJ[r.c]||{};const [pb,pbo]=precioBase(r);
+  const stock=(r.ex||0)+(r.pe||0)+(r.fa||0),cub=r._cub,hasta=cub==null?null:addMonths(S.corte,cub),ini=dparse(S.ini),pue=r._pue>0;
+  const corto=cub!=null&&cub<M.hasta;
+  $('dTitle').innerHTML=`${r.c} · ${r.n}<div style="font-size:12px;font-weight:400;opacity:.85;margin-top:3px">${r.pr||''} · SAP ${r.s||'—'} · ${r.ti||''} · renglón PU ${r.rg??'—'} · ${r.pv||''}</div>`;
+  const me=r.me||[],sq=a=>a.reduce((t,x)=>t+x[3],0),sm=a=>a.reduce((t,x)=>t+x[3]*x[4],0),near=(a,b)=>pos(a)&&pos(b)&&Math.abs(a-b)<=Math.max(1e-9,b*1e-6);
+  const g=f=>{const a=me.filter(f);return a.length?[sq(a),sm(a),a.length]:null};
+  const pr=[['Precio para la mesa'+(pos(a.p)?' (ajuste manual)':' ('+pbo+')'),r._p,null,true],['Referencia del cuadro del DG',r.rf],['Contrato vigente',r.pc],['Último precio de entrada SAFIRO'+(r.fs?' ('+r.fs+')':''),r.ps],['Referencia may-26 (cuadro maestro)',r.rm],
+   ['ME2N 2026: mínimo',r.mn,g(x=>near(x[4],r.mn))],['ME2N 2026: ponderado (todos los pedidos)',r.mw,me.length?[sq(me),sm(me),me.length]:null],['ME2N 2026: máximo',r.mx,g(x=>near(x[4],r.mx))],['ME2N: último'+(r.mf?' ('+r.mf+')':''),r.ml,g(x=>x[0]===r.mf)],
+   ['Entrada noviembre (MB51)',r.mb],['Procedimiento excepcional',r.pp],['Compra urgente ponderada',r.pg]];
+  const prRows=pr.map(([k,v,qq,main])=>{const rt=main?'':ratioTag(v,r._p);const cls=main?'pmain':(rt.includes('dv3')?'prow3':rt.includes('dv2')?'prow2':'');
+   const cq=qq?`${fmt(qq[0])}<span class="mut"> · ${qq[2]} ped.</span>`:(main?`<span class="mut">licitar </span>${fmt(r._q)}`:'—');
+   return `<tr class="${cls}"><td>${k}</td><td class="r">${fp(v)}</td><td class="r">${cq}</td><td class="r">${qq?fM(qq[1]):'—'}</td><td class="r">${pos(v)?fM(v*r._q):'—'}</td><td class="r">${main?'':rt}</td></tr>`}).join('');
+  const qme=sq(me),mme=sm(me),mesesMe=r._c>0?qme/r._c:null;
+  const meLine=me.length?`<div class="stockline">Comprado en 2026 según la ME2N: <b>${fmt(qme)}</b> unidades en ${me.length} pedidos por <b>${fM(mme)}</b>${mesesMe!=null?` · equivale a <b>${nf1.format(mesesMe)} meses</b> del consumo usado (${fmt(r._c)} al mes)`:''}. A licitar: <b>${fmt(r._q)}</b> en ${S.meses} meses${qme>0?` (${nf1.format(r._q/qme)} veces lo comprado en 2026)`:''}.</div>`:'';
+  $('dBody').innerHTML=`
+   <div class="grid2"><div><h3>Consumo mensual por fuente (unidades por mes)</h3><div class="dchart"><canvas id="dcC"></canvas></div></div><div><h3>Precios pagados en 2026 (ME2N) contra el precio para la mesa</h3><div class="dchart"><canvas id="dcP"></canvas></div></div></div>
+   <h3 style="margin-top:12px">Cantidad, monto y cobertura</h3>
+   <div class="dk">
+    <div class="kpi k-blue"><div class="l">Cantidad a licitar (${S.meses} meses)</div><div class="v">${fmt(r._q)}</div><div class="s">${fmt(r._c)} al mes × ${S.meses} · ${pos(a.q)?'ajuste manual':ESC[S.esc]}</div></div>
+    <div class="kpi k-violet"><div class="l">Compromiso mínimo (${S.pct} %)</div><div class="v">${fmt(r._comp)}</div><div class="s">${fM(r._comp*r._p)}</div></div>
+    <div class="kpi k-blue"><div class="l">Monto del Precio Único</div><div class="v">${fM(r.mPU)}</div><div class="s">${fM(r._m1)} en ${M.y1} · ${fM(r._m2)} después</div></div>
+    <div class="kpi ${corto?'k-red':'k-green'}"><div class="l">Lo que hay cubre hasta</div><div class="v">${hasta?fD(hasta):'—'}</div><div class="s">${cub==null?'sin consumo':nf1.format(cub)+' meses desde el '+fD(dparse(S.corte))}</div></div>
+    <div class="kpi k-slate"><div class="l">Empieza el Precio Único</div><div class="v">${fD(ini)}</div><div class="s">faltan ${nf1.format(M.hasta)} meses desde el corte</div></div>
+    <div class="kpi ${pue?'k-amber':'k-green'}"><div class="l">Compra puente</div><div class="v">${pue?abbr(r._pue)+' u. · '+fM(r._mpue):'No necesita'}</div><div class="s">${pue?'cubre del '+fD(hasta)+' al '+fD(ini):'lo que hay llega al inicio'}</div></div>
+   </div>
+   <div class="stockline">Lo que hay hoy: existencia nacional <b>${fmt(r.ex)}</b> + pedido y no entregado <b>${fmt(r.pe)}</b> + falta por pedir del contrato <b>${fmt(r.fa)}</b> = <b>${fmt(stock)}</b> unidades.</div>
+   <h3 style="margin-top:12px">Precio</h3>
+   <div class="lbanner ${LTAG[r._lec]}"><b>${r._lec}.</b> ${lecturaTexto(r)}</div>
+   <div class="mhint">Deslice la tabla hacia la izquierda para ver cantidades y montos →</div><div class="ptw"><table class="kv pt"><thead><tr><th>Fuente</th><th class="r">B/. por unidad</th><th class="r">Cantidad comprada 2026</th><th class="r">Monto pagado</th><th class="r">Monto del PU a este precio</th><th class="r">Contra el precio para la mesa</th></tr></thead><tbody>${prRows}</tbody></table></div>${meLine}
+   <h3 style="margin-top:12px">Ajuste para la mesa</h3>
+   <div class="adj"><label>Consumo mensual acordado (unidades)<input type="number" id="aQ" value="${pos(a.q)?a.q:''}" placeholder="${fmt(consumo({...r,c:'__'},S.esc))} (escenario)"></label><label>Precio para la mesa (B/. por unidad)<input type="number" step="any" id="aP" value="${pos(a.p)?a.p:''}" placeholder="${fp(pb)} (${pbo})"></label>
+   <textarea id="aN" placeholder="Fundamento del ajuste (quién lo acordó, por qué)">${a.n||''}</textarea>
+   <button class="btn" id="aSave">Guardar ajuste</button><button class="btn" id="aDel">Quitar ajuste</button></div>
+   ${notes(r)}
+   ${r.me.length?`<h3 style="margin-top:12px">Pedidos de 2026 en la ME2N (${r.me.length})</h3><div class="tblwrap" style="max-height:240px"><table><thead><tr><th>Fecha</th><th>Pedido</th><th>Proveedor</th><th class="r">Cantidad</th><th class="r">Precio</th><th class="r">Monto</th><th class="r">Contra la mesa</th></tr></thead><tbody>${r.me.map(x=>{const rt=ratioTag(x[4],r._p);return `<tr class="${rt.includes('dv3')?'prow3':rt.includes('dv2')?'prow2':''}"><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td class="r">${fmt(x[3])}</td><td class="r">${fp(x[4])}</td><td class="r">${fM(x[3]*x[4])}</td><td class="r">${rt}</td></tr>`}).join('')}</tbody></table></div>`:''}`;
+  $('drw').classList.add('open');
+  chartBase();
+  const lab=['Base acordada','SALMI sin tope','Despacho (base)','Cuadro del DG','Acto vigente','Despacho nov'],val=[r.cb,r.cr,r.cd,r.cg,r.ca,r.cn];
+  charts.dc&&charts.dc.destroy();charts.dp&&charts.dp.destroy();
+  const vlab={id:'vlab',afterDatasetsDraw(c){const ctx=c.ctx;ctx.save();ctx.font='600 11px system-ui';ctx.fillStyle=css('--text');ctx.textBaseline='middle';const m=c.getDatasetMeta(0);m.data.forEach((b,i)=>{const v=c.data.datasets[0].data[i];const t=v?abbr(v):'sin dato';const w=ctx.measureText(t).width;const x=b.x+6+w>c.chartArea.right?b.x-w-6:b.x+6;ctx.fillStyle=b.x+6+w>c.chartArea.right?'#fff':css('--text');ctx.fillText(t,x,b.y)});ctx.restore()}};
+  const mx=Math.max(...val.filter(pos),r._c||0);
+  charts.dc=new Chart($('dcC'),{type:'bar',plugins:[vlab],data:{labels:lab,datasets:[{data:val.map(v=>v||0),backgroundColor:['#1e40af','#60a5fa','#93c5fd','#f59e0b','#a78bfa','#34d399']}]},options:{maintainAspectRatio:false,indexAxis:'y',layout:{padding:{right:10}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>nf0.format(c.raw)+' u./mes'}},annotation:{annotations:{u:{type:'line',xMin:r._c,xMax:r._c,borderColor:'#dc2626',borderWidth:2,borderDash:[5,3]}}}},scales:{x:{max:mx*1.18,title:{display:true,text:'Unidades por mes · línea roja: consumo usado ('+abbr(r._c)+')'},ticks:{callback:v=>abbr(v)}}}}});
+  const sup=[...new Set(r.me.map(x=>x[2]))],pal=['#1e40af','#f59e0b','#16a34a','#a855f7','#ef4444','#0ea5e9'];
+  const plab={id:'plab',afterDatasetsDraw(c){const ctx=c.ctx;ctx.save();ctx.font='600 10px system-ui';ctx.textAlign='center';const seen=[];c.data.datasets.forEach((ds,di)=>{if(ds.type==='line')return;c.getDatasetMeta(di).data.forEach((pt,i)=>{const t=fp(ds.data[i].y);let y=pt.y-9;while(seen.some(s=>Math.abs(s[0]-pt.x)<34&&Math.abs(s[1]-y)<11))y-=11;seen.push([pt.x,y]);ctx.fillStyle=ds.backgroundColor;ctx.fillText(t,pt.x,y)})});ctx.restore()}};
+  const yv=[...r.me.map(x=>x[4]),r._p,pos(r.pc)?r.pc:0];const ymax=Math.max(...yv)*1.25||1;
+  const ds=sup.map((s,i)=>({label:s.slice(0,28),data:r.me.filter(x=>x[2]===s).map(x=>{const d=x[0].split('-').map(Number);return {x:d[1]-1+(d[2]-1)/31,y:x[4],q:x[3],f:x[0]}}),backgroundColor:pal[i%pal.length],pointRadius:5}));
+  ds.push({type:'line',label:'Precio para la mesa '+fp(r._p),data:[{x:0,y:r._p},{x:12,y:r._p}],borderColor:'#dc2626',borderWidth:2,pointRadius:0});
+  if(pos(r.pc)&&Math.abs(r.pc-r._p)>1e-9)ds.push({type:'line',label:'Contrato vigente '+fp(r.pc),data:[{x:0,y:r.pc},{x:12,y:r.pc}],borderColor:'#64748b',borderDash:[5,4],borderWidth:2,pointRadius:0});
+  charts.dp=new Chart($('dcP'),{type:'scatter',plugins:[plab],data:{datasets:ds},
+   options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}},tooltip:{callbacks:{label:c=>c.raw.f?c.raw.f+' · '+c.dataset.label+': B/. '+fp(c.raw.y)+' · '+nf0.format(c.raw.q)+' u.':c.dataset.label}}},
+   scales:{x:{type:'linear',min:0,max:12,ticks:{stepSize:1,callback:v=>MES[v]||''},title:{display:true,text:'Fecha del pedido (2026)'}},y:{min:0,max:ymax,title:{display:true,text:'B/. por unidad'}}}}});
+  $('aSave').onclick=()=>{const q=parseFloat($('aQ').value),p=parseFloat($('aP').value),n=$('aN').value.trim();if(!pos(q)&&!pos(p)){toast('Escriba un consumo o un precio');return}ADJ[r.c]={q:pos(q)?q:null,p:pos(p)?p:null,n,f:new Date().toISOString().slice(0,10)};lsSet('pu2027_ajustes',ADJ);refresh();openDrawer(r.c);toast('Ajuste guardado en este navegador')};
+  $('aDel').onclick=()=>{delete ADJ[r.c];lsSet('pu2027_ajustes',ADJ);refresh();openDrawer(r.c);toast('Ajuste quitado')}}
+function openTop(n){const L=R.filter(r=>r.li==='SI').sort((a,b)=>b.mPU-a.mPU),tot=L.reduce((a,r)=>a+r.mPU,0);let acc=0;const T=L.slice(0,n).map((r,i)=>{acc+=r.mPU;return [i+1,r,acc/tot*100]});
+  $('lTitle').textContent=`Los ${n} renglones de mayor monto: ${nf0.format(acc/tot*100)} % del Precio Único (${fM(acc)} de ${fM(tot)})`;
+  $('lBody').innerHTML=`<table><thead><tr><th class="r">#</th><th>Código</th><th>Medicamento</th><th class="r">Consumo mensual</th><th class="r">Cantidad a licitar</th><th class="r">Precio</th><th class="r">Monto</th><th class="r">% del total</th><th class="r">% acumulado</th><th>Lectura del precio</th></tr></thead><tbody>${T.map(([i,r,c])=>`<tr data-c="${r.c}"><td class="r">${i}</td><td>${r.c}</td><td class="name">${r.n}</td><td class="r">${fmt(r._c)}</td><td class="r">${fmt(r._q)}</td><td class="r">${fp(r._p)}</td><td class="r">${fM(r.mPU)}</td><td class="r">${nf1.format(r.mPU/tot*100)} %</td><td class="r"><b>${nf0.format(c)} %</b></td><td><span class="tag ${LTAG[r._lec]}">${r._lec}</span></td></tr>`).join('')}</tbody></table>`;
+  $('lModal').classList.add('open');document.querySelectorAll('#lBody tr[data-c]').forEach(tr=>tr.onclick=()=>{$('lModal').classList.remove('open');openDrawer(tr.dataset.c)})}
+function notes(r){const n=[];if(r.src&&r.src!=='SALMI')n.push('Base acordada con el despacho: el renglón no tiene medición en SALMI.');if(r.bd==='alto')n.push('El SALMI se topó en 2 veces el despacho (sin tope: '+fmt(r.cr)+' u./mes).');if(r.bd==='bajo')n.push('El SALMI se subió a la mitad del despacho.');if(r._uom)n.push('Los precios de las fuentes difieren '+nf0.format(r._uom)+' veces: confirmar con Compras si el precio es por unidad o por empaque.');if(r.at)n.push(r.at);if(r.xc)n.push(r.xc);if(!pos(r.ca))n.push('Sin consumo en el acto público vigente (cuadro maestro de mayo).');return n.length?`<div class="note">${n.join('<br>')}</div>`:''}
+function refresh(){const M=compute();R.forEach(r=>r._disp=disp(r));renderKPIs(M);renderCharts(M);renderTable()}
+function readParams(){S.esc=+$('pEsc').value;S.ini=$('pIni').value||DEF.ini;S.corte=$('pCorte').value||DEF.corte;S.meses=Math.max(1,+$('pMeses').value||DEF.meses);S.pct=Math.min(100,Math.max(0,+$('pPct').value));S.bajo=(+$('pBajo').value*1e6)||DEF.bajo;S.alto=(+$('pAlto').value*1e6)||DEF.alto;lsSet('pu2027_estado',S);refresh()}
+function writeParams(){$('pEsc').value=S.esc;$('pIni').value=S.ini;$('pCorte').value=S.corte;$('pMeses').value=S.meses;$('pPct').value=S.pct;$('pBajo').value=S.bajo/1e6;$('pAlto').value=S.alto/1e6}
+async function excel(){if(typeof ExcelJS==='undefined'){toast('No cargó la librería de Excel; revise la conexión');return}toast('Preparando el Excel…');
+  const M=compute(),wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Renglones');
+  try{const b=await (await fetch(LOGO)).arrayBuffer();const id=wb.addImage({buffer:b,extension:'png'});ws.addImage(id,{tl:{col:0,row:0},ext:{width:56,height:56}})}catch(e){}
+  ws.getCell('B1').value='CAJA DE SEGURO SOCIAL';ws.getCell('B1').font={bold:true,size:14,color:{argb:'FF1F3864'}};
+  ws.getCell('B2').value='Dirección Nacional de Logística · Precio Único 2027 · modelo de cantidades y precios';ws.getCell('B2').font={size:11};
+  ws.getCell('B3').value=`Consumo: ${ESC[S.esc]} · inicio ${S.ini} · ${S.meses} meses · compromiso ${S.pct} % · corte ${S.corte} · ${M.m1} meses en ${M.y1} · descargado ${new Date().toLocaleString('es-PA')}`;ws.getCell('B3').font={size:9,italic:true};
+  const H=['Código','Material SAP','Medicamento','Vital','Va a licitación','Consumo mensual usado','Origen del consumo','Cantidad a licitar','Compromiso mínimo','Precio para la mesa','Origen del precio','Mín. pagado 2026','Ponderado 2026','Máx. pagado 2026','Contrato vigente','Lectura del precio','Monto del Precio Único','Cae en '+M.y1,'Cae después','Existencia nacional','Pedido y no entregado','Falta por pedir','Meses que cubre hoy','Puente (unidades)','Monto del puente','Fuentes difieren (veces)','Base acordada','SALMI sin tope','Cuadro del DG','Acto vigente','Despacho nov','Fundamento del ajuste'];
+  const hr=ws.getRow(5);H.forEach((h,i)=>{const c=hr.getCell(i+1);c.value=h;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F3864'}};c.alignment={wrapText:true,vertical:'middle'}});hr.height=42;
+  const L=filtered().sort((a,b)=>b.mPU-a.mPU);
+  L.forEach((r,i)=>{const a=ADJ[r.c]||{};const row=ws.getRow(6+i);[r.c,r.s,r.n,r.vi,r.li,r._c,pos(a.q)?'Ajuste manual':ESC[S.esc],r._q,r._comp,r._p,pos(a.p)?'Ajuste manual':precioBase(r)[1],r.mn,r.mw,r.mx,r.pc,r._lec,r.mPU,r._m1,r._m2,r.ex,r.pe,r.fa,r._cub,r._pue,r._mpue,r._disp,r.cb,r.cr,r.cg,r.ca,r.cn,a.n||''].forEach((v,j)=>row.getCell(j+1).value=(typeof v==='number'&&!isFinite(v))?null:v)});
+  [6,8,9,17,18,19,20,21,22,24,25,27,28,29,30,31].forEach(j=>ws.getColumn(j).numFmt='#,##0');[10,12,13,14,15].forEach(j=>ws.getColumn(j).numFmt='#,##0.000');[23,26].forEach(j=>ws.getColumn(j).numFmt='0.0');
+  ws.getColumn(3).width=50;ws.getColumn(32).width=50;[1,2].forEach(j=>ws.getColumn(j).width=12);for(let j=4;j<=31;j++)if(j!==3)ws.getColumn(j).width=14;ws.getColumn(16).width=24;
+  ws.autoFilter={from:{row:5,column:1},to:{row:5+L.length,column:H.length}};ws.views=[{state:'frozen',ySplit:5,xSplit:3}];
+  const buf=await wb.xlsx.writeBuffer();const url=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const aa=document.createElement('a');aa.href=url;aa.download=`Precio_Unico_2027_modelo_${new Date().toISOString().slice(0,10)}.xlsx`;aa.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function expAdj(){const blob=new Blob([JSON.stringify({estado:S,ajustes:ADJ,exportado:new Date().toISOString()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ajustes_precio_unico_2027.json';a.click()}
+$('fileAdj').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(j.ajustes){ADJ=Object.assign(ADJ,j.ajustes);lsSet('pu2027_ajustes',ADJ)}if(j.estado){S={...DEF,...j.estado};lsSet('pu2027_estado',S);writeParams()}refresh();toast('Ajustes importados: '+Object.keys(j.ajustes||{}).length)}catch(err){toast('El archivo no es un archivo de ajustes válido')}};rd.readAsText(f);e.target.value=''};
+const TOUR=[['secParams','Parámetros de la mesa: el consumo que se licita, la fecha de inicio del Precio Único (junio o julio), la fecha de corte, los meses que cubre, el compromiso mínimo y el piso y techo presupuestario del Precio Único en el año de inicio (lo que la Dirección piensa comprometer; la compra puente sale del resto del presupuesto). Todo el tablero se recalcula al cambiarlos.'],['kpis','Resumen: monto de todo el Precio Único, el compromiso mínimo, lo que cae en el año de inicio contra el piso y techo, en monto completo y en compromiso mínimo, lo que cae después y la compra puente hasta el inicio.'],['secCharts','Gráficas: comparación de los escenarios de consumo contra el presupuesto, concentración del monto (los botones «Ver los 20» y «Ver los 50» abren la lista de esos renglones) y lectura del precio contra lo pagado en 2026. Un clic en una barra de la tercera gráfica filtra la tabla.'],['secTable','La tabla tiene los renglones. Cada encabezado ordena; los filtros acotan; «Limpiar filtros» vuelve a la vista inicial. Un clic en un renglón abre su detalle con gráficas, los pedidos de 2026 y el espacio para ajustar consumo o precio con su fundamento.'],['btnVideo','Video explicativo: recorre el modelo completo con dos renglones, irbesartán y daratumumab.'],['menu','Descargas: el Excel del modelo tal como está en pantalla y el archivo de ajustes para compartirlos con otra persona, que lo importa desde el mismo menú.']];
+function tour(i){const m=$('tourMask'),b=$('tourBox');document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));if(i>=TOUR.length){m.style.display='none';b.style.display='none';return}
+  const el=$(TOUR[i][0]);el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('tour-hl');m.style.display='block';b.style.display='block';
+  b.innerHTML=`<div style="font-size:12px;color:var(--muted)">Paso ${i+1} de ${TOUR.length}</div><p style="margin:6px 0 10px">${TOUR[i][1]}</p><button class="btn" id="tNext">${i+1<TOUR.length?'Siguiente':'Terminar'}</button> <button class="btn" id="tEnd">Salir</button>`;
+  setTimeout(()=>{const rc=el.getBoundingClientRect();b.style.top=Math.min(window.innerHeight-200,Math.max(70,rc.bottom+10))+'px';b.style.left=Math.max(10,Math.min(window.innerWidth-400,rc.left))+'px'},350);
+  $('tNext').onclick=()=>tour(i+1);$('tEnd').onclick=()=>tour(99)}
+async function init(){
+  const th=lsGet('pu2027_tema','light');document.documentElement.dataset.theme=th;
+  S={...DEF,...lsGet('pu2027_estado',{})};ADJ=lsGet('pu2027_ajustes',{});
+  let j;try{const res=await fetch(DATA_URL,{cache:'no-cache'});j=await res.json()}catch(e){$('loading').textContent='No se pudo cargar el archivo de datos. Revise la conexión y recargue la página.';return}
+  D=j;R=j.r;R.forEach(r=>{r._uom=uom(r)});const m=j.meta;
+  $('proc').innerHTML=`Fuentes: cuadro del DG <b>${m.cuadro_dg}</b> · SALMI <b>${m.corte_salmi}</b><br>ME2N ${m.me2n.desde} a ${m.me2n.hasta} · MB51 ${m.mb51.desde} a ${m.mb51.hasta}<br>Publicado <b>${m.generado}</b>`;
+  $('footnote').innerHTML=`Precio para la mesa: referencia del cuadro del DG; si no hay, contrato vigente; si no, último precio de la ME2N; si no, entrada de noviembre en la MB51. ME2N: de ${nf0.format(m.me2n.lineas)} líneas se quitaron ${m.me2n.borradas} borradas, ${m.me2n.excluidas['precio 0']||0} con precio 0, ${m.me2n.excluidas['cantidad menor que 1']||0} con cantidad menor que 1 y ${Object.entries(m.me2n.excluidas).filter(([k])=>k.startsWith('precio más')).map(([,v])=>v)[0]||0} con el valor total cargado como precio. Los ajustes se guardan solo en este navegador; para compartirlos use Descargas › Exportar ajustes.`;
+  writeParams();['pEsc','pIni','pCorte','pMeses','pPct','pBajo','pAlto'].forEach(id=>$(id).addEventListener('change',readParams));
+  ['fQ'].forEach(id=>$(id).addEventListener('input',renderTable));['fLic','fLec','fDisp','fPue','fVit','fAdj'].forEach(id=>$(id).addEventListener('change',renderTable));
+  $('btnClear').onclick=()=>{$('fQ').value='';$('fLic').value='SI';$('fLec').value='';['fDisp','fPue','fVit','fAdj'].forEach(id=>$(id).checked=false);sortK='mPU';sortD=-1;$('mSort').value='mPU|-1';renderTable()};
+  $('btnDefaults').onclick=()=>{S={...DEF};writeParams();lsSet('pu2027_estado',S);refresh();toast('Parámetros de la mesa restablecidos')};
+  $('btnTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;lsSet('pu2027_tema',t);refresh()};
+  $('btnMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('open')};document.addEventListener('click',()=>$('menu').classList.remove('open'));
+  $('mExcel').onclick=excel;$('mExpAdj').onclick=expAdj;$('mImpAdj').onclick=()=>$('fileAdj').click();$('mReset').onclick=()=>{ADJ={};lsSet('pu2027_ajustes',ADJ);refresh();toast('Ajustes borrados en este navegador')};
+  $('dClose').onclick=()=>$('drw').classList.remove('open');document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('drw').classList.remove('open');$('lModal').classList.remove('open');$('vModal').classList.remove('open');try{$('vPlayer').pause()}catch(err){}}});
+  $('btnTour').onclick=()=>tour(0);
+  $('mSort').onchange=()=>{const [k,d]=$('mSort').value.split('|');sortK=k;sortD=+d;renderTable()};
+  $('bTop20').onclick=()=>openTop(20);$('bTop50').onclick=()=>openTop(50);$('lClose').onclick=()=>$('lModal').classList.remove('open');$('lModal').onclick=e=>{if(e.target.id==='lModal')$('lModal').classList.remove('open')};
+  $('btnVideo').onclick=()=>{$('vModal').classList.add('open');try{$('vPlayer').play()}catch(e){}};
+  const vclose=()=>{$('vModal').classList.remove('open');try{$('vPlayer').pause()}catch(e){}};$('vClose').onclick=vclose;$('vModal').onclick=e=>{if(e.target.id==='vModal')vclose()};
+  $('loading').style.display='none';['secParams','secCharts','secTable'].forEach(id=>$(id).style.display='');
+  refresh()}
+init();
+</script>
+</body>
+</html>
