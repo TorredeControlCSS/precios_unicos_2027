@@ -124,7 +124,6 @@ tr.prow2 td{background:var(--p-amber)!important}tr.prow3 td{background:var(--p-r
  .tour-box{left:10px!important;right:10px!important;max-width:none;width:auto}
  .mini{height:30px;font-size:12px}
 }
-
 a.hbtn{text-decoration:none}
 .demo{background:var(--p-amber);color:var(--ink-amber);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:8px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
@@ -162,10 +161,6 @@ tr.late td{background:var(--p-red)!important}
 .inp{width:100%;height:26px;border:1px solid var(--border);border-radius:6px;padding:0 6px;background:var(--card);color:var(--text);font-size:12px}
 @media(max-width:760px){.tl{grid-template-columns:1fr 1fr}.jefs{grid-template-columns:1fr}.fases .chev{flex:1 1 100%}}
 
-.tabs button.on.t-slate{background:var(--p-slate);color:var(--ink-slate);border-color:transparent}
-.tl .st.na{opacity:.55}
-.dot.na{background:transparent;border:1px dashed var(--border)}
-
 </style>
 </head>
 <body>
@@ -178,7 +173,6 @@ tr.late td{background:var(--p-red)!important}
   <div class="menu" id="menu"><button class="hbtn" id="btnMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Descargas</button>
     <div class="menu-panel">
       <button id="mCal">Descargar Excel del calendario por renglón</button>
-      <button id="mEnt">Descargar Excel de entregas de la cotización por punto</button>
       <button id="mPar">Descargar Excel de partidas por renglón y mes</button>
       <button id="mActa">Descargar acta de la revisión de los lunes</button>
       <button id="mExp">Exportar el seguimiento (archivo para compartir)</button>
@@ -191,7 +185,6 @@ tr.late td{background:var(--p-red)!important}
   <div class="demo" id="demo"><b>Herramienta en demostración.</b> Los avances que registre se guardan en este navegador y se comparten con «Exportar el seguimiento». En la siguiente fase se conecta al servidor, junto con la Ventanilla Única de Reportes, para que todas las jefaturas vean lo mismo.</div>
   <nav class="tabs" id="tabs">
     <button data-t="cal" class="on t-blue">Calendario por renglón</button>
-    <button data-t="ent" class="t-slate">Entregas de la cotización</button>
     <button data-t="par" class="t-violet">Partidas por renglón</button>
     <button data-t="lun" class="t-amber">Revisión de los lunes</button>
     <button data-t="age" class="t-green">Agentes de apoyo</button>
@@ -201,7 +194,7 @@ tr.late td{background:var(--p-red)!important}
     <div class="steps" id="stepsLegend"></div>
     <div class="filters">
       <input id="fQ" placeholder="Buscar código, medicamento, proveedor o planificador" style="min-width:300px">
-      <select id="fU"><option value="pue">Con compra puente</option><option value="venc">Fecha límite de solicitud vencida</option><option value="30">Fecha límite en los próximos 30 días</option><option value="atr">Con algún paso vencido</option><option value="sc">Puente sin cubrir por la cotización</option><option value="all">Todos los renglones a licitar</option></select>
+      <select id="fU"><option value="pue">Con compra puente</option><option value="venc">Fecha ideal de solicitud ya pasó</option><option value="30">Fecha límite en los próximos 30 días</option><option value="atr">Con algún paso vencido</option><option value="all">Todos los renglones a licitar</option></select>
       <select id="fPl"><option value="">Todos los planificadores</option></select>
       <label class="chk"><input type="checkbox" id="fVi">Solo vitales</label>
       <button class="btn" id="btnClr">Limpiar filtros</button>
@@ -210,25 +203,9 @@ tr.late td{background:var(--p-red)!important}
     <div class="tblwrap" id="twCal"><table><thead><tr id="thCal"></tr></thead><tbody id="tbCal"></tbody></table></div>
     <div class="mlist" id="mlCal"></div>
   </section>
-  <section id="v-ent" class="view" style="display:none">
-    <div class="demo" style="background:var(--p-slate);color:var(--ink-slate)"><b>Cotización en línea por desabastecimiento crítico (Decreto Ejecutivo 16), versión 5.</b> Programa de entregas del Anexo B: cada entrega de cada renglón, con su reparto por punto y sus pasos. La primera y la segunda son firmes; las demás se confirman con nota 30 días antes. Supuesto: la primera entrega «a 30 días» se programa en marzo de 2027.</div>
-    <div class="kpis" id="kEnt"></div>
-    <div class="steps" id="eLeg"></div>
-    <div class="filters">
-      <input id="eQ" placeholder="Buscar código, medicamento o planificador" style="min-width:260px">
-      <select id="eO"><option value="">Todas las entregas</option><option value="pre">Antes del 1-jul-2027 (puente)</option><option value="pu">Coinciden con Precio Único 2027</option><option value="not">Nota por emitir en 30 días</option><option value="30">Entregas en los próximos 30 días</option><option value="late">Con algún paso vencido</option><option value="sc">Puente sin cubrir por la cotización</option></select>
-      <select id="eG"><option value="">Los 4 grupos</option><option value="G1">G1 Síntesis química</option><option value="G2">G2 Biológicos</option><option value="G3">G3 Intercambiables</option><option value="G4">G4 Controlados</option></select>
-      <select id="eP"></select><select id="eM"></select>
-      <button class="btn" id="eClr">Limpiar filtros</button>
-      <span class="foot" id="cntEnt"></span>
-    </div>
-    <div class="tblwrap" id="twEnt"><table><thead><tr id="thEnt"></tr></thead><tbody id="tbEnt"></tbody></table></div>
-    <div class="mlist" id="mlEnt"></div>
-  </section>
   <section id="v-par" class="view" style="display:none">
     <div class="kpis" id="kPar"></div>
-    <div class="panel"><h3>Necesidad de partida por mes: compra puente hasta junio y Precio Único desde julio (millones de B/.)</h3><div style="height:260px"><canvas id="chPar"></canvas></div></div>
-    <div class="panel"><h3>Partida por mes según el programa de entregas de la cotización por desabastecimiento (millones de B/.)</h3><div style="height:260px"><canvas id="chPar2"></canvas></div></div>
+    <div class="panel"><h3>Partida a comprometer por mes: compra puente por mes de certificación y Precio Único por mes de ejecución (millones de B/.)</h3><div style="height:260px"><canvas id="chPar"></canvas></div></div>
     <div class="filters">
       <input id="pQ" placeholder="Buscar código o medicamento" style="min-width:260px">
       <select id="pE"><option value="">Todos los estados</option><option>Sin solicitar</option><option>Solicitada</option><option>Certificada</option></select>
@@ -275,16 +252,16 @@ const STEPS=[{k:'par',n:'Partida certificada',r:'Control de Presupuesto',plan:r=
  {k:'ent',n:'Entrega del proveedor',r:'Proveedor · seguimiento de Planificación',plan:r=>r.Ee},{k:'cit',n:'Cita y recepción',r:'Almacén · Recepción',plan:r=>r.Ee&&addD(r.Ee,8)},
  {k:'reg',n:'Registro SALMI y SAP-SAFIRO',r:'Capturadores · Kardex',plan:r=>r.Ee&&addD(r.Ee,11)},{k:'des',n:'Despacho a las unidades',r:'Jefatura de Almacén',plan:r=>r.Ee&&addD(r.Ee,14)}];
 const EST=['Pendiente','En curso','Cumplido'];
-let ch2=null;let D,R=[],ST,sortK='S',sortD=1,psortK='mp',psortD=-1,ch=null,cur=null;
+let D,R=[],ST,sortK='S',sortD=1,psortK='mp',psortD=-1,ch=null,cur=null;
 function stepState(r,s){const h=((ST.hitos[r.c]||{})[s.k])||{};const e=h.e||'Pendiente';const pl=s.plan(r);if(e==='Cumplido')return 'ok';if(pl&&pl<HOY)return 'late';if(e==='En curso')return 'cur';return 'pend'}
 function nextStep(r){for(const s of STEPS){if(stepState(r,s)!=='ok')return s}return null}
 function save(){lsSet('pu2027_seg',ST)}
 function partida(r){return ST.partidas[r.c]||{pt:'',e:'Sin solicitar',m:''}}
 /* ---------- Calendario */
-const CCOLS=[['c','Código'],['n','Medicamento'],['vi','Vital'],['A','Se agota'],['P','Partida antes de'],['S','Solicitud antes de'],['_st','Pasos'],['_nx','Próximo paso'],['_or','Cotización'],['trv','Tránsitos vencidos'],['mp','Puente (B/.)'],['pl','Planificador']];
+const CCOLS=[['c','Código'],['n','Medicamento'],['vi','Vital'],['A','Se agota'],['P','Partida antes de'],['S','Solicitud antes de'],['_st','Pasos'],['_nx','Próximo paso'],['trv','Tránsitos vencidos'],['mp','Puente (B/.)'],['pl','Planificador']];
 function filtCal(){const q=$('fQ').value.trim().toLowerCase(),u=$('fU').value,pl=$('fPl').value,vi=$('fVi').checked,in30=addD(HOY,30);
  return R.filter(r=>{if(u!=='all'&&!r.S)return false;if(u==='venc'&&!(r.Si<HOY))return false;if(u==='30'&&!(r.S>=HOY&&r.S<=in30))return false;
-  if(u==='sc'&&!(r.S&&E&&!DE.has(r.c)))return false;if(u==='atr'&&!STEPS.some(s=>r.S&&stepState(r,s)==='late'))return false;if(pl&&r.pl!==pl)return false;if(vi&&r.vi!=='Sí')return false;
+  if(u==='atr'&&!STEPS.some(s=>r.S&&stepState(r,s)==='late'))return false;if(pl&&r.pl!==pl)return false;if(vi&&r.vi!=='Sí')return false;
   if(q&&!(r.c+' '+r.n+' '+r.pv+' '+(r.pl||'')).toLowerCase().includes(q))return false;return true})}
 function kpiCal(){const L=R.filter(r=>r.S),v=L.filter(r=>r.Si<HOY).length,rec=L.filter(r=>r.rec).length,in30=L.filter(r=>r.S>=HOY&&r.S<=addD(HOY,30)).length;
  const cert=L.filter(r=>partida(r).e==='Certificada').length,late=L.filter(r=>STEPS.some(s=>stepState(r,s)==='late')).length;
@@ -295,12 +272,12 @@ function kpiCal(){const L=R.filter(r=>r.S),v=L.filter(r=>r.Si<HOY).length,rec=L.
   ['pue','k-green','Pasos cumplidos',`${tot?Math.round(ok/tot*100):0} %`,`${ok} de ${tot} pasos`]].map(([f,c,l,v,s])=>`<div class="kpi ${c}" data-f="${f}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
  document.querySelectorAll('#kCal .kpi').forEach(k=>k.onclick=()=>{$('fU').value=k.dataset.f;renderCal()})}
 function renderCal(){kpiCal();const L=filtCal();
- const val=(r,k)=>k==='_or'?(r.S?(DE.has(r.c)?1:0):-1):k==='_st'?STEPS.filter(s=>stepState(r,s)==='ok').length:k==='_nx'?(nextStep(r)||{n:'zz'}).n:r[k];
+ const val=(r,k)=>k==='_st'?STEPS.filter(s=>stepState(r,s)==='ok').length:k==='_nx'?(nextStep(r)||{n:'zz'}).n:r[k];
  L.sort((a,b)=>{let x=val(a,sortK),y=val(b,sortK);if(x==null||x==='')return 1;if(y==null||y==='')return -1;return (typeof x==='string'?x.localeCompare(y,'es'):x-y)*sortD});
  $('thCal').innerHTML=CCOLS.map(([k,l])=>`<th data-k="${k}" class="${['trv','mp'].includes(k)?'r':''}">${l}<span class="ar">${sortK===k?(sortD>0?'▲':'▼'):'↕'}</span></th>`).join('');
  document.querySelectorAll('#thCal th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=['mp','trv'].includes(k)?-1:1}renderCal()});
  const dots=r=>`<span class="dots">${STEPS.map(s=>`<i class="dot ${stepState(r,s)}" title="${s.n}"></i>`).join('')}</span>`;
- $('tbCal').innerHTML=L.map(r=>{const nx=nextStep(r);return `<tr data-c="${r.c}"><td>${r.c}</td><td class="name">${r.n}</td><td>${r.vi}</td><td>${r.A?fD(r.A):'Sin existencia'}</td><td>${r.P?`<span class="tag ${r.P<HOY&&partida(r).e!=='Certificada'?'t-low':r.rec?'t-high':'t-none'}" title="${r.rec?'Plan de recuperación; fecha ideal '+fD(r.Pi):''}">${fD(r.P)}</span>`:'—'}</td><td>${r.S?`<span class="tag ${r.S<HOY&&stepState(r,STEPS[1])!=='ok'?'t-low':r.rec?'t-high':'t-none'}" title="${r.rec?'Plan de recuperación; fecha ideal '+fD(r.Si):''}">${fD(r.S)}</span>`:'—'}</td><td>${r.S?dots(r):'Sin puente'}</td><td>${r.S&&nx?nx.n:'—'}</td><td>${!r.S?'—':!E?'':DE.has(r.c)?'<span class="tag t-ok">En la cotización</span>':'<span class="tag t-low">Sin cubrir</span>'}</td><td class="r">${r.trv?r.trv:'—'}</td><td class="r">${r.mp?nf0.format(r.mp):'—'}</td><td>${r.pl||'—'}</td></tr>`}).join('');
+ $('tbCal').innerHTML=L.map(r=>{const nx=nextStep(r);return `<tr data-c="${r.c}"><td>${r.c}</td><td class="name">${r.n}</td><td>${r.vi}</td><td>${r.A?fD(r.A):'Sin existencia'}</td><td>${r.P?`<span class="tag ${r.P<HOY&&partida(r).e!=='Certificada'?'t-low':r.rec?'t-high':'t-none'}" title="${r.rec?'Plan de recuperación; fecha ideal '+fD(r.Pi):''}">${fD(r.P)}</span>`:'—'}</td><td>${r.S?`<span class="tag ${r.S<HOY&&stepState(r,STEPS[1])!=='ok'?'t-low':r.rec?'t-high':'t-none'}" title="${r.rec?'Plan de recuperación; fecha ideal '+fD(r.Si):''}">${fD(r.S)}</span>`:'—'}</td><td>${r.S?dots(r):'Sin puente'}</td><td>${r.S&&nx?nx.n:'—'}</td><td class="r">${r.trv?r.trv:'—'}</td><td class="r">${r.mp?nf0.format(r.mp):'—'}</td><td>${r.pl||'—'}</td></tr>`}).join('');
  $('cntCal').textContent=`${nf0.format(L.length)} renglones · ${fM(L.reduce((a,r)=>a+r.mp,0))} de puente`;
  $('mlCal').innerHTML=L.slice(0,60).map(r=>`<div class="mcard" data-c="${r.c}"><div class="mn">${r.n}</div><div class="mc">${r.c} · se agota ${r.A?fD(r.A):'sin existencia'}</div>${r.S?dots(r):''}<div class="mg"><div>Solicitud antes de<b>${fD(r.S)}</b></div><div>Puente<b>${r.mp?fM(r.mp):'—'}</b></div></div></div>`).join('');
  document.querySelectorAll('#tbCal tr,#mlCal .mcard').forEach(e=>e.onclick=()=>openR(e.dataset.c))}
@@ -323,72 +300,6 @@ function openR(c){const r=R.find(x=>x.c===c);if(!r)return;cur=r;const hs=ST.hito
  document.querySelectorAll('.hE,.hF').forEach(el=>el.onchange=()=>{const k=el.dataset.s;ST.hitos[c]=ST.hitos[c]||{};ST.hitos[c][k]=ST.hitos[c][k]||{};if(el.classList.contains('hE'))ST.hitos[c][k].e=el.value;else ST.hitos[c][k].f=el.value;ST.hitos[c][k].ts=new Date().toISOString();save();openR(c);refresh();toast('Paso actualizado')});
  ['pPt','pEs','pMo'].forEach(id=>$(id).onchange=()=>{ST.partidas[c]={pt:$('pPt').value.trim(),e:$('pEs').value,m:$('pMo').value};if($('pEs').value==='Certificada'){ST.hitos[c]=ST.hitos[c]||{};ST.hitos[c].par={...(ST.hitos[c].par||{}),e:'Cumplido',f:HOY}}save();refresh();toast('Partida actualizada')});
  if($('aBor'))$('aBor').onclick=()=>borrador(r);if($('aAv'))$('aAv').onclick=()=>{const t=`Estimado proveedor ${(r.trl||[])[0]?.[1]||''}: la entrega de ${r.n} (código ${r.c}) del documento ${(r.trl||[])[0]?.[0]||''} venció el ${fD((r.trl||[])[0]?.[3])} sin registro de recepción. Le agradecemos confirmar la fecha de entrega. Valide estos datos con el planificador correspondiente. Dirección Nacional de Logística.`;navigator.clipboard?.writeText(t).then(()=>toast('Aviso copiado al portapapeles'),()=>toast(t))}}
-/* ---------- Entregas de la cotización por desabastecimiento (Decreto Ejecutivo 16) */
-let E=null,EL=[],DE=new Set(),esK='ym',esD=1;
-const ESTEP=[{k:'not',n:e=>e.k===1?'Nota de solicitud':'Nota de confirmación',r:'Planificación',d:-30,ap:e=>e.k!==2},
- {k:'ent',n:()=>'Entrega del proveedor',r:'Proveedor · seguimiento de Planificación',d:0,ap:()=>true},
- {k:'cit',n:()=>'Cita y recepción',r:'Recepción del CEDIS o farmacia de la unidad',d:8,ap:()=>true},
- {k:'reg',n:()=>'Informe de recepción y registro',r:'Kardex · farmacia de la unidad',d:11,ap:()=>true},
- {k:'des',n:()=>'Despacho desde el CEDIS',r:'Jefatura de Almacén',d:14,ap:e=>e.a.slice(12).some(x=>x>0)}];
-function buildE(){EL=[];DE=new Set(E.r.map(r=>r.c));E.r.forEach(r=>r.e.forEach(([k,ym,q,f,a])=>EL.push({id:r.c+'#'+k,r,k,n:r.e.length,ym,q,f,a,d15:ym+'-15',v:q*r.p,pu:r.pu&&ym>='2027-07'})))}
-const ePlan=(e,s)=>addD(e.d15,s.d);
-function eState(e,s){if(!s.ap(e))return 'na';const h=(((ST.ent||{})[e.id]||{})[s.k])||{};const st=h.e||'Pendiente';if(st==='Cumplido')return 'ok';if(ePlan(e,s)<HOY)return 'late';if(st==='En curso')return 'cur';return 'pend'}
-const notDue=e=>e.k!==2&&eState(e,ESTEP[0])!=='ok'?ePlan(e,ESTEP[0]):null;
-function filtEnt(){const q=$('eQ').value.trim().toLowerCase(),g=$('eG').value,o=$('eO').value,pt=$('eP').value,m=$('eM').value,in30=addD(HOY,30);
- return EL.filter(e=>{if(g&&e.r.G!==g)return false;if(m&&e.ym!==m)return false;if(pt!==''&&!e.a[+pt])return false;
-  if(o==='pu'&&!e.pu)return false;if(o==='pre'&&e.ym>='2027-07')return false;if(o==='not'&&!(notDue(e)&&notDue(e)<=in30))return false;
-  if(o==='30'&&!(e.d15>=HOY&&e.d15<=in30))return false;if(o==='late'&&!ESTEP.some(s=>eState(e,s)==='late'))return false;
-  if(q&&!(e.r.c+' '+e.r.n+' '+(e.r.pl||'')).toLowerCase().includes(q))return false;return true})}
-function kpiEnt(){const in30=addD(HOY,30),nn=EL.filter(e=>notDue(e)&&notDue(e)<=in30),n30=EL.filter(e=>e.d15>=HOY&&e.d15<=in30),pu=EL.filter(e=>e.pu),sc=E.sc;
- const pts=EL.reduce((a,e)=>a+e.a.filter(x=>x).length,0);
- $('kEnt').innerHTML=[['','k-blue','Renglones de la cotización',fmt(E.r.length),fM(E.meta.total)+' en 4 grupos'],['','k-slate','Entregas programadas',fmt(EL.length),fmt(pts)+' entregas a los 15 puntos'],
-  ['not','k-amber','Notas por emitir en 30 días',fmt(nn.length),'solicitud o confirmación, 30 días antes'],['30','k-violet','Entregas en los próximos 30 días',fmt(n30.length),fM(n30.reduce((a,e)=>a+e.v,0))],
-  ['pu','k-red','Coinciden con Precio Único 2027',fM(pu.reduce((a,e)=>a+e.v,0)),fmt(pu.length)+' entregas desde julio de 2027'],['sc','k-red','Puente sin cubrir por la cotización',fmt(sc.length),fM(sc.reduce((a,r)=>a+r.mp,0))+' antes del 1-jul-27']]
-  .map(([f,c,l,v,s])=>`<div class="kpi ${c}" data-f="${f}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
- document.querySelectorAll('#kEnt .kpi').forEach(k=>k.onclick=()=>{$('eO').value=k.dataset.f;renderEnt()})}
-function renderEnt(){if(!E){$('tbEnt').innerHTML='<tr><td class="foot">No cargó el programa de entregas.</td></tr>';return}kpiEnt();
- if(!$('eM').options.length||$('eM').options.length<2){const ms=[...new Set(EL.map(e=>e.ym))].sort();$('eM').innerHTML='<option value="">Todos los meses</option>'+ms.map(m=>`<option value="${m}">${mlab(m)}</option>`).join('');
-  $('eP').innerHTML='<option value="">Todos los puntos de entrega</option>'+E.meta.pts.map((p,i)=>`<option value="${i}">${p}</option>`).join('')}
- const o=$('eO').value;
- if(o==='sc'){const L=E.sc;$('thEnt').innerHTML=['Código','Medicamento','Vital','Se agota','Puente (u.)','Puente (B/.)','Planificador'].map((h,i)=>`<th class="${[4,5].includes(i)?'r':''}">${h}</th>`).join('');
-  $('tbEnt').innerHTML=L.map(r=>`<tr data-c="${r.c}"><td>${r.c}</td><td class="name">${r.n}</td><td>${r.vi}</td><td>${r.A?fD(r.A):'Sin existencia'}</td><td class="r">${fmt(r.pue)}</td><td class="r">${nf0.format(r.mp)}</td><td>${r.pl||'—'}</td></tr>`).join('');
-  $('cntEnt').textContent=`${L.length} renglones necesitan compra puente antes del 1-jul-27 y no están en la cotización · ${fM(L.reduce((a,r)=>a+r.mp,0))}`;
-  $('mlEnt').innerHTML='';document.querySelectorAll('#tbEnt tr').forEach(tr=>tr.onclick=()=>openR(tr.dataset.c));return}
- const L=filtEnt(),pt=$('eP').value;
- const val=(e,k)=>k==='_not'?(notDue(e)||'9999'):k==='c'?e.r.c:k==='n'?e.r.n:k==='G'?e.r.G:k==='_pt'?(pt===''?0:e.a[+pt]):e[k];
- L.sort((a,b)=>{let x=val(a,esK),y=val(b,esK);return (typeof x==='string'?x.localeCompare(y,'es'):x-y)*esD||(a.r.c.localeCompare(b.r.c))});
- const H=[['c','Código'],['n','Medicamento'],['G','Grupo'],['k','Entrega'],['ym','Mes'],['f','Condición'],['_not','Nota antes de'],['q','Cantidad'],...(pt!==''?[['_pt','Al punto']]:[]),['v','Monto (B/.)'],['_s','Pasos'],['pu','Origen']];
- $('thEnt').innerHTML=H.map(([k,l])=>`<th data-k="${k}" class="${['q','v','_pt'].includes(k)?'r':''}">${l}<span class="ar">${esK===k?(esD>0?'▲':'▼'):'↕'}</span></th>`).join('');
- document.querySelectorAll('#thEnt th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='_s')return;if(esK===k)esD=-esD;else{esK=k;esD=['q','v','_pt'].includes(k)?-1:1}renderEnt()});
- const dots=e=>`<span class="dots">${ESTEP.map(s=>`<i class="dot ${eState(e,s)}" title="${s.n(e)}"></i>`).join('')}</span>`;
- const S=L.slice(0,400);
- $('tbEnt').innerHTML=S.map(e=>{const nd=notDue(e);return `<tr data-id="${e.id}"><td>${e.r.c}</td><td class="name">${e.r.n}</td><td>${e.r.G}</td><td>${e.k} de ${e.n}</td><td>${mlab(e.ym)}</td><td>${e.f?'<span class="tag t-ok">Firme</span>':'<span class="tag t-none">Confirmar</span>'}</td><td>${nd?`<span class="tag ${nd<HOY?'t-low':nd<=addD(HOY,30)?'t-high':'t-none'}">${fD(nd)}</span>`:'—'}</td><td class="r">${nf0.format(e.q)}</td>${pt!==''?`<td class="r">${nf0.format(e.a[+pt])}</td>`:''}<td class="r">${nf0.format(e.v)}</td><td>${dots(e)}</td><td>${e.pu?'<span class="tag t-high" title="Entrega desde julio de 2027 en un renglón que también licita Precio Único 2027">Coincide con Precio Único</span>':e.ym<'2027-07'?'<span class="tag t-adj">Puente</span>':'<span class="tag t-none">Fuera de Precio Único</span>'}</td></tr>`}).join('');
- $('cntEnt').textContent=`${nf0.format(L.length)} entregas · ${fM(L.reduce((a,e)=>a+e.v,0))}${L.length>S.length?' · se muestran las primeras 400; use los filtros':''}`;
- $('mlEnt').innerHTML=S.slice(0,60).map(e=>`<div class="mcard" data-id="${e.id}"><div class="mn">${e.r.n}</div><div class="mc">${e.r.c} · entrega ${e.k} de ${e.n} · ${mlab(e.ym)}</div>${dots(e)}<div class="mg"><div>Cantidad<b>${nf0.format(e.q)}</b></div><div>Monto<b>${fM(e.v)}</b></div></div></div>`).join('');
- document.querySelectorAll('#tbEnt tr,#mlEnt .mcard').forEach(x=>x.onclick=()=>openE(x.dataset.id))}
-function openE(id){const e=EL.find(x=>x.id===id);if(!e)return;const r=e.r,hs=(ST.ent||{})[id]||{};
- $('dT').innerHTML=`${r.c} · ${r.n}<div style="font-size:12px;font-weight:400;opacity:.85;margin-top:3px">Cotización por desabastecimiento · ${r.G} · entrega ${e.k} de ${e.n} · ${mlab(e.ym)} · ${e.f?'firme':'se confirma con nota 30 días antes'}</div>`;
- const tl=`<div class="tl">${ESTEP.map(s=>{const stt=eState(e,s),h=hs[s.k]||{};if(stt==='na')return `<div class="st na"><b>${s.k==='not'?'Sin nota':'Sin despacho'}</b><div>${s.k==='not'?'La segunda entrega es firme.':'Todo va directo a las unidades.'}</div></div>`;
-  return `<div class="st ${stt}"><b>${s.n(e)}</b><div class="d">${fD(ePlan(e,s))}</div><div>${s.r}</div><select data-s="${s.k}" class="eE">${EST.map(x=>`<option ${((h.e||'Pendiente')===x)?'selected':''}>${x}</option>`).join('')}</select><input type="date" data-s="${s.k}" class="eF" value="${h.f||''}" title="Fecha real"></div>`}).join('')}</div>`;
- const pts=E.meta.pts.map((p,i)=>[p,e.a[i]]).filter(x=>x[1]);
- const ov=e.pu?`<div class="demo" style="margin:4px 0 8px"><b>Coincide con Precio Único 2027.</b> Esta entrega cae desde julio de 2027 en un renglón que también se licita en Precio Único. Antes de emitir la nota, confirmar si Precio Único ya está adjudicado: si lo está, la entrega se descuenta (condición 20).</div>`:'';
- const nd=notDue(e);const ag=e.k!==2?`<div class="agbox"><b>Agente de apoyo · ${e.k===1?'nota de solicitud':'nota de confirmación'}.</b> ${nd?`Debe salir antes del <b>${fD(nd)}</b>.`:'Ya registrada.'} Pide ${nf0.format(e.q)} unidades (${fM(e.v)}) para ${mlab(e.ym)}, repartidas en ${pts.length} punto(s) de entrega. La revisa y la firma el planificador.<br><button class="btn" id="eNota">Copiar texto de la nota</button></div>`:'';
- const inCal=R.find(x=>x.c===r.c&&x.S);
- $('dB').innerHTML=`${ov}<h3>Pasos de la entrega</h3>${tl}${ag}
-  <div class="grid2"><div><h3>Reparto por punto de entrega (Anexo B)</h3><table class="kv">${pts.map(([p,q])=>`<tr><td>${p}</td><td class="r">${nf0.format(q)} u. · ${fM(q*r.p)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="r"><b>${nf0.format(e.q)} u.</b></td></tr></table></div>
-  <div><h3>El renglón</h3><table class="kv"><tr><td>Cantidad a comprar (18 meses)</td><td class="r">${nf0.format(r.q)}</td></tr><tr><td>Consumo mensual</td><td class="r">${nf0.format(r.cm)}</td></tr><tr><td>Precio de referencia</td><td class="r">B/. ${r.p}</td></tr>
-   <tr><td>Se agota según el tablero</td><td class="r">${r.A?fD(r.A):'—'}</td></tr><tr><td>Entregas</td><td class="r">${r.e.map(x=>mlab(x[1])).join(' · ')}</td></tr><tr><td>También en Precio Único 2027</td><td class="r">${r.pu?'Sí':'No'}</td></tr></table>
-   ${inCal?`<button class="btn" id="eCal" style="margin-top:8px">Ver el calendario del renglón (compra puente)</button>`:''}${r.nt?`<p class="foot">${r.nt}</p>`:''}</div></div>`;
- $('drw').classList.add('open');
- document.querySelectorAll('.eE,.eF').forEach(el=>el.onchange=()=>{const k=el.dataset.s;ST.ent=ST.ent||{};ST.ent[id]=ST.ent[id]||{};ST.ent[id][k]=ST.ent[id][k]||{};if(el.classList.contains('eE'))ST.ent[id][k].e=el.value;else ST.ent[id][k].f=el.value;ST.ent[id][k].ts=new Date().toISOString();save();openE(id);refresh();toast('Paso actualizado')});
- if($('eCal'))$('eCal').onclick=()=>openR(r.c);
- if($('eNota'))$('eNota').onclick=()=>{const t=`${e.k===1?'Nota de solicitud':'Nota de confirmación'} de entrega · ${r.c} ${r.n}. Entrega ${e.k} de ${e.n}, programada para ${mlab(e.ym)}: ${nf0.format(e.q)} unidades, repartidas así: ${pts.map(([p,q])=>p+' '+nf0.format(q)).join('; ')}. Plazo de entrega: 30 días calendario. Agendar cita en el sistema de citas para cada punto. Dirección Nacional de Logística.`;navigator.clipboard?.writeText(t).then(()=>toast('Texto de la nota copiado'),()=>toast(t))}}
-function xlEnt(){const L=filtEnt();xl('Entregas','Cotización por desabastecimiento · programa de entregas por punto (Anexo B)',['Código','Medicamento','Grupo','Entrega','Mes','Condición','Nota antes de','Cantidad',...E.meta.pts,'Monto (B/.)','Coincide con Precio Único 2027',...ESTEP.map(s=>s.n({k:3}))],
- L.map(e=>[e.r.c,e.r.n,e.r.G,`${e.k} de ${e.n}`,mlab(e.ym),e.f?'Firme':'Confirmar',notDue(e)?fD(notDue(e)):'—',e.q,...e.a,Math.round(e.v*100)/100,e.pu?'Sí':'No',...ESTEP.map(s=>({ok:'Cumplido',late:'Vencido',cur:'En curso',pend:'Pendiente',na:'No aplica'})[eState(e,s)])]),'Entregas_cotizacion_por_punto_'+HOY+'.xlsx',[10,40,6,9,9,11,12,11,...E.meta.pts.map(()=>11),13,12,...ESTEP.map(()=>12)])}
-function renderPar2(){if(!E||typeof Chart==='undefined')return;const ms=[...new Set(EL.map(e=>e.ym))].sort();
- const s1=ms.map(m=>EL.filter(e=>e.ym===m&&m<'2027-07').reduce((a,e)=>a+e.v,0)/1e6),s2=ms.map(m=>EL.filter(e=>e.ym===m&&e.pu).reduce((a,e)=>a+e.v,0)/1e6),s3=ms.map(m=>EL.filter(e=>e.ym===m&&m>='2027-07'&&!e.pu).reduce((a,e)=>a+e.v,0)/1e6);
- ch2&&ch2.destroy();ch2=new Chart($('chPar2'),{type:'bar',data:{labels:ms.map(mlab),datasets:[{label:'Antes del 1-jul-2027 (puente)',data:s1,backgroundColor:'#8b5cf6'},{label:'Desde julio, en renglones que también licita Precio Único',data:s2,backgroundColor:'#f59e0b'},{label:'Desde julio, fuera de Precio Único',data:s3,backgroundColor:'#94a3b8'}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': B/. '+nf1.format(c.raw)+' M'}}},scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'Millones de B/.'}}}}})}
-
 /* ---------- Partidas */
 const PM=['2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06'],PUM=['2027-07','2027-08','2027-09','2027-10','2027-11','2027-12'];
 const mlab=m=>MES[+m.slice(5)-1]+' '+m.slice(2,4);
@@ -398,7 +309,7 @@ function renderPar(){const L0=R;const pueM=PM.map(m=>L0.filter(r=>r.P&&r.P.slice
  $('kPar').innerHTML=[['k-red','Partida del puente a certificar en diciembre',fM(dic.reduce((a,r)=>a+r.mp,0)),`${dic.length} renglones`],['k-violet','Puente enero a junio',fM(L.filter(r=>r.P>'2026-12-31').reduce((a,r)=>a+r.mp,0)),`${L.length-dic.length} renglones`],
   ['k-blue','Precio Único 2027 (julio a diciembre)',fM(y27),'6 de los 15 meses'],['k-slate','Precio Único 2028 (enero a septiembre)',fM(y28),'9 de los 15 meses'],['k-green','Partidas certificadas',`${cert.length} de ${L.length}`,fM(cert.reduce((a,r)=>a+(+partida(r).m||r.mp),0))+' · '+sol.length+' solicitadas']].map(([c,l,v,s])=>`<div class="kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
  if(typeof Chart!=='undefined'){ch&&ch.destroy();ch=new Chart($('chPar'),{type:'bar',data:{labels:[...PM,...PUM].map(mlab),datasets:[{label:'Compra puente: mes en que se certifica la partida',data:[...pueM,...PUM.map(()=>0)].map(v=>v/1e6),backgroundColor:'#8b5cf6'},{label:'Precio Único: ejecución mensual',data:[...PM.map(()=>0),...puM].map(v=>v/1e6),backgroundColor:'#3b82f6'}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': B/. '+nf1.format(c.raw)+' M'}}},scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'Millones de B/.'}}}}})}
- renderPar2();const q=$('pQ').value.trim().toLowerCase(),e=$('pE').value,only=$('pPue').checked;
+ const q=$('pQ').value.trim().toLowerCase(),e=$('pE').value,only=$('pPue').checked;
  const F=L0.filter(r=>(!only||r.S)&&(!e||partida(r).e===e)&&(!q||(r.c+' '+r.n).toLowerCase().includes(q)));
  const val=(r,k)=>k==='_e'?partida(r).e:k==='_27'?r.mpu*6/15:k==='_28'?r.mpu*9/15:r[k];
  F.sort((a,b)=>{let x=val(a,psortK),y=val(b,psortK);if(x==null||x==='')return 1;if(y==null||y==='')return -1;return (typeof x==='string'?x.localeCompare(y,'es'):x-y)*psortD});
@@ -417,8 +328,8 @@ function agenda(){const L=R.filter(r=>r.S),m=D.meta;const late=k=>L.filter(r=>st
  const lp=late('par'),ls=late('sol'),lr=late('reg'),ld=late('des'),trv=R.reduce((a,r)=>a+(r.trv||0),0),trc=R.reduce((a,r)=>a+(r.trl||[]).filter(t=>t[3]&&t[3]<HOY&&['DIVISA','CHIRIQUI'].includes(t[4])).length,0);
  const lst=a=>a.slice(0,5).map(r=>`<a data-c="${r.c}">${r.n.split(',')[0]}</a>`).join(' · ')+(a.length>5?` y ${a.length-5} más`:'');
  return {pre:{v:[[`${lp.length} partidas vencidas sin certificar`,'t-low'],[`${sp.length} vencen en 7 días`,'t-high'],...(lp.length?[[fM(lp.reduce((a,r)=>a+r.mp,0))+' vencido','t-low']]:[]),...(sp.length?[[fM(sp.reduce((a,r)=>a+r.mp,0))+' vence en 7 días','t-high']]:[]),[`561 sin partida: B/. ${m.k561.v} M`,'t-high'],[`GR55 al ${fD(m.gr55)}`,'t-high']],l:lst(lp.length?lp:sp)},
-  pla:{v:[[`${ls.length} solicitudes vencidas sin emitir`,'t-low'],[`${ss.length} vencen en 7 días`,'t-high'],[`${trv} tránsitos vencidos`,'t-low'],[`${m.errores.length} precios con posible error de captura`,'t-high'],...(E?[[`${EL.filter(e=>notDue(e)&&notDue(e)<=addD(HOY,30)).length} notas de la cotización en 30 días`,'t-high'],[`${E.sc.length} renglones de puente sin cubrir`,'t-low']]:[])],l:lst(ls.length?ls:ss)},
-  alm:{v:[[`${m.reservas.mas3} líneas de reserva con más de 3 días`,'t-low'],[`${ld.length} despachos vencidos`,'t-high'],...(E?[[`${EL.filter(e=>e.d15>=HOY&&e.d15<=addD(HOY,7)).length} entregas de la cotización en 7 días`,'t-high']]:[])],l:lst(ld)},
+  pla:{v:[[`${ls.length} solicitudes vencidas sin emitir`,'t-low'],[`${ss.length} vencen en 7 días`,'t-high'],[`${trv} tránsitos vencidos`,'t-low'],[`${m.errores.length} precios con posible error de captura`,'t-high']],l:lst(ls.length?ls:ss)},
+  alm:{v:[[`${m.reservas.mas3} líneas de reserva con más de 3 días`,'t-low'],[`${ld.length} despachos vencidos`,'t-high']],l:lst(ld)},
   kar:{v:[[`${m.k561.motivos} motivos 561 sin regularizar`,'t-low'],[`${lr.length} registros vencidos`,'t-high']],l:lst(lr)},
   ced:{v:[[`${trc} entregas vencidas a Divisa y Chiriquí`,'t-low'],['Formas 8 sin confirmar en ventanilla','t-high']],l:''}}}
 function renderLun(){const f=$('lFecha').value;const reu=(ST.reuniones||{})[f]||{};const A=agenda();
@@ -435,7 +346,7 @@ function renderLun(){const f=$('lFecha').value;const reu=(ST.reuniones||{})[f]||
  document.querySelectorAll('#hist a').forEach(a=>a.onclick=()=>{$('lFecha').value=a.dataset.d;renderLun()})}
 function saveLun(){const f=$('lFecha').value;ST.reuniones=ST.reuniones||{};const o={};document.querySelectorAll('.jef textarea').forEach(t=>{o[t.dataset.j]=o[t.dataset.j]||{};o[t.dataset.j][t.dataset.k]=t.value});ST.reuniones[f]=o;save();renderLun();toast('Reunión guardada')}
 /* ---------- Agentes */
-const AG=[['Agente de solicitudes','Cuando un renglón llega a su fecha límite, arma el borrador de la solicitud de entrega con la cantidad, el proveedor adjudicado y la partida. En la cotización por desabastecimiento, prepara la nota de solicitud o de confirmación de cada entrega 30 días antes, con el reparto por punto.','Alivia: copiar datos del cuadro, del contrato y del inventario a un formato.','Decide y firma: el planificador.'],
+const AG=[['Agente de solicitudes','Cuando un renglón llega a su fecha límite, arma el borrador de la solicitud de entrega con la cantidad, el proveedor adjudicado y la partida.','Alivia: copiar datos del cuadro, del contrato y del inventario a un formato.','Decide y firma: el planificador.'],
  ['Agente de tránsitos','Vigila cada entrega pendiente. Al vencer, prepara el aviso al proveedor; a los 5 días hábiles avisa a la jefatura con el impacto en cobertura.','Alivia: revisar a mano qué entregó cada proveedor.','Decide: el planificador y su jefatura.'],
  ['Agente de recepción','Cuando la entrada aparece en SAP-SAFIRO, da por recibido el tránsito y lo cierra. Si no cuadra, lo marca para revisión.','Alivia: cruzar SISCOMP, SAP-SAFIRO y el panel de tránsitos.','Revisa: Recepción y Kardex.'],
  ['Agente de calidad de datos','Revisa cada captura el mismo día: precios fuera de escala, códigos sin equivalencia, fechas imposibles.','Alivia: encontrar errores semanas después, al cuadrar.','Corrige: quien capturó.'],
@@ -467,33 +378,33 @@ function xlActa(){const f=$('lFecha').value,reu=(ST.reuniones||{})[f]||{},A=agen
  rows.push([]);rows.push(['COMPROMISOS']);(ST.compromisos||[]).forEach(c=>rows.push([c.jef,c.acc,c.resp,c.fecha,c.estado,c.reg]));
  xl('Acta','Revisión de los lunes · '+fD(f),['Jefatura','Plazos vencidos','Qué reto tengo','Qué hice','Qué haré','Qué me lo impide'],rows,'Acta_revision_lunes_'+f+'.xlsx',[26,50,36,36,36,36])}
 /* ---------- tour */
-const TOUR=[['tabs','Cinco pestañas: el calendario de cada renglón, las entregas de la cotización por desabastecimiento, las partidas, la revisión de los lunes y los agentes de apoyo.'],['kCal','Tarjetas resumen: un clic filtra la tabla (por ejemplo, las fechas límite vencidas).'],['stepsLegend','Cada renglón con compra puente recorre seis pasos con su responsable. Verde: cumplido; azul: en curso; rojo: vencido.'],['twCal','La tabla muestra las fechas límite y los pasos de cada renglón. Un clic abre su calendario para registrar el avance, la partida y el borrador del agente.'],['menu','Descargas: Excel del calendario, de las partidas y el acta de la revisión. «Exportar» comparte el avance con otra persona.']];
+const TOUR=[['tabs','Cuatro pestañas: el calendario de cada renglón, sus partidas, la revisión de los lunes y los agentes de apoyo.'],['kCal','Tarjetas resumen: un clic filtra la tabla (por ejemplo, las fechas límite vencidas).'],['stepsLegend','Cada renglón con compra puente recorre seis pasos con su responsable. Verde: cumplido; azul: en curso; rojo: vencido.'],['twCal','La tabla muestra las fechas límite y los pasos de cada renglón. Un clic abre su calendario para registrar el avance, la partida y el borrador del agente.'],['menu','Descargas: Excel del calendario, de las partidas y el acta de la revisión. «Exportar» comparte el avance con otra persona.']];
 function tour(i){const m=$('tourMask'),b=$('tourBox');document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));if(i>=TOUR.length){m.style.display='none';b.style.display='none';return}
  if(i===0)showTab('cal');const el=$(TOUR[i][0]);el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('tour-hl');m.style.display='block';b.style.display='block';
  b.innerHTML=`<div style="font-size:12px;color:var(--muted)">Paso ${i+1} de ${TOUR.length}</div><p style="margin:6px 0 10px">${TOUR[i][1]}</p><button class="btn" id="tNext">${i+1<TOUR.length?'Siguiente':'Terminar'}</button> <button class="btn" id="tEnd">Salir</button>`;
  setTimeout(()=>{const rc=el.getBoundingClientRect();b.style.top=Math.min(window.innerHeight-200,Math.max(70,rc.bottom+10))+'px';b.style.left=Math.max(10,Math.min(window.innerWidth-400,rc.left))+'px'},350);$('tNext').onclick=()=>tour(i+1);$('tEnd').onclick=()=>tour(99)}
 /* ---------- init */
 let TAB='cal';
-function showTab(t){TAB=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['cal','ent','par','lun','age'].forEach(x=>$('v-'+x).style.display=x===t?'':'none');refresh()}
-function refresh(){if(TAB==='cal')renderCal();else if(TAB==='ent')renderEnt();else if(TAB==='par')renderPar();else if(TAB==='lun')renderLun();else renderAge()}
+function showTab(t){TAB=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['cal','par','lun','age'].forEach(x=>$('v-'+x).style.display=x===t?'':'none');refresh()}
+function refresh(){if(TAB==='cal')renderCal();else if(TAB==='par')renderPar();else if(TAB==='lun')renderLun();else renderAge()}
 async function init(){document.documentElement.dataset.theme=lsGet('pu2027_tema','light');ST=lsGet('pu2027_seg',null)||{hitos:{},partidas:{},reuniones:{},compromisos:[]};
  try{D=await (await fetch(DATA_URL,{cache:'no-cache'})).json()}catch(e){$('demo').textContent='No se pudo cargar el archivo de datos. Revise la conexión y recargue la página.';return}
- R=D.r;try{E=await (await fetch('data/entregas_de16.json',{cache:'no-cache'})).json();buildE()}catch(e){E=null}$('proc').innerHTML=`Fuentes: tablero de Precio Único, tránsitos, reservas y saldos<br>Corte <b>${D.meta.corte}</b> · inicio del Precio Único <b>${D.meta.inicio}</b>`;
+ R=D.r;$('proc').innerHTML=`Fuentes: tablero de Precio Único, tránsitos, reservas y saldos<br>Corte <b>${D.meta.corte}</b> · inicio del Precio Único <b>${D.meta.inicio}</b>`;
  $('stepsLegend').innerHTML=STEPS.map(s=>`<span class="chev">${s.n}<br><span style="font-weight:400">${s.r}</span></span>`).join('');
  const pls=[...new Set(R.map(r=>r.pl).filter(Boolean))].sort();$('fPl').innerHTML='<option value="">Todos los planificadores</option>'+pls.map(p=>`<option>${p}</option>`).join('');
  $('lFecha').value=nextMon();$('cF').value=addD(HOY,7);
  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)};
  ['fQ','fU','fPl','fVi'].forEach(id=>$(id).oninput=renderCal);$('btnClr').onclick=()=>{$('fQ').value='';$('fU').value='pue';$('fPl').value='';$('fVi').checked=false;sortK='S';sortD=1;renderCal()};
- ['pQ','pE','pPue'].forEach(id=>$(id).oninput=renderPar);['eQ','eG','eO','eP','eM'].forEach(id=>$(id).oninput=renderEnt);$('eClr').onclick=()=>{['eQ','eG','eO','eP','eM'].forEach(id=>$(id).value='');esK='ym';esD=1;renderEnt()};$('mEnt').onclick=xlEnt;$('eLeg').innerHTML=ESTEP.map(s=>`<span class="chev">${s.k==='not'?'Nota de solicitud o de confirmación':s.n({})}<br><span style="font-weight:400">${s.r}</span></span>`).join('');$('pClr').onclick=()=>{$('pQ').value='';$('pE').value='';$('pPue').checked=true;renderPar()};
+ ['pQ','pE','pPue'].forEach(id=>$(id).oninput=renderPar);$('pClr').onclick=()=>{$('pQ').value='';$('pE').value='';$('pPue').checked=true;renderPar()};
  $('lFecha').onchange=renderLun;$('lSave').onclick=saveLun;$('lActa').onclick=xlActa;$('mActa').onclick=xlActa;$('mCal').onclick=xlCal;$('mPar').onclick=xlPar;
  $('cAdd').onclick=()=>{const a=$('cA').value.trim();if(!a){toast('Escriba el compromiso');return}ST.compromisos=ST.compromisos||[];ST.compromisos.push({jef:$('cJ').value,acc:a,resp:$('cR').value.trim(),fecha:$('cF').value,estado:'Abierto',reg:HOY});$('cA').value='';$('cR').value='';save();renderLun();toast('Compromiso agregado')};
  $('mExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ST,null,1)],{type:'application/json'}));a.download='PU2027_seguimiento_'+HOY+'.json';a.click()};
- $('mImp').onclick=()=>$('fileImp').click();$('fileImp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());ST={ent:{...(ST.ent||{}),...(j.ent||{})},hitos:{...ST.hitos,...(j.hitos||{})},partidas:{...ST.partidas,...(j.partidas||{})},reuniones:{...(ST.reuniones||{}),...(j.reuniones||{})},compromisos:[...(ST.compromisos||[]),...(j.compromisos||[])]};save();refresh();toast('Seguimiento importado')}catch(err){toast('Archivo no válido')}};
+ $('mImp').onclick=()=>$('fileImp').click();$('fileImp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());ST={hitos:{...ST.hitos,...(j.hitos||{})},partidas:{...ST.partidas,...(j.partidas||{})},reuniones:{...(ST.reuniones||{}),...(j.reuniones||{})},compromisos:[...(ST.compromisos||[]),...(j.compromisos||[])]};save();refresh();toast('Seguimiento importado')}catch(err){toast('Archivo no válido')}};
  $('btnMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('open')};document.addEventListener('click',()=>$('menu').classList.remove('open'));
  $('btnTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;lsSet('pu2027_tema',t);refresh()};
  $('btnTour').onclick=()=>tour(0);$('dX').onclick=()=>$('drw').classList.remove('open');document.addEventListener('keydown',e=>{if(e.key==='Escape')$('drw').classList.remove('open')});
  $('foot').textContent='Plazos usados: solicitud 45 días antes de agotarse · partida 15 días antes de la solicitud · entrega 30 días · cita 8 días · registro 3 días · despacho 3 días.';
- const h=location.hash.slice(1);showTab(['cal','ent','par','lun','age'].includes(h)?h:'cal')}
+ const h=location.hash.slice(1);showTab(['cal','par','lun','age'].includes(h)?h:'cal')}
 init();
 
 </script>

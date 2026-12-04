@@ -10,5 +10,5 @@ Los parámetros (consumo que se licita, fecha de inicio, fecha de corte, meses, 
 ## Seguimiento de la ejecución (`seguimiento.html`)
 Calendario por renglón (seis pasos con responsable y fecha), partidas por renglón y año fiscal, revisión de los lunes (agenda por jefatura y compromisos) y agentes de apoyo. Fase de demostración: los avances se guardan en el navegador y se comparten con Exportar/Importar. Datos: `data/seguimiento.json`.
 
-### Entregas de la cotización por desabastecimiento (DE16 v5)
-`seguimiento.html` tiene la pestaña **Entregas de la cotización**: las 897 entregas del Anexo B (274 renglones, 15 puntos) con nota de solicitud o confirmación, entrega, cita, informe de recepción y despacho. Datos en `data/entregas_de16.json`. Marca las entregas que coinciden con Precio Único 2027 y los 75 renglones de puente que la cotización no cubre.
+## Cotización en línea D.E. 16 (`cotizacion_en_linea.html`)
+Proceso propio, distinto del Precio Único: cotización en línea por desabastecimiento crítico (Decreto Ejecutivo 16 de 2026), versión 5.1. Pestañas: entregas por punto (pasos de cada entrega del Anexo B), revisión de la versión 5.1, partida por mes y puntos de entrega (Anexo A). Datos en `data/cotizacion_en_linea.json`.
