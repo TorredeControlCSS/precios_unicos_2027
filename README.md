@@ -11,7 +11,7 @@ Los parámetros (consumo que se licita, fecha de inicio, fecha de corte, meses, 
 Calendario por renglón (seis pasos con responsable y fecha), partidas por renglón y año fiscal, revisión de los lunes (agenda por jefatura y compromisos) y agentes de apoyo. Fase de demostración: los avances se guardan en el navegador y se comparten con Exportar/Importar. Datos: `data/seguimiento.json`.
 
 ## Cotización en línea D.E. 16 (`cotizacion_en_linea.html`)
-Proceso propio, distinto del Precio Único: cotización en línea por desabastecimiento crítico (Decreto Ejecutivo 16 de 2026), versión 5.1. Pestañas: entregas por punto (pasos de cada entrega del Anexo B), revisión de la versión 5.1, partida por mes y puntos de entrega (Anexo A). Datos en `data/cotizacion_en_linea.json`.
+Proceso propio, distinto del Precio Único: cotización en línea por desabastecimiento crítico (Decreto Ejecutivo 16 de 2026), versión 7 (9-dic-2026), 13 unidades ejecutoras con entrega directa y 3 CEDIS. Pestañas: por unidad ejecutora (mes y cantidad de cada entrega, mínimo tres por renglón; lo que vale menos de B/. 600 va al CEDIS de la zona), entregas por punto (pasos de cada entrega), revisión de la versión 7, partida por mes y puntos de entrega (Anexo A). El programa lo arma `build7.py` (fuera del repo) a partir de los cuadros y el Anexo B v7. Datos en `data/cotizacion_en_linea.json`.
 
 ## Portada (`index.html`)
 Abre con dos botones grandes: **Precio Único 2027** (modelo de cantidades y precios en `modelo.html`, seguimiento en `seguimiento.html`) y **Cotización en línea D.E. 16** (`cotizacion_en_linea.html`). Son procesos distintos.
