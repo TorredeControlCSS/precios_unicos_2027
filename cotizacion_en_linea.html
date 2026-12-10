@@ -199,7 +199,7 @@ tr.late td{background:var(--p-red)!important}
     <div class="panel agint"><h3>Qué recibe cada unidad ejecutora</h3><p>Escoja la unidad: la tabla muestra, por renglón, el mes y la cantidad de cada entrega que le llega directo del proveedor. Cada renglón tiene al menos tres entregas; lo que en una entrega le toque por menos de B/. 600 (condición 11.8) se entrega en el CEDIS de su zona. Un clic en un renglón abre todas sus entregas por punto.</p></div>
     <div class="filters"><select id="uP" style="min-width:300px"></select><input id="uQ" placeholder="Buscar código o medicamento" style="min-width:220px"><select id="uG"><option value="">Los 4 grupos</option><option value="G1">G1 Síntesis química</option><option value="G2">G2 Biológicos</option><option value="G3">G3 Intercambiables</option><option value="G4">G4 Controlados</option></select><select id="uO"><option value="">Todos los renglones</option><option value="inm">Con entrega inmediata</option><option value="lt3">Con menos de tres entregas a la unidad</option><option value="mv">Con alguna entrega que pasa al CEDIS</option></select><span class="foot" id="cntUni"></span></div>
     <div class="kpis" id="kUni"></div>
-    <div class="panel"><h3 id="hUniCh">Valor que recibe la unidad, por mes (B/.)</h3><div style="height:220px"><canvas id="chUni"></canvas></div></div>
+    <div class="grid2" style="gap:12px"><div class="panel"><h3 id="hUniCh">Valor que recibe la unidad, por mes (B/.)</h3><div style="height:220px"><canvas id="chUni"></canvas></div></div><div class="panel"><h3 id="hUniVol">Espacio que ocupa en la unidad (estimado)</h3><div style="height:220px"><canvas id="chVol"></canvas></div></div></div>
     <div class="tblwrap" id="twUni"><table><thead><tr id="thUni"></tr></thead><tbody id="tbUni"></tbody></table></div>
   </section>
   <section id="v-ent" class="view" style="display:none">
@@ -229,7 +229,8 @@ tr.late td{background:var(--p-red)!important}
   </section>
   <section id="v-pts" class="view" style="display:none">
     <div class="panel agint"><h3>Anexo A · puntos de entrega</h3><p>Versión 7: trece unidades ejecutoras con entrega directa (las aprobadas en 2025) reciben su propio consumo; los CEDIS de Panamá, Divisa y Chiriquí, el del resto de la red y lo que a una unidad le toque por menos de B/. 600. Sale la Policlínica Hugo Spadafora y entran el Hospital Susana Jones Cano (Villa Lucre) y el Hospital Ezequiel Abadía (Soná). La DENSYPS debe confirmar qué unidades tienen cuarto frío y capacidad para recibir.</p></div>
-    <div class="tblwrap"><table><thead><tr><th>N.°</th><th>Punto de entrega</th><th class="r">Entregas</th><th class="r">Valor (B/.)</th><th class="r">% del valor</th><th class="r">Renglones con probable cadena de frío</th><th>Capacidad para 4 meses</th><th>Cuarto frío</th></tr></thead><tbody id="tbPts"></tbody></table></div>
+    <div class="panel agint" id="volNota"></div>
+    <div class="tblwrap"><table><thead><tr><th>N.°</th><th>Punto de entrega</th><th class="r">Entregas</th><th class="r">Valor (B/.)</th><th class="r">% del valor</th><th class="r">Renglones con probable cadena de frío</th><th class="r">Seco en el pico (pallets)</th><th class="r">Frío en el pico (hieleras · m³)</th><th class="r">Entregas en el mes más cargado</th><th>Capacidad</th><th>Cuarto frío</th></tr></thead><tbody id="tbPts"></tbody></table></div>
   </section>
   <div class="foot" id="foot"></div>
 </main>
@@ -315,23 +316,25 @@ function openR(c){const r=E.r.find(x=>x.c===c);if(!r)return;
  $('dB').innerHTML=`${obsBox(r)}<h3>Programa de entregas por punto (unidades)</h3>${mat}<div style="margin-top:12px"><h3>El renglón</h3>${rInfo(r)}</div>`;
  $('drw').classList.add('open');document.querySelectorAll('.lnkE').forEach(a=>a.onclick=ev=>{ev.preventDefault();openE(a.dataset.id)})}
 /* ---------- Por unidad */
-let chU=null,usK='first',usD=1;
+let chU=null,chV=null,usK='first',usD=1;
 function uRows(){const i=+$('uP').value,q=$('uQ').value.trim().toLowerCase(),g=$('uG').value,o=$('uO').value;
  return E.r.filter(r=>{const es=r.e.filter(x=>x[4][i]);if(!es.length)return false;if(g&&r.G!==g)return false;
   if(o==='inm'&&!es.some(x=>x[0]===0))return false;if(o==='lt3'&&es.length>=3)return false;if(o==='mv'&&!(i<13&&r.e.some(x=>!x[4][i]&&r.base[i])))return false;
   if(q&&!(r.c+' '+r.n).toLowerCase().includes(q))return false;return true}).map(r=>{const es=r.e.filter(x=>x[4][i]);return {r,es,u:es.reduce((a,x)=>a+x[4][i],0),v:es.reduce((a,x)=>a+x[4][i]*r.p,0),first:es[0][1]}})}
-function renderUni(){const i=+$('uP').value,ue=i<13,L=uRows();
+function renderUni(){const i=+$('uP').value,ue=i<13,L=uRows(),VV=E.meta.vol,V=VV&&VV.res[i];
  const all=E.r.map(r=>({r,es:r.e.filter(x=>x[4][i])})).filter(x=>x.es.length);
  const tv=all.reduce((a,x)=>a+x.es.reduce((b,y)=>b+y[4][i]*x.r.p,0),0),ne=all.reduce((a,x)=>a+x.es.length,0),g3=all.filter(x=>x.es.length>=3).length;
  const lost=ue?E.r.filter(r=>r.e.length&&r.base[i]&&!r.e.some(x=>x[4][i])).length:0,in30=addD(HOY,30);
  const prox=all.flatMap(x=>x.es.map(y=>y[1])).filter(m=>m+'-15'>=HOY).sort()[0];
  $('kUni').innerHTML=[['k-green','Renglones que recibe',fmt(all.length),ue?'entrega directa del proveedor':'incluye lo que pasa de las unidades'],['k-blue','Entregas',fmt(ne),fmt(all.filter(x=>x.es.some(y=>y[0]===0)).length)+' renglones con entrega inmediata'],
   ['k-violet','Valor a recibir',fM(tv),'a precio de referencia'],['k-slate','Renglones con 3 entregas o más',fmt(g3),fmt(all.length-g3)+' con menos (una entrega pasó al CEDIS)'],
-  ue?['k-amber','Renglones que recibe por el CEDIS',fmt(lost),'su parte vale menos de B/. 600 por entrega']:['k-amber','Primer mes con entregas',prox?mlab(prox):'—','próxima entrega programada']]
+  ue?['k-amber','Renglones que recibe por el CEDIS',fmt(lost),'su parte vale menos de B/. 600 por entrega']:['k-amber','Primer mes con entregas',prox?mlab(prox):'—','próxima entrega programada'],
+  ...(V?[['k-red','Espacio en el mes pico',fmt(V.seco_pico)+' pallets',`${fmt(V.frio_pico)} hieleras de frío (${nf1.format(V.frio_m3)} m³) · ${fmt(V.rec_n)} entregas en ${mlab(V.rec_mes)}`]]:[])]
   .map(([c,l,v,s2])=>`<div class="kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`).join('');
  const ms=[...new Set(EL.map(e=>e.ym))].sort();const mv=ms.map(m=>all.reduce((a,x)=>a+x.es.filter(y=>y[1]===m).reduce((b,y)=>b+y[4][i]*x.r.p,0),0));
  $('hUniCh').textContent='Valor que recibe '+E.meta.pts_s[i]+', por mes (B/.)';
  if(typeof Chart!=='undefined'){chU&&chU.destroy();chU=new Chart($('chUni'),{type:'bar',data:{labels:ms.map(mlab),datasets:[{label:'B/.',data:mv,backgroundColor:ue?'#10b981':'#3b82f6'}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fM(c.raw)}}},scales:{y:{ticks:{callback:v=>v>=1e6?nf1.format(v/1e6)+' M':nf0.format(v/1e3)+' k'}}}}})}
+ if(VV&&typeof Chart!=='undefined'){chV&&chV.destroy();$('hUniVol').textContent='Espacio que ocupa en '+E.meta.pts_s[i]+' (estimado, al recibir cada mes)';chV=new Chart($('chVol'),{type:'line',data:{labels:VV.lab.map(mlab),datasets:[{label:'Seco (pallets)',data:VV.stk_s[i],borderColor:'#8b5cf6',backgroundColor:'#8b5cf6',tension:.2,yAxisID:'y'},{label:'Frío (hieleras)',data:VV.stk_f[i],borderColor:'#0ea5e9',backgroundColor:'#0ea5e9',tension:.2,yAxisID:'y1'}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{position:'left',title:{display:true,text:'Pallets'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'Hieleras'}}}}})}
  const mx=Math.max(1,...L.map(x=>x.r.e.length));
  const val=(x,k)=>k==='c'?x.r.c:k==='n'?x.r.n:k==='G'?x.r.G:k==='ne'?x.es.length:x[k];
  L.sort((a,b)=>{let p=val(a,usK),q=val(b,usK);return (typeof p==='string'?p.localeCompare(q,'es'):p-q)*usD||a.r.c.localeCompare(b.r.c)});
@@ -367,9 +370,9 @@ function renderPar(){const ms=[...new Set(EL.map(e=>e.ym))].sort(),G=['G1','G2',
  if(typeof Chart!=='undefined'){ch&&ch.destroy();ch=new Chart($('chPar'),{type:'bar',data:{labels:ms.map(mlab),datasets:G.map(g=>({label:g,data:ms.map(m=>v(m,g)/1e6),backgroundColor:col[g]}))},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': B/. '+nf1.format(c.raw)+' M'}}},scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'Millones de B/.'}}}}})}
  let ac=0;$('tbPar').innerHTML=ms.map(m=>{const t=G.reduce((a,g)=>a+v(m,g),0);ac+=t;return `<tr><td>${mlab(m)}</td><td class="r">${EL.filter(e=>e.ym===m).length}</td>${G.map(g=>`<td class="r">${nf0.format(v(m,g))}</td>`).join('')}<td class="r"><b>${nf0.format(t)}</b></td><td class="r">${nf0.format(ac)}</td></tr>`}).join('')}
 /* ---------- Puntos */
-function renderPts(){const tv=EL.reduce((a,e)=>a+e.v,0);
+function renderPts(){const tv=EL.reduce((a,e)=>a+e.v,0),H=(E.meta.vol||{}).cedis_hoy;if(H)$('volNota').innerHTML=`<h3>Volumetría estimada (mismo cálculo del panel de confirmación de citas)</h3><p>Seco: unidades ÷ unidades por pallet (maestro de empaque; si no hay, mediana de las citas; si no, caja terciaria × 15.25). Frío: unidades ÷ unidades por hielera (mediana de las citas; si no, caja terciaria), × 0.0724 m³ por hielera. El pico es el mes en que más se acumula: cada entrega llega completa y se consume en los meses siguientes. Hoy el CEDIS Panamá está en ${nf1.format(H.seco_pct)} % del rack (${fmt(H.seco_pallets)} pallets para ${fmt(H.seco_pos)} posiciones) y en ${nf1.format(H.frio_pct)} % de los cuartos fríos (${nf1.format(H.frio_m3)} de ${nf1.format(H.frio_cap)} m³), corte ${H.corte}. Ninguna de las 13 unidades ha informado su capacidad.</p>`;
  $('tbPts').innerHTML=E.meta.pts.map((p,i)=>{let n=0,v=0,cf=new Set();EL.forEach(e=>{if(e.a[i]){n++;v+=e.a[i]*e.r.p;if(e.r.cf)cf.add(e.r.c)}});const ced=i>=13;
-  return `<tr><td>${i+1}</td><td class="name">${p}</td><td class="r">${nf0.format(n)}</td><td class="r">${nf0.format(v)}</td><td class="r">${nf1.format(v/tv*100)} %</td><td class="r">${cf.size||'—'}</td><td>${ced?'<span class="tag t-ok">Sí</span>':'<span class="tag t-high">Por confirmar</span>'}</td><td>${ced?'<span class="tag t-ok">Sí</span>':'<span class="tag t-high">Por confirmar</span>'}</td></tr>`}).join('')}
+  return `<tr><td>${i+1}</td><td class="name">${p}</td><td class="r">${nf0.format(n)}</td><td class="r">${nf0.format(v)}</td><td class="r">${nf1.format(v/tv*100)} %</td><td class="r">${cf.size||'—'}</td>${(()=>{const V=(E.meta.vol||{res:[]}).res[i];return V?`<td class="r">${fmt(V.seco_pico)}</td><td class="r">${fmt(V.frio_pico)} · ${nf1.format(V.frio_m3)}</td><td class="r">${fmt(V.rec_n)} · ${mlab(V.rec_mes)}</td>`:'<td></td><td></td><td></td>'})()}<td>${ced?'<span class="tag t-ok">Sí</span>':'<span class="tag t-high">Por confirmar</span>'}</td><td>${ced?'<span class="tag t-ok">Sí</span>':'<span class="tag t-high">Por confirmar</span>'}</td></tr>`}).join('')}
 /* ---------- Excel */
 async function xl(name,title,H,rows,file,widths){if(typeof ExcelJS==='undefined'){toast('No cargó la librería de Excel');return}
  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet(name);try{const b=await (await fetch(LOGO)).arrayBuffer();const id=wb.addImage({buffer:b,extension:'png'});ws.addImage(id,{tl:{col:0,row:0},ext:{width:56,height:56}})}catch(e){}
