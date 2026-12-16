@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cotización en línea D.E. 16 · programa de entregas · DINALOG</title>
+<title>Cotización en línea · Decreto Ejecutivo 16</title>
 <link rel="icon" href="https://torredecontrolcss.github.io/REPOSICION_UE_CSS/favicon.ico">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -172,14 +172,14 @@ tr.late td{background:var(--p-red)!important}
 <body>
 <header class="topbar">
   <img src="https://raw.githubusercontent.com/TorredeControlCSS/REPOSICION_UE_CSS/main/icons/icon-192.png" alt="CSS">
-  <div class="title">Cotización en línea · Decreto Ejecutivo 16<small>Dirección Nacional de Logística · programa de entregas por unidad ejecutora y revisión de la versión 7</small></div>
+  <div class="title">Cotización en línea · Decreto Ejecutivo 16<small>Dirección Nacional de Logística · actos del 15 de diciembre de 2026 para validación de la DENSYPS · entregas por unidad ejecutora</small></div>
   <div class="proc" id="proc"></div>
   <a class="hbtn" href="./" title="Volver a la portada: Precio Único o cotización en línea" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Volver al inicio</a>
   <div class="menu" id="menu"><button class="hbtn" id="btnMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Descargas</button>
     <div class="menu-panel">
       <button id="mEnt">Descargar Excel de entregas por punto</button>
       <button id="mUni">Descargar Excel de la unidad seleccionada</button>
-      <button id="mRev">Descargar Excel de la revisión de la versión 7</button>
+      <button id="mRev">Descargar Excel de la revisión y decisiones</button>
       <button id="mExp">Exportar el seguimiento (archivo para compartir)</button>
       <button id="mImp">Importar seguimiento</button>
     </div></div>
@@ -187,17 +187,17 @@ tr.late td{background:var(--p-red)!important}
   <input type="file" id="fileImp" accept=".json" style="display:none">
 </header>
 <main>
-  <div class="demo" id="demo"><b>Proceso propio, distinto del Precio Único.</b> Cotización en línea por desabastecimiento crítico (Decreto Ejecutivo 16 de 2026), versión 7 del 9 de diciembre: 274 renglones en cuatro grupos, entrega directa a 13 unidades ejecutoras y a los 3 CEDIS. Programa desglosado por entrega con mínimo tres entregas por renglón (propuesta de la Torre de Control). Herramienta en demostración: los avances se guardan en este navegador y se comparten con «Exportar».</div>
+  <div class="demo" id="demo"><b>Proceso propio, distinto del Precio Único.</b> Cotización en línea por desabastecimiento crítico (Decreto Ejecutivo 16 de 2026) en el formato del 15 de diciembre: dos actos, general (257 renglones en tres bloques) y narcóticos y controlados (17), con entrega directa a 13 unidades ejecutoras y a los 3 CEDIS. Son los cuadros que la Dirección Nacional de Logística pasó a la DENSYPS para validar consumos. Herramienta en demostración: los avances se guardan en este navegador y se comparten con «Exportar».</div>
   <nav class="tabs" id="tabs">
     <button data-t="uni" class="on t-green">Por unidad ejecutora</button>
     <button data-t="ent" class="t-blue">Entregas por punto</button>
-    <button data-t="rev" class="t-amber">Revisión de la versión 7</button>
+    <button data-t="rev" class="t-amber">Revisión y decisiones</button>
     <button data-t="par" class="t-violet">Partida por mes</button>
     <button data-t="pts" class="t-green">Puntos de entrega</button>
   </nav>
   <section id="v-uni" class="view">
-    <div class="panel agint"><h3>Qué recibe cada unidad ejecutora</h3><p>Escoja la unidad: la tabla muestra, por renglón, el mes y la cantidad de cada entrega que le llega directo del proveedor. Cada renglón tiene al menos tres entregas; lo que en una entrega le toque por menos de B/. 600 (condición 11.8) se entrega en el CEDIS de su zona. Un clic en un renglón abre todas sus entregas por punto.</p></div>
-    <div class="filters"><select id="uP" style="min-width:300px"></select><input id="uQ" placeholder="Buscar código o medicamento" style="min-width:220px"><select id="uG"><option value="">Los 4 grupos</option><option value="G1">G1 Síntesis química</option><option value="G2">G2 Biológicos</option><option value="G3">G3 Intercambiables</option><option value="G4">G4 Controlados</option></select><select id="uO"><option value="">Todos los renglones</option><option value="inm">Con entrega inmediata</option><option value="lt3">Con menos de tres entregas a la unidad</option><option value="mv">Con alguna entrega que pasa al CEDIS</option></select><span class="foot" id="cntUni"></span></div>
+    <div class="panel agint"><h3>Qué recibe cada unidad ejecutora</h3><p>Escoja la unidad: la tabla muestra, por renglón, el mes y la cantidad de cada entrega que le llega directo del proveedor, según los cuadros del 15 de diciembre (entrega inmediata donde aplica, entregas de cuatro meses y la última por el saldo). Las casillas que valen menos de B/. 600 (condición 11.8) van marcadas: si esa regla se aplica, irían al CEDIS de la zona. Un clic en un renglón abre todas sus entregas por punto.</p></div>
+    <div class="filters"><select id="uP" style="min-width:300px"></select><input id="uQ" placeholder="Buscar código o medicamento" style="min-width:220px"><select id="uG"><option value="">Los 4 grupos</option><option value="G1">G1 Síntesis química</option><option value="G2">G2 Biológicos</option><option value="G3">G3 Intercambiables</option><option value="G4">G4 Controlados</option></select><select id="uO"><option value="">Todos los renglones</option><option value="inm">Con entrega inmediata</option><option value="lt3">Con menos de tres entregas a la unidad</option><option value="mv">Con alguna entrega bajo B/. 600</option><option value="val">Consumo por validar primero</option></select><span class="foot" id="cntUni"></span></div>
     <div class="kpis" id="kUni"></div>
     <div class="grid2" style="gap:12px"><div class="panel"><h3 id="hUniCh">Valor que recibe la unidad, por mes (B/.)</h3><div style="height:220px"><canvas id="chUni"></canvas></div></div><div class="panel"><h3 id="hUniVol">Espacio que ocupa en la unidad (estimado)</h3><div style="height:220px"><canvas id="chVol"></canvas></div></div></div>
     <div class="tblwrap" id="twUni"><table><thead><tr id="thUni"></tr></thead><tbody id="tbUni"></tbody></table></div>
@@ -217,7 +217,7 @@ tr.late td{background:var(--p-red)!important}
     <div class="mlist" id="mlEnt"></div>
   </section>
   <section id="v-rev" class="view" style="display:none">
-    <div class="panel agint"><h3>Qué se revisó</h3><p>Cada renglón de la versión 7 se cruzó con el consumo de la base acordada del tablero de Precio Único y con la fecha de agotamiento que calcula el ecosistema; además se revisó el programa de entregas: suma de las entregas frente a la cantidad, mínimo de tres entregas y mínimo de B/. 600 por unidad. Un clic en una tarjeta filtra la tabla; un clic en un renglón abre el detalle.</p></div>
+    <div class="panel agint"><h3>Qué se revisó</h3><p>Cada renglón de los cuadros del 15 de diciembre se cruzó con la fecha de agotamiento del ecosistema, con el consumo que reportan las unidades en saldos en línea y con el programa de entregas (número de entregas, mínimo de B/. 600 por unidad, saldos pequeños). Las tarjetas son las decisiones pendientes y las propuestas de la Torre de Control; no cambian los cuadros. Un clic en una tarjeta filtra la tabla; un clic en un renglón abre el detalle.</p></div>
     <div class="kpis" id="kRev"></div>
     <div class="filters"><input id="rQ" placeholder="Buscar código o medicamento" style="min-width:240px"><select id="rF"></select><button class="btn" id="rClr">Limpiar filtros</button><span class="foot" id="cntRev"></span></div>
     <div class="tblwrap" id="twRev"><table><thead><tr id="thRev"></tr></thead><tbody id="tbRev"></tbody></table></div>
@@ -228,7 +228,7 @@ tr.late td{background:var(--p-red)!important}
     <div class="tblwrap"><table><thead><tr><th>Mes</th><th class="r">Entregas</th><th class="r">G1</th><th class="r">G2</th><th class="r">G3</th><th class="r">G4</th><th class="r">Total (B/.)</th><th class="r">Acumulado (B/.)</th></tr></thead><tbody id="tbPar"></tbody></table></div>
   </section>
   <section id="v-pts" class="view" style="display:none">
-    <div class="panel agint"><h3>Anexo A · puntos de entrega</h3><p>Versión 7: trece unidades ejecutoras con entrega directa (las aprobadas en 2025) reciben su propio consumo; los CEDIS de Panamá, Divisa y Chiriquí, el del resto de la red y lo que a una unidad le toque por menos de B/. 600. Sale la Policlínica Hugo Spadafora y entran el Hospital Susana Jones Cano (Villa Lucre) y el Hospital Ezequiel Abadía (Soná). La DENSYPS debe confirmar qué unidades tienen cuarto frío y capacidad para recibir.</p></div>
+    <div class="panel agint"><h3>Anexo A · puntos de entrega</h3><p>Trece unidades ejecutoras con entrega directa reciben su propio consumo; los CEDIS de Panamá, Divisa y Chiriquí reciben el del resto de su red. En los actos de narcóticos y controlados todo va al depósito de sustancias controladas. La DENSYPS debe llenar la columna de cuarto frío del Anexo A; ninguna unidad ha informado su capacidad.</p></div>
     <div class="panel agint" id="volNota"></div>
     <div class="tblwrap"><table><thead><tr><th>N.°</th><th>Punto de entrega</th><th class="r">Entregas</th><th class="r">Valor (B/.)</th><th class="r">% del valor</th><th class="r">Renglones con probable cadena de frío</th><th class="r">Seco en el pico (pallets)</th><th class="r">Frío en el pico (hieleras · m³)</th><th class="r">Entregas en el mes más cargado</th><th>Capacidad</th><th>Cuarto frío</th></tr></thead><tbody id="tbPts"></tbody></table></div>
   </section>
@@ -238,6 +238,7 @@ tr.late td{background:var(--p-red)!important}
 <div class="toast" id="toast"></div>
 
 <script>
+const CFG={"data": "data/cotizacion_en_linea.json", "ls": "cot_de16_15dic", "name": "Cotización en línea D.E. 16", "short": "Cotizacion_en_linea", "kind": "cot"};
 const $=id=>document.getElementById(id);
 const LOGO='https://raw.githubusercontent.com/TorredeControlCSS/REPOSICION_UE_CSS/main/icons/icon-192.png';
 const nf0=new Intl.NumberFormat('es-PA',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('es-PA',{maximumFractionDigits:1,minimumFractionDigits:1}),nf2=new Intl.NumberFormat('es-PA',{maximumFractionDigits:2,minimumFractionDigits:2});
@@ -252,22 +253,25 @@ function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const EST=['Pendiente','En curso','Cumplido'];
 let E,EL=[],ST,esK='ym',esD=1,rsK='v',rsD=-1,ch=null,TAB='ent';
-function save(){lsSet('cot_de16_v7',ST)}
-const FL={tres:['Llevado a tres entregas','Con entregas de 4 meses salían 1 o 2; la cantidad se dividió en tres entregas iguales.','k-blue'],
- m600:['Parte del reparto pasa al CEDIS','En alguna entrega, lo que le toca a una unidad vale menos de B/. 600 (condición 11.8) y se entrega en el CEDIS de su zona.','k-violet'],
- tarde:['Primera entrega después del agotamiento','La primera entrega programada cae después de la fecha en que el ecosistema calcula que se agota sin contar lo que está por entrar en firme. Propuesta: en los vitales, entrega inmediata si se agota antes de abril de 2027 o primera entrega un mes antes del agotamiento; en los no vitales, mantener la fecha y verificar 60 días antes que llegue lo en firme.','k-amber'],
- frio:['Probable cadena de frío','Biológico o producto refrigerado (candidato, por validar con la DENSYPS). Propuesta: llega directo solo a las unidades que confirmen cuarto frío; a las demás, por el CEDIS de su zona, que sí tiene.','k-blue'],
- ced:['Reparto entre CEDIS distinto del consumo','El reparto del resto de la red entre los tres CEDIS difiere en más de 15 puntos del consumo reportado por las unidades de cada zona (saldos en línea, 18-nov). Propuesta: usar el reparto por consumo.','k-violet'],
- sobre:['Entrega mayor que la cantidad','En el Anexo B v7 la entrega de 4 meses es mayor que la cantidad a comprar. En el desglose se ajustó a la cantidad.','k-red'],
- req:['A requerimiento','Sin entregas programadas; su cantidad sí suma al monto de la cotización.','k-slate'],
- cons:['Consumo distinto de la base acordada','El consumo de Mi Farma Digital y el de la base acordada difieren en más del doble.','k-violet']};
+function save(){lsSet(CFG.ls,ST)}
+const FL={val:['Consumo por validar primero','El consumo usado (Mi Farma Digital) es el doble o más, o la mitad o menos, de la mediana de Planeación, DENSYPS y despacho. Es el resumen que va primero a la DENSYPS.','k-red'],
+ tarde:['Primera entrega después del agotamiento','La primera entrega programada cae después de la fecha en que el ecosistema calcula que se agota, sin contar lo que está por entrar en firme, y el renglón no tiene entrega inmediata. Propuesta: en los vitales, entrega inmediata o primera entrega un mes antes del agotamiento; en los demás, verificar 60 días antes que llegue lo en firme.','k-amber'],
+ tres:['Menos de tres entregas','El programa tiene una o dos entregas. Propuesta de la Torre de Control: mínimo tres entregas por renglón, para no recibir todo de golpe.','k-blue'],
+ b600:['Casillas bajo B/. 600','En alguna entrega, lo que le toca a una unidad vale menos de B/. 600 (condición 11.8). Por decidir: o pasan al CEDIS de la zona, o la condición se limita a lo pedido a requerimiento.','k-violet'],
+ saldo:['Última entrega menor que un mes','La última entrega (el saldo) es menor que un mes de consumo. Una regla posible es sumarla a la anterior.','k-slate'],
+ menos1:['Cantidad menor que un mes de consumo','La cantidad a comprar no llega a un mes de consumo: hay cobertura para casi todo el periodo. Decidir si el renglón sale.','k-amber'],
+ frio:['Probable cadena de frío','Biológico o producto refrigerado (candidato, por validar con la DENSYPS). Propuesta: llega directo solo a las unidades que confirmen cuarto frío; a las demás, por el CEDIS de su zona.','k-blue'],
+ ced:['Reparto entre CEDIS distinto del consumo','El reparto del resto de la red entre los tres CEDIS difiere en más de 15 puntos del consumo reportado por las unidades de cada zona (saldos en línea, 18-nov).','k-violet'],
+ sinue:['Sin consumo por unidad','No hay consumo por unidad: todo quedó en el CEDIS Panamá.','k-slate'],
+ excl:['Planeación lo evalúa para exclusión','La nota de Planeación lo marca en evaluación para exclusión, compra local o sin oferentes.','k-slate'],
+ req:['A requerimiento','Sin entregas programadas; su cantidad sí suma al monto.','k-slate']};
 const ESTEP=[{k:'not',n:e=>e.k===1?'Nota de solicitud':'Nota de confirmación',r:'Planificación',d:-30,ap:e=>e.k!==2&&e.k!==0},
  {k:'ent',n:()=>'Entrega del proveedor',r:'Proveedor · seguimiento de Planificación',d:0,ap:()=>true},
  {k:'cit',n:()=>'Cita y recepción',r:'Recepción del CEDIS o farmacia de la unidad',d:8,ap:()=>true},
  {k:'reg',n:()=>'Informe de recepción y registro',r:'Kardex · farmacia de la unidad',d:11,ap:()=>true},
  {k:'des',n:()=>'Despacho desde el CEDIS',r:'Jefatura de Almacén',d:14,ap:e=>e.a.slice(13).some(x=>x>0)}];
 const eLab=e=>e.k===0?'Inmediata':e.k+' de '+e.n;
-function buildE(){EL=[];E.r.forEach(r=>r.e.forEach(([k,ym,q,f,a,mv])=>EL.push({id:r.c+'#'+k,r,k,n:r.ne,ym,q,f,a,mv:mv||0,d15:ym+'-15',v:q*r.p})))}
+function buildE(){EL=[];E.r.forEach(r=>r.e.forEach(([k,ym,q,f,a,mv])=>EL.push({id:r.c+'#'+k,r,k,n:r.ne,ym,q,f,a,mv:mv||0,d15:ym+'-15',v:q*(r.p||0)})))}
 const ePlan=(e,s)=>addD(e.d15,s.d);
 function eState(e,s){if(!s.ap(e))return 'na';const h=(((ST.ent||{})[e.id]||{})[s.k])||{};const st=h.e||'Pendiente';if(st==='Cumplido')return 'ok';if(ePlan(e,s)<HOY)return 'late';if(st==='En curso')return 'cur';return 'pend'}
 const notDue=e=>e.k!==2&&e.k!==0&&eState(e,ESTEP[0])!=='ok'?ePlan(e,ESTEP[0]):null;
@@ -279,8 +283,8 @@ function filtEnt(){const q=$('eQ').value.trim().toLowerCase(),g=$('eG').value,o=
   if(o==='late'&&!ESTEP.some(s=>eState(e,s)==='late'))return false;if(o==='obs'&&!e.r.fl.length)return false;
   if(q&&!(e.r.c+' '+e.r.n).toLowerCase().includes(q))return false;return true})}
 function renderEnt(){const in30=addD(HOY,30),nn=EL.filter(e=>notDue(e)&&notDue(e)<=in30),n30=EL.filter(e=>e.d15>=HOY&&e.d15<=in30),pts=EL.reduce((a,e)=>a+e.a.filter(x=>x).length,0),req=E.r.filter(r=>!r.e.length).length;
- $('kEnt').innerHTML=[['','k-blue','Renglones de la cotización',fmt(E.r.length),fM(E.meta.total)+' a precio de referencia'],['','k-slate','Entregas programadas',fmt(EL.length),fmt(pts)+' entregas a los 16 puntos'],['','k-slate','A requerimiento',fmt(req),'sin entregas programadas'],
-  ['not','k-amber','Notas por emitir en 30 días',fmt(nn.length),'solicitud o confirmación, 30 días antes'],['30','k-violet','Entregas en los próximos 30 días',fmt(n30.length),fM(n30.reduce((a,e)=>a+e.v,0))],['obs','k-red','Renglones con observación',fmt(E.r.filter(r=>r.fl.length).length),'pestaña Revisión de la versión 7']]
+ $('kEnt').innerHTML=[['','k-blue','Renglones',fmt(E.r.length),fM(E.meta.total)+' a precio de referencia'],['','k-slate','Entregas programadas',fmt(EL.length),fmt(pts)+' entregas a los 16 puntos'],['','k-slate','A requerimiento',fmt(req),'sin entregas programadas'],
+  ['not','k-amber','Notas por emitir en 30 días',fmt(nn.length),'solicitud o confirmación, 30 días antes'],['30','k-violet','Entregas en los próximos 30 días',fmt(n30.length),fM(n30.reduce((a,e)=>a+e.v,0))],['obs','k-red','Renglones con observación',fmt(E.r.filter(r=>r.fl.length).length),'pestaña Revisión y decisiones']]
   .map(([f,c,l,v,s])=>`<div class="kpi ${c}" data-f="${f}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
  document.querySelectorAll('#kEnt .kpi').forEach(k=>k.onclick=()=>{$('eO').value=k.dataset.f;renderEnt()});
  const L=filtEnt(),pt=$('eP').value;
@@ -294,10 +298,13 @@ function renderEnt(){const in30=addD(HOY,30),nn=EL.filter(e=>notDue(e)&&notDue(e
  $('cntEnt').textContent=`${nf0.format(L.length)} entregas · ${fM(L.reduce((a,e)=>a+e.v,0))}${L.length>S.length?' · se muestran las primeras 400; use los filtros':''}`;
  $('mlEnt').innerHTML=S.slice(0,60).map(e=>`<div class="mcard" data-id="${e.id}"><div class="mn">${e.r.n}</div><div class="mc">${e.r.c} · entrega ${eLab(e)} · ${mlab(e.ym)}</div>${dots(e)}<div class="mg"><div>Cantidad<b>${nf0.format(e.q)}</b></div><div>Monto<b>${fM(e.v)}</b></div></div></div>`).join('');
  document.querySelectorAll('#tbEnt tr,#mlEnt .mcard').forEach(x=>x.onclick=()=>openE(x.dataset.id))}
-function rInfo(r){return `<table class="kv"><tr><td>Cantidad a comprar (18 meses)</td><td class="r">${nf0.format(r.q)}</td></tr><tr><td>Entrega de 4 meses (cuadro v7) · entregas del cuadro</td><td class="r">${fmt(r.pe)} · ${fmt(r.ne0)}</td></tr><tr><td>Entrega inmediata</td><td class="r">${r.inm?'Sí, 1 mes de consumo':'No'}</td></tr><tr><td>Consumo mensual (Mi Farma Digital)</td><td class="r">${nf0.format(r.cm)}</td></tr><tr><td>Consumo mensual (base acordada)</td><td class="r">${fmt(r.cb)}</td></tr>
- <tr><td>Existencia al 2-dic · por entrar en firme</td><td class="r">${fmt(r.ex)} · ${fmt(r.pf)}</td></tr><tr><td>Lo que está por entrar sale de</td><td class="r">${r.de||'—'}</td></tr><tr><td>Se agota según el ecosistema</td><td class="r">${r.A?fD(r.A):'—'}</td></tr>
- <tr><td>Precio de referencia</td><td class="r">${r.p?'B/. '+r.p:'Sin precio'}</td></tr><tr><td>Primera entrega programada (v7)</td><td class="r">${r.fp}</td></tr><tr><td>Entregas propuestas</td><td class="r">${r.e.map(x=>(x[0]===0?'Inm. ':'')+mlab(x[1])).join(' · ')||'A requerimiento'}</td></tr><tr><td>El renglón también está en la licitación de Precio Único 2027</td><td class="r">${r.pu?'Sí':'No'}</td></tr></table>`}
-function propTxt(r,f){if(f==='tarde'&&r.pt)return r.pt[0]==='inmediata'?` <b>Para este renglón:</b> se agota el ${fD(r.A)} sin lo en firme; ${r.vi==='Sí'?'es vital: ':''}marcar entrega inmediata.`:` <b>Para este renglón:</b> se agota el ${fD(r.A)} sin lo en firme; ${r.vi==='Sí'?'es vital: ':''}primera entrega en ${mlab(r.pt[1])} en lugar de ${r.fp}.`;if(f==='ced'&&r.cp){const sb=r.base[13]+r.base[14]+r.base[15]||1;return ` <b>Para este renglón:</b> v7 Panamá ${Math.round(r.base[13]/sb*100)} % · Divisa ${Math.round(r.base[14]/sb*100)} % · Chiriquí ${Math.round(r.base[15]/sb*100)} %; por consumo ${r.cp[0]} % · ${r.cp[1]} % · ${r.cp[2]} %.`}return ''}
+function rInfo(r){const S=r.src||[],V=r.val;return `<table class="kv"><tr><td>Acto · N.° · referencia 9-dic</td><td class="r">${r.act} · ${r.nn} · ${r.ref||'—'}</td></tr><tr><td>${CFG.kind==='pu'?'Cantidad estimada (18 meses)':'Cantidad a solicitar (18 meses)'} · compra mínima</td><td class="r">${nf0.format(r.q)} · ${fmt(r.cmin)}</td></tr>
+ <tr><td>Consumo mensual: Mi Farma ×30 · Planeación · DENSYPS · despacho</td><td class="r">${S.map(x=>x==null||x===''?'s/d':nf0.format(x)).join(' · ')}</td></tr><tr><td><b>Consumo de referencia usado</b></td><td class="r"><b>${nf0.format(r.cm)}</b></td></tr>
+ ${V?`<tr><td>Mediana de las otras tres · saldos en línea (unidades que reportan)</td><td class="r">${nf0.format(V.med)} · ${V.sl?nf0.format(V.sl)+' ('+V.nue+')':'s/d'}</td></tr>`:''}
+ <tr><td>Existencia al 2-dic · en firme por entrar${CFG.kind==='pu'?' · saldo del contrato':''}</td><td class="r">${fmt(r.ex)} · ${fmt(r.pf)}${CFG.kind==='pu'?' · '+fmt(r.sal):''}</td></tr><tr><td>Se agota según el ecosistema (sin lo en firme)</td><td class="r">${r.A?fD(r.A):'—'}</td></tr>
+ <tr><td>Precio de referencia</td><td class="r">${r.p?'B/. '+r.p:'Por confirmar'}</td></tr><tr><td>Entrega inmediata · primera programada</td><td class="r">${r.inm?'Sí':'No'} · ${r.fp?mlab(r.fp):'—'}</td></tr><tr><td>Entregas</td><td class="r">${r.e.map(x=>(x[0]===0?'Inm. ':'')+mlab(x[1])).join(' · ')||'A requerimiento'}</td></tr>
+ <tr><td>Contrato de precio único vigente</td><td class="r">${r.ctr||'—'}</td></tr>${r.nota?`<tr><td colspan="2" class="mut">Nota de Logística: ${r.nota}</td></tr>`:''}</table>`}
+function propTxt(r,f){if(f==='val'&&r.val){const V=r.val;return V.sl?` <b>Saldos en línea:</b> las unidades reportan ${nf0.format(V.sl)} al mes (${V.sl>=0.67*r.cm?'respalda el consumo usado':'más bajo que el consumo usado'}).`:''}if(f==='tarde'&&r.pt)return r.pt[0]==='inmediata'?` <b>Para este renglón:</b> se agota el ${fD(r.A)} sin lo en firme; ${r.vi==='Sí'?'es vital: ':''}marcar entrega inmediata.`:` <b>Para este renglón:</b> se agota el ${fD(r.A)} sin lo en firme; ${r.vi==='Sí'?'es vital: ':''}primera entrega en ${mlab(r.pt[1])} en lugar de ${r.fp}.`;if(f==='ced'&&r.cp){const sb=r.base[13]+r.base[14]+r.base[15]||1;return ` <b>Para este renglón:</b> cuadro Panamá ${Math.round(r.base[13]/sb*100)} % · Divisa ${Math.round(r.base[14]/sb*100)} % · Chiriquí ${Math.round(r.base[15]/sb*100)} %; por consumo ${r.cp[0]} % · ${r.cp[1]} % · ${r.cp[2]} %.`}return ''}
 function obsBox(r){return r.fl.length?`<div class="demo" style="margin:4px 0 8px"><b>Observaciones y propuestas.</b><ul style="margin:4px 0 0 18px;padding:0">${r.fl.map(f=>`<li><b>${FL[f][0]}.</b> ${FL[f][1]}${propTxt(r,f)}</li>`).join('')}</ul></div>`:''}
 function openE(id){const e=EL.find(x=>x.id===id);if(!e)return;const r=e.r,hs=(ST.ent||{})[id]||{};
  $('dT').innerHTML=`${r.c} · ${r.n}<div style="font-size:12px;font-weight:400;opacity:.85;margin-top:3px">${r.G} · entrega ${eLab(e)} · ${mlab(e.ym)} · ${e.k===0?'entrega inmediata, 15 días hábiles desde la orden':e.f?'firme':'se confirma con nota 30 días antes'}</div>`;
@@ -305,7 +312,7 @@ function openE(id){const e=EL.find(x=>x.id===id);if(!e)return;const r=e.r,hs=(ST
   return `<div class="st ${stt}"><b>${s.n(e)}</b><div class="d">${fD(ePlan(e,s))}</div><div>${s.r}</div><select data-s="${s.k}" class="eE">${EST.map(x=>`<option ${((h.e||'Pendiente')===x)?'selected':''}>${x}</option>`).join('')}</select><input type="date" data-s="${s.k}" class="eF" value="${h.f||''}" title="Fecha real"></div>`}).join('')}</div>`;
  const pts=E.meta.pts.map((p,i)=>[r.G==='G4'&&i===13?'Depósito de sustancias controladas':p,e.a[i]]).filter(x=>x[1]);const nd=notDue(e);
  const ag=e.k!==2&&e.k!==0?`<div class="agbox"><b>Agente de apoyo · ${e.k===1?'nota de solicitud':'nota de confirmación'}.</b> ${nd?`Debe salir antes del <b>${fD(nd)}</b>.`:'Ya registrada.'} Pide ${nf0.format(e.q)} unidades (${fM(e.v)}) para ${mlab(e.ym)}, repartidas en ${pts.length} punto(s). La revisa y la firma el planificador.<br><button class="btn" id="eNota">Copiar texto de la nota</button></div>`:'';
- $('dB').innerHTML=`${obsBox(r)}<h3>Pasos de la entrega</h3>${tl}${ag}<div class="grid2"><div><h3>Reparto por punto de entrega</h3><table class="kv">${pts.map(([p,q])=>`<tr><td>${p}</td><td class="r">${nf0.format(q)} u. · ${fM(q*r.p)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="r"><b>${nf0.format(e.q)} u.</b></td></tr></table>${e.mv?`<p class="mut" style="margin-top:6px">${nf0.format(e.mv)} u. pasaron al CEDIS de la zona porque a alguna unidad le tocaba menos de B/. 600.</p>`:''}</div><div><h3>El renglón</h3>${rInfo(r)}</div></div>`;
+ $('dB').innerHTML=`${obsBox(r)}<h3>Pasos de la entrega</h3>${tl}${ag}<div class="grid2"><div><h3>Reparto por punto de entrega</h3><table class="kv">${pts.map(([p,q])=>`<tr><td>${p}</td><td class="r">${nf0.format(q)} u. · ${fM(q*r.p)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="r"><b>${nf0.format(e.q)} u.</b></td></tr></table></div><div><h3>El renglón</h3>${rInfo(r)}</div></div>`;
  $('drw').classList.add('open');
  document.querySelectorAll('.eE,.eF').forEach(el=>el.onchange=()=>{const k=el.dataset.s;ST.ent=ST.ent||{};ST.ent[id]=ST.ent[id]||{};ST.ent[id][k]=ST.ent[id][k]||{};if(el.classList.contains('eE'))ST.ent[id][k].e=el.value;else ST.ent[id][k].f=el.value;ST.ent[id][k].ts=new Date().toISOString();save();openE(id);refresh();toast('Paso actualizado')});
  if($('eNota'))$('eNota').onclick=()=>{const t=`${e.k===1?'Nota de solicitud':'Nota de confirmación'} de entrega · cotización en línea D.E. 16 · ${r.c} ${r.n}. Entrega ${e.k} de ${e.n}, programada para ${mlab(e.ym)}: ${nf0.format(e.q)} unidades, repartidas así: ${pts.map(([p,q])=>p+' '+nf0.format(q)).join('; ')}. Plazo de entrega: 30 días calendario. Agendar cita en el sistema de citas para cada punto. Dirección Nacional de Logística.`;navigator.clipboard?.writeText(t).then(()=>toast('Texto de la nota copiado'),()=>toast(t))}}
@@ -319,16 +326,16 @@ function openR(c){const r=E.r.find(x=>x.c===c);if(!r)return;
 let chU=null,chV=null,usK='first',usD=1;
 function uRows(){const i=+$('uP').value,q=$('uQ').value.trim().toLowerCase(),g=$('uG').value,o=$('uO').value;
  return E.r.filter(r=>{const es=r.e.filter(x=>x[4][i]);if(!es.length)return false;if(g&&r.G!==g)return false;
-  if(o==='inm'&&!es.some(x=>x[0]===0))return false;if(o==='lt3'&&es.length>=3)return false;if(o==='mv'&&!(i<13&&r.e.some(x=>!x[4][i]&&r.base[i])))return false;
+  if(o==='inm'&&!es.some(x=>x[0]===0))return false;if(o==='lt3'&&es.length>=3)return false;if(o==='mv'&&!(i<13&&r.p&&es.some(x=>x[4][i]*r.p<600)))return false;if(o==='val'&&!r.val)return false;
   if(q&&!(r.c+' '+r.n).toLowerCase().includes(q))return false;return true}).map(r=>{const es=r.e.filter(x=>x[4][i]);return {r,es,u:es.reduce((a,x)=>a+x[4][i],0),v:es.reduce((a,x)=>a+x[4][i]*r.p,0),first:es[0][1]}})}
 function renderUni(){const i=+$('uP').value,ue=i<13,L=uRows(),VV=E.meta.vol,V=VV&&VV.res[i];
  const all=E.r.map(r=>({r,es:r.e.filter(x=>x[4][i])})).filter(x=>x.es.length);
  const tv=all.reduce((a,x)=>a+x.es.reduce((b,y)=>b+y[4][i]*x.r.p,0),0),ne=all.reduce((a,x)=>a+x.es.length,0),g3=all.filter(x=>x.es.length>=3).length;
- const lost=ue?E.r.filter(r=>r.e.length&&r.base[i]&&!r.e.some(x=>x[4][i])).length:0,in30=addD(HOY,30);
+ const lost=ue?all.reduce((a,x)=>a+(x.r.p?x.es.filter(y=>y[4][i]*x.r.p<600).length:0),0):0,in30=addD(HOY,30);
  const prox=all.flatMap(x=>x.es.map(y=>y[1])).filter(m=>m+'-15'>=HOY).sort()[0];
  $('kUni').innerHTML=[['k-green','Renglones que recibe',fmt(all.length),ue?'entrega directa del proveedor':'incluye lo que pasa de las unidades'],['k-blue','Entregas',fmt(ne),fmt(all.filter(x=>x.es.some(y=>y[0]===0)).length)+' renglones con entrega inmediata'],
-  ['k-violet','Valor a recibir',fM(tv),'a precio de referencia'],['k-slate','Renglones con 3 entregas o más',fmt(g3),fmt(all.length-g3)+' con menos (una entrega pasó al CEDIS)'],
-  ue?['k-amber','Renglones que recibe por el CEDIS',fmt(lost),'su parte vale menos de B/. 600 por entrega']:['k-amber','Primer mes con entregas',prox?mlab(prox):'—','próxima entrega programada'],
+  ['k-violet','Valor a recibir',fM(tv),'a precio de referencia'],['k-slate','Renglones con 3 entregas o más',fmt(g3),fmt(all.length-g3)+' con una o dos'],
+  ue?['k-amber','Entregas bajo B/. 600',fmt(lost),'condición 11.8, por decidir']:['k-amber','Primer mes con entregas',prox?mlab(prox):'—','próxima entrega programada'],
   ...(V?[['k-red','Espacio en el mes pico',fmt(V.seco_pico)+' pallets',`${fmt(V.frio_pico)} hieleras de frío (${nf1.format(V.frio_m3)} m³) · ${fmt(V.rec_n)} entregas en ${mlab(V.rec_mes)}`]]:[])]
   .map(([c,l,v,s2])=>`<div class="kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`).join('');
  const ms=[...new Set(EL.map(e=>e.ym))].sort();const mv=ms.map(m=>all.reduce((a,x)=>a+x.es.filter(y=>y[1]===m).reduce((b,y)=>b+y[4][i]*x.r.p,0),0));
@@ -341,26 +348,26 @@ function renderUni(){const i=+$('uP').value,ue=i<13,L=uRows(),VV=E.meta.vol,V=VV
  const H=[['c','Código'],['n','Medicamento'],['G','Grupo'],['ne','Entregas a la unidad'],...Array.from({length:mx},(_,j)=>['_'+j,j===0?'1.ª entrega':(j+1)+'.ª entrega']),['u','Total (u.)'],['v','Valor (B/.)'],['_o','Observación']];
  $('thUni').innerHTML=H.map(([k,l])=>`<th data-k="${k}" class="${['u','v','ne'].includes(k)?'r':''}">${l}${k[0]==='_'?'':`<span class="ar">${usK===k?(usD>0?'▲':'▼'):'↕'}</span>`}</th>`).join('');
  document.querySelectorAll('#thUni th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k[0]==='_')return;if(usK===k)usD=-usD;else{usK=k;usD=['u','v','ne'].includes(k)?-1:1}renderUni()});
- $('tbUni').innerHTML=L.map(x=>`<tr data-c="${x.r.c}"><td>${x.r.c}</td><td class="name">${x.r.n}</td><td>${x.r.G}</td><td class="r">${x.es.length<3?`<span class="tag t-high">${x.es.length}</span>`:x.es.length}</td>${Array.from({length:mx},(_,j)=>{const y=x.es[j];return `<td>${y?`<b>${mlab(y[1])}</b>${y[0]===0?' <span class="tag t-ok">inm.</span>':''}<br>${nf0.format(y[4][i])} u.`:''}</td>`}).join('')}<td class="r">${nf0.format(x.u)}</td><td class="r">${nf0.format(x.v)}</td><td>${(()=>{const t=[];if(ue&&x.es.length<x.r.e.length)t.push(`<span class="tag t-none" title="En esas entregas su parte vale menos de B/. 600 y se entrega en el CEDIS de la zona">${x.r.e.length-x.es.length} entrega(s) por el CEDIS</span>`);const f=x.r.fl.filter(f=>['tres','tarde','sobre','cons','frio'].includes(f));return t.join(' ')+(f.length?' '+flTags({fl:f}):'')})()}</td></tr>`).join('');
+ $('tbUni').innerHTML=L.map(x=>`<tr data-c="${x.r.c}"><td>${x.r.c}</td><td class="name">${x.r.n}</td><td>${x.r.G}</td><td class="r">${x.es.length<3?`<span class="tag t-high">${x.es.length}</span>`:x.es.length}</td>${Array.from({length:mx},(_,j)=>{const y=x.es[j];return `<td>${y?`<b>${mlab(y[1])}</b>${y[0]===0?' <span class="tag t-ok">inm.</span>':''}<br>${nf0.format(y[4][i])} u.`:''}</td>`}).join('')}<td class="r">${nf0.format(x.u)}</td><td class="r">${nf0.format(x.v)}</td><td>${(()=>{const t=[];const nb=ue&&x.r.p?x.es.filter(y=>y[4][i]*x.r.p<600).length:0;if(nb)t.push(`<span class="tag t-none" title="Su parte vale menos de B/. 600 en esas entregas (condición 11.8)">${nb} bajo B/. 600</span>`);const f=x.r.fl.filter(f=>['val','tres','tarde','frio','menos1'].includes(f));return t.join(' ')+(f.length?' '+flTags({fl:f}):'')})()}</td></tr>`).join('');
  $('cntUni').textContent=`${L.length} renglones · ${fM(L.reduce((a,x)=>a+x.v,0))}`;
  document.querySelectorAll('#tbUni tr').forEach(tr=>tr.onclick=()=>openR(tr.dataset.c))}
 function xlUni(){const i=+$('uP').value,L=uRows();const mx=Math.max(1,...L.map(x=>x.es.length));
- xl('Unidad','Cotización en línea D.E. 16 · entregas a '+E.meta.pts[i],['Código','Medicamento','Grupo','Entregas a la unidad',...Array.from({length:mx},(_,j)=>[`Entrega ${j+1} · mes`,`Entrega ${j+1} · cantidad`]).flat(),'Total (u.)','Valor (B/.)','Observación'],
+ xl('Unidad',CFG.name+' · entregas a '+E.meta.pts[i],['Código','Medicamento','Grupo','Entregas a la unidad',...Array.from({length:mx},(_,j)=>[`Entrega ${j+1} · mes`,`Entrega ${j+1} · cantidad`]).flat(),'Total (u.)','Valor (B/.)','Observación'],
   L.map(x=>[x.r.c,x.r.n,x.r.G,x.es.length,...Array.from({length:mx},(_,j)=>{const y=x.es[j];return y?[(y[0]===0?'Inmediata ':'')+mlab(y[1]),y[4][i]]:['','']}).flat(),x.u,Math.round(x.v*100)/100,x.r.fl.filter(f=>f!=='req').map(f=>FL[f][0]).join('; ')]),
-  'Cotizacion_en_linea_'+E.meta.pts_s[i].replace(/[^A-Za-z0-9]+/g,'_')+'_'+HOY+'.xlsx',[10,40,6,10,...Array.from({length:mx},()=>[12,11]).flat(),11,13,40])}
+  CFG.short+'_'+E.meta.pts_s[i].replace(/[^A-Za-z0-9]+/g,'_')+'_'+HOY+'.xlsx',[10,40,6,10,...Array.from({length:mx},()=>[12,11]).flat(),11,13,40])}
 /* ---------- Revisión */
 function renderRev(){const C=E.meta.cnt;
- $('kRev').innerHTML=Object.keys(FL).filter(k=>C[k]).map(k=>{const L=E.r.filter(r=>r.fl.includes(k));const v=k==='sobre'?fM(E.meta.sobre)+' de más en el v7':fM(L.reduce((a,r)=>a+r.q*r.p,0));return `<div class="kpi ${FL[k][2]}" data-f="${k}"><div class="l">${FL[k][0]}</div><div class="v">${L.length}</div><div class="s">${v}</div></div>`}).join('')
-  +`<div class="kpi k-slate"><div class="l">Pasa al CEDIS por el mínimo de B/. 600</div><div class="v">${fM(E.meta.moved_val)}</div><div class="s">${fmt(E.meta.moved)} unidades · condición 11.8</div></div>`;
+ $('kRev').innerHTML=Object.keys(FL).filter(k=>C[k]).map(k=>{const L=E.r.filter(r=>r.fl.includes(k));const v=fM(L.reduce((a,r)=>a+r.q*(r.p||0),0));return `<div class="kpi ${FL[k][2]}" data-f="${k}"><div class="l">${FL[k][0]}</div><div class="v">${L.length}</div><div class="s">${v}</div></div>`}).join('')
+  +`<div class="kpi k-slate"><div class="l">Casillas unidad-entrega bajo B/. 600</div><div class="v">${fmt(E.meta.b600.cas)}</div><div class="s">de ${fmt(E.meta.b600.tot)} · ${fM(E.meta.b600.val)}</div></div>`;
  document.querySelectorAll('#kRev .kpi[data-f]').forEach(k=>k.onclick=()=>{$('rF').value=k.dataset.f;renderRev()});
  if($('rF').options.length<2)$('rF').innerHTML='<option value="">Todas las observaciones</option>'+Object.keys(FL).map(k=>`<option value="${k}">${FL[k][0]}</option>`).join('');
  const q=$('rQ').value.trim().toLowerCase(),f=$('rF').value;
  const L=E.r.filter(r=>r.fl.length&&(!f||r.fl.includes(f))&&(!q||(r.c+' '+r.n).toLowerCase().includes(q)));
- const val=(r,k)=>k==='v'?r.q*r.p:k==='nf'?r.fl.length:r[k];L.sort((a,b)=>{let x=val(a,rsK),y=val(b,rsK);if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y,'es'):x-y)*rsD});
- const H=[['c','Código'],['n','Medicamento'],['G','Grupo'],['q','Cantidad (18 m)'],['cm','Consumo mensual'],['cb','Base acordada'],['A','Se agota'],['fp','Primera entrega v7'],['ne','Entregas'],['v','Monto (B/.)'],['nf','Observaciones']];
- $('thRev').innerHTML=H.map(([k,l])=>`<th data-k="${k}" class="${['q','cm','cb','v'].includes(k)?'r':''}">${l}<span class="ar">${rsK===k?(rsD>0?'▲':'▼'):'↕'}</span></th>`).join('');
- document.querySelectorAll('#thRev th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(rsK===k)rsD=-rsD;else{rsK=k;rsD=['q','cm','cb','v','nf'].includes(k)?-1:1}renderRev()});
- $('tbRev').innerHTML=L.map(r=>`<tr data-c="${r.c}"><td>${r.c}</td><td class="name">${r.n}</td><td>${r.G}</td><td class="r">${nf0.format(r.q)}</td><td class="r">${nf0.format(r.cm)}</td><td class="r">${fmt(r.cb)}</td><td>${r.A?fD(r.A):'—'}</td><td>${r.fp}</td><td>${r.inm?'Inm. + ':''}${r.ne}</td><td class="r">${r.p?nf0.format(r.q*r.p):'Sin precio'}</td><td>${flTags(r)}</td></tr>`).join('');
+ const val=(r,k)=>k==='v'?r.q*(r.p||0):k==='nf'?r.fl.length:k==='_sl'?(r.val&&r.val.sl):r[k];L.sort((a,b)=>{let x=val(a,rsK),y=val(b,rsK);if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y,'es'):x-y)*rsD});
+ const H=[['c','Código'],['n','Medicamento'],['G','Grupo'],['q','Cantidad (18 m)'],['cm','Consumo mensual'],['_sl','Saldos en línea'],['A','Se agota'],['fp','Primera entrega'],['ne','Entregas'],['v','Monto (B/.)'],['nf','Observaciones']];
+ $('thRev').innerHTML=H.map(([k,l])=>`<th data-k="${k}" class="${['q','cm','_sl','v'].includes(k)?'r':''}">${l}<span class="ar">${rsK===k?(rsD>0?'▲':'▼'):'↕'}</span></th>`).join('');
+ document.querySelectorAll('#thRev th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(rsK===k)rsD=-rsD;else{rsK=k;rsD=['q','cm','_sl','v','nf'].includes(k)?-1:1}renderRev()});
+ $('tbRev').innerHTML=L.map(r=>`<tr data-c="${r.c}"><td>${r.c}</td><td class="name">${r.n}</td><td>${r.G}</td><td class="r">${nf0.format(r.q)}</td><td class="r">${nf0.format(r.cm)}</td><td class="r">${r.val&&r.val.sl?nf0.format(r.val.sl):'—'}</td><td>${r.A?fD(r.A):'—'}</td><td>${r.fp?mlab(r.fp):'—'}</td><td>${r.inm?'Inm. + ':''}${r.ne}</td><td class="r">${r.p?nf0.format(r.q*r.p):'Sin precio'}</td><td>${flTags(r)}</td></tr>`).join('');
  $('cntRev').textContent=`${L.length} renglones con observación`;document.querySelectorAll('#tbRev tr').forEach(tr=>tr.onclick=()=>openR(tr.dataset.c))}
 /* ---------- Partida */
 function renderPar(){const ms=[...new Set(EL.map(e=>e.ym))].sort(),G=['G1','G2','G3','G4'],col={G1:'#3b82f6',G2:'#10b981',G3:'#8b5cf6',G4:'#f59e0b'};
@@ -380,16 +387,16 @@ async function xl(name,title,H,rows,file,widths){if(typeof ExcelJS==='undefined'
  const hr=ws.getRow(5);H.forEach((h,i)=>{const c=hr.getCell(i+1);c.value=h;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F3864'}};c.alignment={wrapText:true,vertical:'middle'}});hr.height=36;
  rows.forEach((r,i)=>ws.getRow(6+i).values=r);(widths||[]).forEach((w,i)=>ws.getColumn(i+1).width=w);ws.autoFilter={from:{row:5,column:1},to:{row:5,column:H.length}};ws.views=[{state:'frozen',ySplit:5}];
  const buf=await wb.xlsx.writeBuffer();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf]));a.download=file;a.click();toast('Excel descargado')}
-function xlEnt(){const L=filtEnt();xl('Entregas','Cotización en línea D.E. 16 · programa de entregas por punto',['Código','Medicamento','Grupo','Entrega','Mes','Condición','Nota antes de','Cantidad',...E.meta.pts,'Monto (B/.)',...ESTEP.map(s=>s.n({k:3}))],
- L.map(e=>[e.r.c,e.r.n,e.r.G,eLab(e),mlab(e.ym),e.f?'Firme':'Confirmar',notDue(e)?fD(notDue(e)):'—',e.q,...e.a,Math.round(e.v*100)/100,...ESTEP.map(s=>({ok:'Cumplido',late:'Vencido',cur:'En curso',pend:'Pendiente',na:'No aplica'})[eState(e,s)])]),'Cotizacion_en_linea_entregas_'+HOY+'.xlsx',[10,40,6,9,9,11,12,11,...E.meta.pts.map(()=>11),13,...ESTEP.map(()=>12)])}
-function xlRev(){const L=E.r.filter(r=>r.fl.length);xl('Revisión v7','Cotización en línea D.E. 16 · revisión de la versión 7',['Código','Medicamento','Grupo','Cantidad (18 m)','Entrega de 4 meses','Consumo Mi Farma','Base acordada','Existencia 2-dic','Por entrar en firme','Se agota','Primera entrega v7','Entregas propuestas','Precio','Monto (B/.)','Observaciones'],
- L.map(r=>[r.c,r.n,r.G,r.q,r.pe,r.cm,r.cb,r.ex,r.pf,r.A||'',r.fp,(r.inm?'Inmediata + ':'')+r.ne,r.p||'Sin precio',Math.round(r.q*r.p*100)/100,r.fl.map(f=>FL[f][0]).join('; ')]),'Cotizacion_en_linea_revision_v7_'+HOY+'.xlsx',[10,44,6,12,12,12,12,12,12,11,12,12,10,13,50])}
+function xlEnt(){const L=filtEnt();xl('Entregas',CFG.name+' · programa de entregas por punto',['Código','Medicamento','Grupo','Entrega','Mes','Condición','Nota antes de','Cantidad',...E.meta.pts,'Monto (B/.)',...ESTEP.map(s=>s.n({k:3}))],
+ L.map(e=>[e.r.c,e.r.n,e.r.G,eLab(e),mlab(e.ym),e.f?'Firme':'Confirmar',notDue(e)?fD(notDue(e)):'—',e.q,...e.a,Math.round(e.v*100)/100,...ESTEP.map(s=>({ok:'Cumplido',late:'Vencido',cur:'En curso',pend:'Pendiente',na:'No aplica'})[eState(e,s)])]),CFG.short+'_entregas_'+HOY+'.xlsx',[10,40,6,9,9,11,12,11,...E.meta.pts.map(()=>11),13,...ESTEP.map(()=>12)])}
+function xlRev(){const L=E.r.filter(r=>r.fl.length);xl('Revisión',CFG.name+' · revisión y decisiones (cuadros del 15-dic)',['Código','Medicamento','Grupo','Cantidad (18 m)','Entrega de 4 meses','Consumo usado','Saldos en línea','Existencia 2-dic','Por entrar en firme','Se agota','Primera entrega','Entregas','Precio','Monto (B/.)','Observaciones'],
+ L.map(r=>[r.c,r.n,r.G,r.q,r.pe,r.cm,(r.val&&r.val.sl)||'',r.ex,r.pf,r.A||'',r.fp||'',(r.inm?'Inmediata + ':'')+r.ne,r.p||'Por confirmar',Math.round(r.q*(r.p||0)*100)/100,r.fl.map(f=>FL[f][0]).join('; ')]),CFG.short+'_revision_'+HOY+'.xlsx',[10,44,6,12,12,12,12,12,12,11,12,12,10,13,50])}
 /* ---------- init */
 function showTab(t){TAB=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['uni','ent','rev','par','pts'].forEach(x=>$('v-'+x).style.display=x===t?'':'none');refresh()}
 function refresh(){if(TAB==='uni')renderUni();else if(TAB==='ent')renderEnt();else if(TAB==='rev')renderRev();else if(TAB==='par')renderPar();else renderPts()}
-async function init(){document.documentElement.dataset.theme=lsGet('pu2027_tema','light');ST=lsGet('cot_de16_v7',null)||{ent:{}};
- try{E=await (await fetch('data/cotizacion_en_linea.json',{cache:'no-cache'})).json()}catch(e){$('demo').textContent='No se pudo cargar el archivo de datos. Revise la conexión y recargue la página.';return}
- buildE();$('proc').innerHTML=`Anexo B versión <b>${E.meta.version}</b> del <b>${E.meta.fecha}</b><br>${fM(E.meta.total)} a precio de referencia`;
+async function init(){document.documentElement.dataset.theme=lsGet('pu2027_tema','light');ST=lsGet(CFG.ls,null)||{ent:{}};
+ try{E=await (await fetch(CFG.data,{cache:'no-cache'})).json()}catch(e){$('demo').textContent='No se pudo cargar el archivo de datos. Revise la conexión y recargue la página.';return}
+ buildE();$('proc').innerHTML=`Cuadros del <b>${E.meta.fecha}</b> · ${E.meta.n_gen+E.meta.n_ctl} renglones<br>${fM(E.meta.total)} a precio de referencia`;
  $('eLeg').innerHTML=ESTEP.map(s=>`<span class="chev">${s.k==='not'?'Nota de solicitud o de confirmación':s.n({})}<br><span style="font-weight:400">${s.r}</span></span>`).join('');
  const ms=[...new Set(EL.map(e=>e.ym))].sort();$('eM').innerHTML='<option value="">Todos los meses</option>'+ms.map(m=>`<option value="${m}">${mlab(m)}</option>`).join('');
  $('eP').innerHTML='<option value="">Todos los puntos de entrega</option>'+E.meta.pts.map((p,i)=>`<option value="${i}">${p}</option>`).join('');
@@ -398,7 +405,7 @@ async function init(){document.documentElement.dataset.theme=lsGet('pu2027_tema'
  ['rQ','rF'].forEach(id=>$(id).oninput=renderRev);$('rClr').onclick=()=>{$('rQ').value='';$('rF').value='';renderRev()};
  $('mEnt').onclick=xlEnt;$('mUni').onclick=()=>{showTab('uni');xlUni()};
  $('uP').innerHTML=E.meta.pts.map((p,i)=>`<option value="${i}">${i<13?(i+1)+'. ':''}${p}${i>=13?' (centro de distribución)':''}</option>`).join('');['uP','uQ','uG','uO'].forEach(id=>$(id).oninput=renderUni);$('mRev').onclick=xlRev;
- $('mExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ST,null,1)],{type:'application/json'}));a.download='Cotizacion_en_linea_seguimiento_'+HOY+'.json';a.click()};
+ $('mExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ST,null,1)],{type:'application/json'}));a.download=CFG.short+'_seguimiento_'+HOY+'.json';a.click()};
  $('mImp').onclick=()=>$('fileImp').click();$('fileImp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());ST={ent:{...(ST.ent||{}),...(j.ent||{})}};save();refresh();toast('Seguimiento importado')}catch(err){toast('Archivo no válido')}};
  $('btnMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('open')};document.addEventListener('click',()=>$('menu').classList.remove('open'));
  $('btnTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;lsSet('pu2027_tema',t);refresh()};

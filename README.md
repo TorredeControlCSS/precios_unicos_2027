@@ -15,3 +15,7 @@ Proceso propio, distinto del Precio Único: cotización en línea por desabastec
 
 ## Portada (`index.html`)
 Abre con dos botones grandes: **Precio Único 2027** (modelo de cantidades y precios en `modelo.html`, seguimiento en `seguimiento.html`) y **Cotización en línea D.E. 16** (`cotizacion_en_linea.html`). Son procesos distintos.
+
+
+## Formato del 15 de diciembre de 2026
+Cuatro actos: cotización en línea general (257) y controlados (17); Precio Único 2027 general (186) y controlados (6). `cotizacion_en_linea.html` y `precio_unico_2027.html` comparten la misma plantilla (constante CFG) y leen `data/cotizacion_en_linea.json` y `data/precio_unico_actos.json`, armados con `build15.py` y `final15.py` (fuera del repo) a partir de los Excel de la Dirección.
